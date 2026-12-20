@@ -2792,7 +2792,7 @@ function migrateGraph(g) {
     if (m) { g.type = m[0]; Object.assign(g, m[1]); }
     g.gv = 2; return g;
 }
-function defaultAnnot() { return { show: true, hideNS: true, style: 'stars', fontSize: 14, lineWidth: 1.2, hidden: {}, custom: [], labels: [], bracketY: {}, textOverride: {} }; }
+function defaultAnnot() { return { show: true, hideNS: false, nsV2: true, style: 'stars', fontSize: 14, lineWidth: 1.2, hidden: {}, custom: [], labels: [], bracketY: {}, textOverride: {} }; }
 function defaultAnalysis(type, nds) {
     const kind = { column: nds >= 3 ? 'anova1' : 'ttest', xy: 'fit', grouped: 'anova2', contingency: 'chi', survival: 'surv' }[type];
     return { kind, opts: {} };
@@ -3064,6 +3064,7 @@ function sanitizeTable(t) {
     out.nrep = out.entry !== 'raw' ? 3 : TYPES[t.type].reps ? Math.max(1, Math.min(50, t.nrep | 0 || 1)) : 1;
     out.graph = migrateGraph(Object.assign(defaultGraph(t.type), t.graph && !t.graph.gv ? Object.assign({}, t.graph, { gv: 1 }) : (t.graph || {})));
     out.annot = Object.assign(defaultAnnot(), t.annot || {});
+    if (t.annot && !t.annot.nsV2) { out.annot.hideNS = false; out.annot.nsV2 = true; } // v3.1: ns is shown by default
     out.analysis = (t.analysis && t.analysis.kind) ? { kind: t.analysis.kind, opts: t.analysis.opts || {} } : defaultAnalysis(t.type, out.datasets.length); if (t.analysis && t.analysis.off) out.analysis.off = true; if (t.analysis && t.analysis.auto === false) out.analysis.auto = false;
     return out;
 }
