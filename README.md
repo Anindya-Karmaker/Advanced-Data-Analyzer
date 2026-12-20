@@ -31,10 +31,20 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Survival](screenshots/06-survival-kaplan-meier.png) **Survival**: Kaplan–Meier curves and log-rank test | ![Contingency, dark mode](screenshots/09-dark-mode-contingency.png) **Contingency** table (Fisher's exact test), dark mode |
 | ![Which test should I use](screenshots/07-which-test-wizard.png) **🧭 Which test should I use?** | ![Guided tour](screenshots/08-guided-tour.png) **🎓 Guided tour** |
 | ![Data from image](screenshots/10-data-from-image.png) **📷 Data from image**: a chromatogram traced from a figure | ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |
+| ![XY bar chart](screenshots/12-xy-text-labels-bar-chart.png) **XY bar chart**: text X values (cell lines) switch to bars with replicate points and SD | ![Mean SD N entry](screenshots/13-mean-sd-n-entry.png) **Mean, SD and N entry** and the data set right-click menu |
+| ![Label editor](screenshots/14-label-editor.png) **Label editor**: sub- and superscripts (also stacked), symbols, size and colour | ![Click to style](screenshots/15-click-to-style.png) **Click a data set** on the graph to change its colour, shape and size |
+| ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
 
 ### What's new in v3.1
+- **More chart types for XY tables**: bar chart (mean ± error with individual points), stacked bars, area chart and step line, besides the XY graph. Type text in the X column (A, B, C or sample names) and the graph switches to a bar chart automatically.
+- **Replicates made easy**: right-click a data set header to add or remove replicate columns or set their number. As soon as there are replicates, error bars show the SD (change it to SEM, 95% CI or range at any time).
+- **Enter Mean, SD and N or Mean, SEM and N** instead of raw values (Data → Data format, or the header right-click menu), for example from a paper. Bars, error bars, t tests, ANOVA, curve fits and Pearson correlation are computed exactly from the summaries; tests that need raw values say so.
+- **Stacked bars** (XY and Grouped tables) show error bars and individual values for every segment.
+- **Label editor** (✏️ Edit labels, then click a title, axis title, legend entry, group name or label): bold, italic, underline, strike-through, subscript, superscript, **both at once (stacked, X<sub>a</sub><sup>2</sup>)**, line breaks, a symbol menu (Greek letters, units, maths, arrows), font size and colour, with a live preview. Typing shortcuts work in any label: `X_{a}^{2}`, `cm^-1`, `Ca^2+`.
+- **Click-to-style graphs**: in Edit labels mode click a bar, line or point to change that data set's colour, fill opacity, line width and style, point size and shape; click an axis for tick label size, tick spacing, range, log scale and grid lines (width and colour); click an empty part of the graph for font, palette, legend and frame.
+- **🧩 Multi-panel figures**: put graphs from several tables (or from other saved project files) into one figure: 2×1, 1×2, 2×2, 2×3, 3×3, one big panel with two or three small ones, 2 + 2 + 1 or a custom grid with adjustable row and column sizes. Label the panels A, B, C / a, b, c / 1, 2, 3 / (A) / i, ii, iii and export PNG, JPEG (up to 4×) or SVG, or copy to the clipboard.
 - **📷 Data from image**: get numbers out of a picture (a figure in a paper, an instrument screenshot or a slide). Drop, browse or just paste a screenshot (Ctrl/⌘+V).
   - **Line graphs and spectra**: traces the curve by its colour (follows the line, or takes peak tops for stick spectra and chromatograms). Optional baseline correction: minimum, linear, rolling minimum, iterative polynomial or asymmetric least squares.
   - **Points and bars**: finds scatter markers or bar tops automatically; click to add or remove points.
@@ -48,7 +58,7 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 A complete rebuild around data tables, with live graphs, a much larger statistics engine, automatic significance brackets, a guided tour and a test chooser for new users. Session files saved with v2.x cannot be opened in v3.0; re-import the original CSV or Excel data instead.
 
 ### Made for first-time users
-- **🎓 Guided tour**: a 16-step walkthrough of the whole workflow, from entering data to exporting the graph. It starts on the first visit and can be restarted at any time from the top bar or Help.
+- **🎓 Guided tour**: a 19-step walkthrough of the whole workflow, from entering data to exporting the graph. It starts on the first visit and can be restarted at any time from the top bar or Help.
 - **🧭 "Which test should I use?"**: answer a few plain-language questions (how many groups? paired? normally distributed? compare with a control?). The app recommends the right test, explains why, checks your data's normality and sets up the analysis in one click.
 - **Easy deleting**: hover a group header and click the red **×**, or use the group list in the Data tab (rename, move ↑ ↓, delete 🗑). Click or drag row numbers to select whole rows, then click **Delete selected rows**. Every delete shows an **Undo** button.
 - Tooltips (ⓘ) on the main controls explain what to choose, for example SD vs. SEM. Hints in an empty table show what to do next, and the Help window has a *Common questions* section.
@@ -67,15 +77,17 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 
 ### Graphs
 - Column: bar + points, scatter dot plot, bar ± error, box & whiskers (Tukey or min–max), violin, mean ± error, before–after.
-- XY: mean ± error with fitted curves, connected lines or every replicate; log axes.
+- XY: XY graph (mean ± error or every replicate, connected lines, fitted curve), bar chart, stacked bars, area chart, step line; log axes; text X values become a bar chart automatically.
 - Grouped: grouped bars, grouped dots, grouped boxes, stacked bars, interaction plot.
 - Contingency: grouped or stacked bars (counts or percent). Survival: percent/fraction survival or percent death with censor ticks.
 - Error bars: SD, SEM, 95% CI, range or IQR; mean or median.
 - **Significance brackets** are drawn automatically from the multiple comparisons (asterisks, P values or both), stack without overlapping and can be hidden one by one. Add custom brackets and text labels.
-- **Edit labels** mode: click titles to rewrite them and drag labels, bracket text or the legend.
+- **Edit labels** mode: click any title, label or legend entry to open the label editor (sub-/superscripts, stacked scripts, symbols, size, colour), click a data set or axis to restyle it, and drag labels, bracket text or the legend.
+- **🧩 Multi-panel figures** in grid or big-panel layouts with A/B/C or 1/2/3 panel labels.
 - Colorblind-safe and other color schemes, per-data-set colors, point shapes, fonts, axis ranges, gridlines and frame.
 
 ### Data entry
+- Replicate values or summary data (Mean, SD and N / Mean, SEM and N); right-click a data set header to change replicates or the format.
 - Spreadsheet-style grid: arrow keys, Tab/Enter, Shift-select, copy/cut/paste from Excel or Google Sheets (rows and data sets are added automatically), undo/redo, right-click to insert or delete rows and columns.
 - Import CSV, TSV, TXT and Excel (`.xlsx`, `.xls`, `.ods`) in wide or long (group + value) layout.
 - Transform: log10, ln, reciprocal, square root, scaling, normalize to 0–100 %, X = log10(X).
@@ -97,7 +109,8 @@ No installation needed.
 3. Click **➕ New data table**, choose the table type and start from sample data or an empty table.
 4. Type or paste your values. Click a column header to rename a group, or hover it and click **×** to delete it (Undo brings it back).
 5. Open **∑ Analyze** and choose the test, or click **🧭 Which test should I use?** if you are unsure. Results and the graph update as you edit.
-6. Style the graph in **📊 Graph**, pick the brackets in **✳️ Annotate**, and download in **💾 Export**.
+6. Style the graph in **📊 Graph**, or turn on **✏️ Edit labels** and click any part of the graph to edit it. Pick the brackets in **✳️ Annotate**, and download in **💾 Export**.
+7. To combine several graphs into one figure, click **🧩 Figure** in the toolbar, choose a layout and the graph for each panel, and download it.
 
 Press **?** in the app for keyboard shortcuts, common questions and the methods behind each test.
 
