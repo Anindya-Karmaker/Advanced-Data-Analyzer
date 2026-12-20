@@ -23,7 +23,7 @@ authors:
   - family-names: McDonald
     given-names: Karen
     affiliation: "University of California, Davis"
-version: "3.0.0"
+version: "3.1.0"
 date-released: "2026-12-20"
 repository-code: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer"
 url: "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/"

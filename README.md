@@ -1,10 +1,16 @@
-# Advanced Data Analyzer v3.0
+# Advanced Data Analyzer v3.1
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
 A free, browser-based tool for scientific statistics and publication-ready graphs. Enter or paste your data into a table, pick an analysis, and get the results and a styled graph with significance brackets instantly. No installation, no account, and your data never leave your computer.
 
 **🔗 Live tool:** https://anindya-karmaker.github.io/Advanced-Data-Analyzer/
+
+> **🔒 Privacy at a glance**
+> - **Your data never leaves your computer.** Everything you enter, import or open is processed only in your browser. Nothing is uploaded, sold or shared.
+> - **Internet connection:** needed when the page opens (to download the program libraries) and the first time in a session you import an Excel file or read a table from a picture. After that, calculations work offline.
+> - **Cookies:** one optional visitor counter, used **only to count new and returning visitors**. It loads only after you accept the privacy notice, can be switched off at any time, and is never loaded when your browser sends a Global Privacy Control signal. Details: [Privacy](#-privacy).
+> - **Commercial use** needs written permission from the developer, Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).
 
 <!-- After Zenodo archives the first release, replace this line with the DOI badge Zenodo gives you. -->
 
@@ -24,8 +30,19 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Dose-response](screenshots/04-xy-dose-response-fit.png) **XY table**: 4-parameter dose-response fit with EC50 | ![Grouped](screenshots/05-grouped-two-way-anova.png) **Grouped table**: two-way ANOVA |
 | ![Survival](screenshots/06-survival-kaplan-meier.png) **Survival**: Kaplan–Meier curves and log-rank test | ![Contingency, dark mode](screenshots/09-dark-mode-contingency.png) **Contingency** table (Fisher's exact test), dark mode |
 | ![Which test should I use](screenshots/07-which-test-wizard.png) **🧭 Which test should I use?** | ![Guided tour](screenshots/08-guided-tour.png) **🎓 Guided tour** |
+| ![Data from image](screenshots/10-data-from-image.png) **📷 Data from image**: a chromatogram traced from a figure | ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |
 
 ## 🚀 Key Features
+
+### What's new in v3.1
+- **📷 Data from image**: get numbers out of a picture (a figure in a paper, an instrument screenshot or a slide). Drop, browse or just paste a screenshot (Ctrl/⌘+V).
+  - **Line graphs and spectra**: traces the curve by its colour (follows the line, or takes peak tops for stick spectra and chromatograms). Optional baseline correction: minimum, linear, rolling minimum, iterative polynomial or asymmetric least squares.
+  - **Points and bars**: finds scatter markers or bar tops automatically; click to add or remove points.
+  - **Tables**: reads a picture of a table with text recognition (runs in your browser), lets you correct any cell, then imports it like a CSV file.
+  - Axis calibration with two reference ticks per axis (linear or logarithmic), automatic plot-area detection and a magnifier for precise clicks.
+- **Curve fitting**: new models (straight line through the origin, logarithmic, power, 5PL asymmetric dose–response for log or concentration X, one-phase association), grouped by type. Choose the curve type right on the Graph tab; the fitted curve now appears whatever analysis is selected, and a note explains when a fit fails.
+- **Simpler graph types**: options that duplicated the *Show individual points* / *Connect points* switches were merged (for example one "XY graph" type and one "Bar graph"). Box plots have a *Whiskers* option (Tukey or min–max). Older projects are converted automatically.
+- **Privacy notice** on first use, a visitor counter that loads only after you accept (and never when your browser sends a Global Privacy Control signal), and a *Privacy & cookies* page where you can turn the counter off or delete everything the app stored.
 
 ### What's new in v3.0
 A complete rebuild around data tables, with live graphs, a much larger statistics engine, automatic significance brackets, a guided tour and a test chooser for new users. Session files saved with v2.x cannot be opened in v3.0; re-import the original CSV or Excel data instead.
@@ -86,7 +103,11 @@ Press **?** in the app for keyboard shortcuts, common questions and the methods 
 
 ## 🔒 Privacy
 
-Everything runs in your browser. Your data are never uploaded; projects are auto-saved only in your browser's local storage, or to a `.json` file when you click **Save project**. The page loads its libraries from public CDNs and uses an anonymous visitor counter.
+- **Your data never leaves your computer.** Everything you enter, import or open (tables, files, pictures, results) is processed only in your browser and is never uploaded or shared.
+- **Internet connection:** needed when the page opens, to download the program libraries (Plotly, jStat and PapaParse from cdnjs.cloudflare.com, or cdn.jsdelivr.net as a backup), and the first time in a session you import an Excel file (SheetJS) or read a table from a picture (text recognition, about 10 MB, from cdn.jsdelivr.net). After that, calculations keep working offline.
+- **Cookies:** a third-party visitor counter (Busuanzi) may set a cookie and receives your IP address, browser type and the page address. It is used only to count new and returning visitors. It loads only after you accept the privacy notice, can be turned off at any time under *Privacy & cookies*, and is never loaded when your browser sends a Global Privacy Control or Do Not Track signal.
+- **Local storage:** your work-in-progress and settings are saved in your browser on this device only. Delete them any time under *Privacy & cookies*.
+- We do not sell or share personal information, and we do not use advertising or profiling cookies.
 
 ## 🛠️ Built With
 
@@ -109,14 +130,14 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Once the release is archived on Zenodo, please cite its DOI.
 
 **APA:**
-> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.0) [Computer software]. McDonald-Nandi Lab, University of California, Davis. https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer
+> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and McCormick, Alison and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.0},
+  version      = {3.1},
   year         = {2026},
   url          = {https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer},
   organization = {McDonald-Nandi Lab, University of California, Davis}
@@ -129,4 +150,4 @@ The development of this tool was supported by the National Science Foundation Pa
 
 ## ⚠️ Disclaimer
 
-This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use. Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.0.
+This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use. Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.x.
