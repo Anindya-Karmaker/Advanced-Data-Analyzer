@@ -826,7 +826,7 @@
         .results .verdict.ns { background: #f5f7f9; border-color: #dbe2ea; color: #4b5b6b; }
         .results .verdict b { font-size: 16px; }
         .results .note { font-size: 12px; color: #6d4c00; background: #fffde7; border: 1px solid #ffe082; border-radius: 6px; padding: 6px 9px; margin: 8px 0; }
-        .results .note.info { color: #2f557f; background: #f0f7ff; border-color: #bdd7f5; }
+        .results .note.note-i { color: #2f557f; background: #f0f7ff; border-color: #bdd7f5; }
         .results .tbl-scroll { overflow-x: auto; max-width: 100%; }
         .results-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
         .results-actions button { width: auto; margin: 0; }
@@ -895,7 +895,7 @@
         html[data-theme="dark"] .results .verdict { background: #16281a; border-color: #2e5a3a; color: #9fdcae; }
         html[data-theme="dark"] .results .verdict.ns { background: #1a242d; border-color: #2a3742; color: #a9b8c6; }
         html[data-theme="dark"] .results .note { background: #2a2512; border-color: #5c4d1c; color: #e8d08a; }
-        html[data-theme="dark"] .results .note.info { background: #142230; border-color: #24405c; color: #a9c7e6; }
+        html[data-theme="dark"] .results .note.note-i { background: #142230; border-color: #24405c; color: #a9c7e6; }
         html[data-theme="dark"] .summary-card { background: #132520; border-color: #245048; }
         html[data-theme="dark"] .summary-card .sc-title { color: #7fd3c9; }
         html[data-theme="dark"] .summary-card .sc-p { color: #eef3f7; }
@@ -1058,6 +1058,11 @@ html[data-theme="dark"] .le-prev-box { background: #f5f5f5 !important; }
 .fig-lay.on { border-color: #00897b !important; box-shadow: 0 0 0 2px rgba(0,137,123,.25); }
 .fig-lay.on span { background: #26a69a; }
 .fig-slot { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: center; margin-bottom: 4px; }
+.fig-slot-opts { grid-column: 2; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11.5px; color: var(--muted, #607080); margin: -2px 0 4px; }
+.fig-slot-opts label { display: flex; align-items: center; gap: 3px; margin: 0; font-weight: 500; }
+.fig-slot-opts input { width: 54px; padding: 2px 4px; font-size: 12px; margin: 0; }
+.fig-slot-opts input[type=text] { width: 64px; }
+.fig-slot-opts .btn-sm { padding: 2px 6px; font-size: 11.5px; }
 .fig-slot b { text-align: center; color: #00695c; }
 .fig-slot select { margin: 0; padding: 4px 6px; font-size: 13px; }
 .fig-main { min-width: 0; }
@@ -1071,6 +1076,12 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
 @media (max-width: 900px) { .fig-wrap { grid-template-columns: 1fr; } }
 .subsup { display: inline-flex; flex-direction: column; vertical-align: middle; line-height: 1; font-size: 70%; margin-left: 1px; text-align: left; }
 .subsup > span:first-child { margin-bottom: 0.15em; }
+
+        .ana-toggle { background: var(--panel-2, #f5f8fb); border: 1px solid var(--border, #dfe6ee); border-radius: 8px; padding: 6px 9px; margin-bottom: 8px; }
+        .ana-toggle .check-line { margin: 2px 0; }
+        .ana-toggle .check-line.dim { opacity: 0.5; }
+        .ana-off { opacity: 0.45; pointer-events: none; }
+        html[data-theme="dark"] .ana-toggle { background: #1b2530; border-color: #2c3a48; }
     </style>
 </head>
 
@@ -1109,7 +1120,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <button class="tb-btn tb-icon" id="redoBtn" data-tip="Redo (Ctrl/⌘+Y or Ctrl/⌘+Shift+Z)">↷</button>
                         <span class="tb-sep"></span>
                         <button class="tb-btn tb-edit" id="editLabelsBtn" data-tip="Edit labels on the graph: click the title, axis titles or labels to edit them and drag labels, brackets or the legend to move them. Shortcut: <b>E</b>">✏️ Edit labels</button>
-                        <button class="tb-btn" id="quickPngBtn" data-tip="Download the graph as a high-resolution PNG (3×)">⬇ PNG</button>
+                        <button class="tb-btn" id="quickPngBtn" data-tip="Download the graph as a high-resolution PNG (3×)">⬇ PNG</button><button class="tb-btn" id="quickSvgBtn" data-tip="Download the graph as a vector SVG (sharp at any size; editable in Illustrator, Inkscape or PowerPoint)">⬇ SVG</button>
                         <button class="tb-btn" id="figOpenBtn" data-tip="Multi-panel figure: put several graphs together in a grid (2×2, 3×3, one big + two small…) labelled A, B, C or 1, 2, 3, and export it as one image.">🧩 Figure</button>
                     </div>
                 </div>
@@ -1203,6 +1214,10 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                 <div class="tab-content" id="tab-analyze">
                     <div class="tab-section-label">Analysis</div>
                     <button class="btn-import-secondary" id="wizardBtn" style="margin-bottom:8px" data-tip="Answer a few simple questions and get the right test for your experiment, with an explanation.">🧭 Which test should I use?</button>
+                    <div class="ana-toggle">
+                        <label class="check-line" data-tip="Untick to turn the statistics off for this table: the results page, the summary and every significance mark on the graph are hidden. Your settings are kept, so ticking it again brings everything back."><input type="checkbox" id="anaShow"> <b>Show analysis</b> (results and statistics)</label>
+                        <label class="check-line" data-tip="Draw the multiple-comparison results on the graph as brackets with asterisks or P values. Fine-tune them in the ✎ Annotate tab."><input type="checkbox" data-a="show" class="ana-sub"> Show significance on the graph</label>
+                    </div>
                     <div class="field"><label for="analysisSel">Which analysis? <span class="info" data-tip="Only the analyses that fit this kind of table are listed. Results update automatically whenever you edit the data.">i</span></label>
                         <select id="analysisSel"></select></div>
                     <div id="analysisOpts"></div>
@@ -1355,6 +1370,8 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <div id="figSlots"></div>
                     <div class="button-grid-2" style="margin-top:6px"><button class="button-ghost" id="figFill" data-tip="Put the open tables' graphs into the panels in order">↻ Fill in order</button><button class="button-ghost" id="figLoad" data-tip="Add graphs from a saved project (.json) file. Nothing is uploaded: the file is read in your browser.">📂 Add from project file…</button></div>
                     <input type="file" id="figFile" accept=".json,application/json" hidden>
+                    <button class="button-ghost" id="figImgBtn" style="margin-top:6px" data-tip="Add pictures (blots, gels, microscopy, schematics: PNG, JPEG, SVG…) as panels. They stay on this computer and are saved with the figure session.">🖼 Add image panel(s)…</button>
+                    <input type="file" id="figImgFile" accept="image/*,.svg" multiple hidden>
                     <div class="tab-section-label">Panel labels</div>
                     <div class="grid-2">
                         <div class="form-group" style="margin:0"><label>Style</label><select id="figLblStyle"><option value="A">A, B, C</option><option value="a">a, b, c</option><option value="1">1, 2, 3</option><option value="(A)">(A), (B), (C)</option><option value="(a)">(a), (b), (c)</option><option value="A.">A., B., C.</option><option value="i">i, ii, iii</option><option value="none">No labels</option></select></div>
@@ -1373,8 +1390,11 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <div class="form-group" style="margin:0"><label>Format</label><select id="figFormat"><option value="png">PNG</option><option value="svg">SVG (vector)</option><option value="jpeg">JPEG</option></select></div>
                         <div class="form-group" style="margin:0"><label>Resolution</label><select id="figScale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
                     </div>
-                    <button id="figExport" style="margin-top:8px">⬇ Download figure</button>
+                    <div class="button-grid-2" style="margin-top:8px"><button id="figExport">⬇ Download figure</button><button class="button-ghost" id="figSvg" data-tip="Vector SVG: sharp at any size and editable in Illustrator, Inkscape or PowerPoint.">⬇ SVG (vector)</button></div>
                     <button class="button-ghost" id="figCopy">📋 Copy figure to clipboard</button>
+                    <div class="tab-section-label" style="margin-top:12px">Figure session <span class="info" data-tip="One .json file that holds every table (data and graph settings), every image and this figure layout, so you can carry on later or on another computer.">i</span></div>
+                    <div class="button-grid-2"><button class="button-ghost" id="figSessSave">💾 Save session</button><button class="button-ghost" id="figSessLoad">📂 Open session…</button></div>
+                    <input type="file" id="figSessFile" accept=".json,application/json" hidden>
                 </div>
                 <div class="fig-main"><div class="fig-stage" id="figStage"><div class="fig-canvas" id="figCanvas"></div></div><div class="muted" style="font-size:12px;margin-top:6px">Preview at true proportions. Each panel uses its own graph settings; change them on that table's Graph tab or with ✏️ Edit labels.</div></div>
             </div>
@@ -1684,6 +1704,9 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <li><b>✏️ Edit labels</b> (<span class="kbd">E</span>): click a <b>title, axis title, legend entry, group name or label</b> to open the label editor – bold, italic, underline, strike, sub- and superscript (also both stacked, X<span class="subsup"><span>2</span><span>a</span></span>), line breaks, symbols (Greek, units, maths, arrows), font size and colour. Shortcuts you can type anywhere: <code>X_{a}^{2}</code>, <code>cm^-1</code>, <code>Ca^2+</code>.</li>
                         <li>In the same mode, click a <b>bar, line or point</b> to change that data set's colour, opacity, line width and style, point size and shape; click an <b>axis</b> for tick size, tick spacing, range, log scale and grid lines; click an <b>empty part</b> of the graph for font, palette, legend and frame. Drag labels, bracket text and the legend to move them.</li>
                         <li><b>🧩 Figure</b> (toolbar or Export tab): put several graphs in one figure – 2×1, 2×2, 3×3, one big + two or three small, custom grids with row/column sizes – label panels A, B, C / a, b, c / 1, 2, 3 / (A)…, and export PNG, JPEG or SVG. Graphs from other saved projects can be added too.</li>
+                        <li><b>Panel text and labels:</b> each panel has its own <b>Label</b> (type any text, e.g. A′ or Ctrl) and <b>Text ×</b> size; <b>✏️ Edit</b> opens that graph in edit mode to change titles, axis labels and symbols. <b>🖼 Add image panel(s)</b> puts blots, gels or micrographs next to the graphs.</li>
+                        <li><b>Figure session:</b> <b>💾 Save session</b> writes every table, graph, image and the layout to one .json file; <b>📂 Open session</b> brings it all back. <b>⬇ SVG</b> exports a vector figure (the toolbar <b>⬇ SVG</b> does the same for one graph).</li>
+                        <li><b>Statistics on any graph:</b> brackets stay when you switch between grouped bars, dots, box, stacked bars and interaction lines. On stacked bars, comparisons inside one bar are drawn upright beside it; brackets between bars take the data set's colour. Untick <b>Show analysis</b> on the ∑ Analyze tab to hide all statistics for a table.</li>
                     </ul>
                     <h3 style="margin-top:12px">Table types</h3>
                     <ul>
@@ -1727,7 +1750,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <p><b>Normality</b>: Shapiro–Wilk (Royston algorithm, n ≥ 3) and D'Agostino–Pearson omnibus K² (n ≥ 8).</p>
                     <p><b>t tests</b>: unpaired (pooled SD, with an F test for equal variances), Welch's, paired and one-sample. <b>Mann–Whitney</b> and <b>Wilcoxon signed-rank</b>: exact P without ties (n ≤ 50), otherwise a tie-corrected normal approximation.</p>
                     <p><b>One-way ANOVA</b> with Brown–Forsythe and Bartlett tests; Welch's ANOVA; repeated measures with the Greenhouse–Geisser correction; <b>Kruskal–Wallis</b> and <b>Friedman</b> with Dunn's test. Post tests: Tukey (Tukey–Kramer for unequal n), Dunnett (exact multivariate t), Šídák, Holm–Šídák, Bonferroni, uncorrected Fisher's LSD.</p>
-                    <p><b>Two-way ANOVA</b>: least-squares fit with Type III sums of squares (valid for unequal n); interaction is tested when every cell has replicates.</p>
+                    <p><b>Two-way ANOVA</b>: least-squares fit with Type III sums of squares (valid for unequal n); interaction is tested when every cell has replicates. Post tests can compare data sets within each row, rows within each data set, or both in one family (the correction covers all of them). On XY tables each X value or text label is a category.</p>
                     <p><b>Curve fitting</b>: least squares by Levenberg–Marquardt; SE from the covariance matrix, 95% CI = value ± t·SE. All replicate values are fitted as individual points.</p>
                     <p><b>Summary data</b> (Mean, SD/SEM, N): SD = SEM·√N. Parametric tests, ANOVA, regression and curve fits depend on the data only through the means, SDs and N of each cell, so they are computed exactly from the summaries.</p>
                     <p><b>Contingency</b>: Pearson chi-square (optional Yates correction for 2×2), Fisher's exact test, relative risk (Katz) and odds ratio (Woolf) with 95% CI.</p>
@@ -2953,6 +2976,7 @@ function xyCategories(t) { // {labels[], cells[ds][i] = ys[]}; text X keeps row 
     return { cat, labels: order.map(i => labels[i]), cells: t.datasets.map((d, ds) => order.map(i => rows[i][ds])) };
 }
 function groupedCells(t) { // [row][ds] = values; rows with no data in any cell are dropped
+    if (t.type === 'xy') { const C = xyCategories(t); return { rows: C.labels.map((l, i) => t.datasets.map((d, ds) => C.cells[ds][i] || [])), labels: C.labels.map(String) }; }
     const n = nRows(t); const rows = [], labels = [];
     for (let r = 0; r < n; r++) {
         const row = t.datasets.map((d, ds) => cellVals(t, r, ds));
@@ -3023,7 +3047,10 @@ function sampleData(t) {
 let saveTimer = null;
 function scheduleSave() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state.project)); } catch (e) { /* quota or private mode */ } }, 500);
+    saveTimer = setTimeout(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state.project)); } catch (e) { /* quota or private mode */
+        const F = state.project.figure; if (!F || !F.images || !F.images.length) return;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign({}, state.project, { figure: Object.assign({}, F, { images: [] }) }))); } catch (e2) { return; }
+        if (!scheduleSave._warned) { scheduleSave._warned = true; toast('The figure images are too large for the browser\'s auto-save. Use 🧩 Figure → 💾 Save session to keep them.', 'warn', 6500); } } }, 500);
 }
 function sanitizeTable(t) {
     if (!t || !TYPES[t.type]) return null;
@@ -3037,7 +3064,7 @@ function sanitizeTable(t) {
     out.nrep = out.entry !== 'raw' ? 3 : TYPES[t.type].reps ? Math.max(1, Math.min(50, t.nrep | 0 || 1)) : 1;
     out.graph = migrateGraph(Object.assign(defaultGraph(t.type), t.graph && !t.graph.gv ? Object.assign({}, t.graph, { gv: 1 }) : (t.graph || {})));
     out.annot = Object.assign(defaultAnnot(), t.annot || {});
-    out.analysis = (t.analysis && t.analysis.kind) ? { kind: t.analysis.kind, opts: t.analysis.opts || {} } : defaultAnalysis(t.type, out.datasets.length);
+    out.analysis = (t.analysis && t.analysis.kind) ? { kind: t.analysis.kind, opts: t.analysis.opts || {} } : defaultAnalysis(t.type, out.datasets.length); if (t.analysis && t.analysis.off) out.analysis.off = true; if (t.analysis && t.analysis.auto === false) out.analysis.auto = false;
     return out;
 }
 function loadProject(p, quiet) {
@@ -3427,10 +3454,11 @@ const ANALYSES = {
         { id: 'linreg', label: 'Simple linear regression', hint: 'Best-fit straight line with slope, intercept, R² and a test of whether the slope differs from zero.' },
         { id: 'corr', label: 'Correlation (X vs. Y)', hint: 'Pearson or Spearman correlation between X and each data set.' },
         { id: 'auc', label: 'Area under the curve', hint: 'Trapezoidal area under the mean curve of each data set, above a baseline.' },
+        { id: 'anova2', label: 'Two-way ANOVA (X categories × data sets)', hint: 'Treats each X value or text label (A, B, C…) as a category and tests the X factor, the data-set factor and their interaction. Post tests can compare data sets within each X, X categories within each data set, or both; brackets are drawn on bar, stacked and category graphs.' },
         { id: 'desc', label: 'Descriptive statistics', hint: 'Summary statistics of all Y values of each data set.' }
     ],
     grouped: [
-        { id: 'anova2', label: 'Two-way ANOVA', hint: 'Tests the row factor, the column factor and their interaction. Post tests compare groups within each row (brackets are drawn from those) or the main effects.' },
+        { id: 'anova2', label: 'Two-way ANOVA', hint: 'Tests the row factor, the column factor and their interaction. Post tests compare data sets within each row, rows within each data set, both, or the main effects. Brackets are drawn on every grouped graph, including stacked bars (comparisons inside one stack appear beside the bar).' },
         { id: 'multit', label: 'Multiple t tests (one per row)', hint: 'An unpaired t test for each row comparing two data sets, corrected for multiple comparisons.' },
         { id: 'desc', label: 'Descriptive statistics', hint: 'n, mean, SD and SEM for each cell of the table.' }
     ],
@@ -3450,9 +3478,10 @@ function runAnalysis(t) {
         if (filled === 2) { t.analysis.kind = 'ttest'; const fi = columnGroups(t).map((g, i) => Stats.nums(g).length ? i : -1).filter(i => i >= 0); const o = aOpts(t, 'ttest', { a: 0, b: 1, method: 'unpaired' }); o.a = fi[0]; o.b = fi[1]; }
         else if (filled >= 3) t.analysis.kind = 'anova1';
     }
+    if (t.analysis.off) return { title: 'Analysis turned off', off: true, blocks: [{ note: 'The analysis is turned off for this table, so no results or significance marks are shown. Tick “Show analysis” in the Analyze tab to turn it back on.', info: true }], comparisons: [], fits: [], summary: null };
     if (t.type === 'xy' && ['fit', 'linreg', 'corr', 'auc'].includes(t.analysis.kind) && xyIsCat(t)) {
         const C = xyCategories(t); const R = { title: 'Summary by X category', blocks: [], comparisons: [], fits: [], summary: null };
-        R.blocks.push({ note: 'X holds text labels (for example A, B, C), so each label is treated as a category and the graph is drawn as a bar chart. ' + list.find(a => a.id === t.analysis.kind).label + ' needs numbers in the X column. To compare the categories statistically, put the data in a Grouped table (two-way ANOVA) or a Column table (one-way ANOVA).' });
+        R.blocks.push({ note: 'X holds text labels (for example A, B, C), so each label is treated as a category and the graph is drawn as a bar chart. ' + list.find(a => a.id === t.analysis.kind).label + ' needs numbers in the X column. To compare the categories statistically, choose “Two-way ANOVA (X categories × data sets)” in the Analyze tab.' });
         const rows = []; t.datasets.forEach((d, ds) => C.labels.forEach((l, i) => { const dd = Stats.describe(C.cells[ds][i]); if (dd.n) rows.push([l, dsName(t, ds), dd.n, F(dd.mean), F(dd.sd), F(dd.sem), F(dd.median), F(dd.min), F(dd.max)]); }));
         R.blocks.push({ table: { head: ['X', 'Data set', 'n', 'Mean', 'SD', 'SEM', 'Median', 'Min', 'Max'], rows } });
         return R;
@@ -3718,7 +3747,7 @@ const RUNNERS = {
         const main = a.rows.find(x => x.name === 'Column factor'); const inter = a.rows.find(x => x.name === 'Interaction');
         R.blocks.push({ verdict: { p: Math.min(...a.rows.map(x => x.p)), text: a.rows.map(x => `${x.name}: ${pText(x.p)}`).join(' · ') } });
         R.blocks.push({ h: 'ANOVA table' });
-        const lab = n => n === 'Row factor' ? `Row factor (${t.rtTitle || 'rows'})` : n === 'Column factor' ? 'Column factor (data sets)' : n;
+        const lab = n => n === 'Row factor' ? (t.type === 'xy' ? `X factor (${t.xTitle || t.graph.xTitle || 'X categories'})` : `Row factor (${t.rtTitle || 'rows'})`) : n === 'Column factor' ? 'Column factor (data sets)' : n;
         R.blocks.push({ table: { head: ['Source of variation', '% of total variation', 'SS', 'DF', 'MS', 'F (DFn, DFd)', 'P value', 'Summary'], rows: a.rows.map(x => [lab(x.name), F(x.pct, 3), F(x.ss), x.df, F(x.ms), `F (${x.df}, ${a.dfe}) = ${F(x.F)}`, pText(x.p), Stats.sigStars(x.p)]).concat([['Residual', F(a.residual.pct, 3), F(a.residual.ss), a.residual.df, F(a.residual.ms), '', '', '']]), starsCol: 7 } });
         if (!a.interaction) R.blocks.push({ note: a.allOne ? 'Only one value per cell: the interaction cannot be tested, so a model without interaction was fitted.' : 'Some cells are empty: the interaction cannot be estimated, so a model without interaction was fitted.', info: true });
         R.blocks.push({ note: 'Sums of squares are Type III, so the results are valid with unequal numbers of replicates.', info: true });
@@ -3727,8 +3756,8 @@ const RUNNERS = {
         if (o.compare !== 'none') {
             const fam = []; const A = G.rows.length, B = t.datasets.length; const mse = a.mse, dfe = a.dfe;
             const cellN = (r, ds) => G.rows[r][ds].length, cellM = (r, ds) => Stats.mean(G.rows[r][ds]);
-            if (o.compare === 'withinRow') for (let r = 0; r < A; r++) for (let i = 0; i < B; i++) for (let j = i + 1; j < B; j++) { if (!cellN(r, i) || !cellN(r, j)) continue; fam.push({ label: `${G.labels[r]}: ${names[i]} vs. ${names[j]}`, diff: cellM(r, i) - cellM(r, j), se: Math.sqrt(mse * (1 / cellN(r, i) + 1 / cellN(r, j))), ep: [{ row: r, ds: i }, { row: r, ds: j }], key: `g${r}:${i}-${j}`, kq: B }); }
-            if (o.compare === 'withinCol') for (let ds = 0; ds < B; ds++) for (let r1 = 0; r1 < A; r1++) for (let r2 = r1 + 1; r2 < A; r2++) { if (!cellN(r1, ds) || !cellN(r2, ds)) continue; fam.push({ label: `${names[ds]}: ${G.labels[r1]} vs. ${G.labels[r2]}`, diff: cellM(r1, ds) - cellM(r2, ds), se: Math.sqrt(mse * (1 / cellN(r1, ds) + 1 / cellN(r2, ds))), ep: [{ row: r1, ds }, { row: r2, ds }], key: `k${ds}:${r1}-${r2}`, kq: A }); }
+            if (o.compare === 'withinRow' || o.compare === 'both') for (let r = 0; r < A; r++) for (let i = 0; i < B; i++) for (let j = i + 1; j < B; j++) { if (!cellN(r, i) || !cellN(r, j)) continue; fam.push({ label: `${G.labels[r]}: ${names[i]} vs. ${names[j]}`, diff: cellM(r, i) - cellM(r, j), se: Math.sqrt(mse * (1 / cellN(r, i) + 1 / cellN(r, j))), ep: [{ row: r, ds: i }, { row: r, ds: j }], key: `g${r}:${i}-${j}`, kq: B }); }
+            if (o.compare === 'withinCol' || o.compare === 'both') for (let ds = 0; ds < B; ds++) for (let r1 = 0; r1 < A; r1++) for (let r2 = r1 + 1; r2 < A; r2++) { if (!cellN(r1, ds) || !cellN(r2, ds)) continue; fam.push({ label: `${names[ds]}: ${G.labels[r1]} vs. ${G.labels[r2]}`, diff: cellM(r1, ds) - cellM(r2, ds), se: Math.sqrt(mse * (1 / cellN(r1, ds) + 1 / cellN(r2, ds))), ep: [{ row: r1, ds }, { row: r2, ds }], key: `k${ds}:${r1}-${r2}`, kq: A }); }
             if (o.compare === 'mainCol' || o.compare === 'mainRow') {
                 const L = o.compare === 'mainCol' ? B : A; const means = [], vars = [];
                 for (let q = 0; q < L; q++) { let m = 0, v = 0, c = 0; const other = o.compare === 'mainCol' ? A : B; for (let s = 0; s < other; s++) { const r = o.compare === 'mainCol' ? s : q, ds = o.compare === 'mainCol' ? q : s; if (cellN(r, ds)) { m += cellM(r, ds); v += 1 / cellN(r, ds); c++; } } means.push(c ? m / c : NaN); vars.push(c ? mse * v / (c * c) : NaN); }
@@ -3746,10 +3775,10 @@ const RUNNERS = {
                 else { c.p = c.praw; tc = Stats.qt(0.975, dfe); }
                 c.ciLo = c.diff - tc * c.se; c.ciHi = c.diff + tc * c.se;
             });
-            const cmpLabel = { withinRow: 'Within each row, compare columns (simple effects)', withinCol: 'Within each column, compare rows (simple effects)', mainCol: 'Compare column means (main column effect)', mainRow: 'Compare row means (main row effect)' }[o.compare];
+            const cmpLabel = { withinRow: 'Within each row, compare data sets (simple effects)', withinCol: 'Within each data set, compare rows (simple effects)', both: 'Compare data sets within each row and rows within each data set (simple effects)', mainCol: 'Compare column means (main column effect)', mainRow: 'Compare row means (main row effect)' }[o.compare];
             R.blocks.push({ h: `${POSTHOC_LABEL[meth]}'s multiple comparisons – ${cmpLabel}` });
             R.blocks.push({ table: { head: ['Comparison', 'Mean diff.', '95% CI of diff.', 'Significant?', 'Summary', 'Adjusted P value'], rows: fam.map(c => [c.label, F(c.diff), ciTxt(c.ciLo, c.ciHi), yesNo(c.p), Stats.sigStars(c.p), FP(c.p)]), starsCol: 4 } });
-            if (meth === 'tukey' && (o.compare === 'withinRow' || o.compare === 'withinCol')) R.blocks.push({ note: 'Tukey adjustment is applied within each row (or column) separately.', info: true });
+            if (meth === 'tukey' && ['withinRow', 'withinCol', 'both'].includes(o.compare)) R.blocks.push({ note: 'Tukey adjustment is applied within each row (or column) separately.', info: true });
             fam.forEach(c => { if (c.ep) R.comparisons.push({ key: c.key, a: c.ep[0], b: c.ep[1], p: c.p, label: c.label }); });
             cmps = fam;
         }
@@ -3757,6 +3786,7 @@ const RUNNERS = {
         R.blocks.push({ table: { head: ['Row'].concat(names), rows: G.rows.map((row, r) => [G.labels[r]].concat(row.map(v => v.length ? `${F(Stats.mean(v))} (n=${v.length})` : '—'))) } });
         R.summary = { p: (inter || main).p, text: a.rows.map(x => `${x.name.replace(' factor', '')}: ${FP(x.p)}`).join(' · ') };
     },
+    'xy.anova2': (t, R) => RUNNERS['grouped.anova2'](t, R),
     'grouped.multit': (t, R) => {
         const o = aOpts(t, 'multit', { a: 0, b: 1, welch: false, correction: 'holm' }); const G = groupedCells(t); const names = t.datasets.map((d, i) => dsName(t, i));
         if (t.datasets.length < 2) { R.blocks.push({ note: 'Add a second data set.' }); return; }
@@ -3846,7 +3876,7 @@ function renderResults(t, R) {
     R.blocks.forEach(b => {
         if (b.h) h += `<h3>${(b.h)}</h3>`;
         else if (b.verdict) { const s = Stats.isNum(b.verdict.p) ? Stats.sigStars(b.verdict.p) : ''; h += `<div class="verdict ${b.verdict.p < 0.05 ? '' : 'ns'}">${s ? `<b class="stars ${s === 'ns' ? 'ns' : ''}">${s}</b>` : ''}<span>${(b.verdict.text)}</span></div>`; }
-        else if (b.note) h += `<div class="note ${b.info ? 'info' : ''}">${b.info ? 'ℹ️' : '⚠️'} ${(b.note)}</div>`;
+        else if (b.note) h += `<div class="note ${b.info ? 'note-i' : ''}">${b.info ? 'ℹ️' : '⚠️'} ${(b.note)}</div>`;
         else if (b.table) {
             const tb = b.table; h += '<div class="tbl-scroll"><table>';
             if (tb.head) h += '<thead><tr>' + tb.head.map(c => `<th>${(c)}</th>`).join('') + '</tr></thead>';
@@ -3968,7 +3998,7 @@ function autoXYType(t, cat) {
 /* error bars and individual values for stacked bars: each segment's error bar sits on top of that segment,
    and its values are drawn shifted by the height of the segments below it */
 function stackExtras(t, g, cells, xs, data, yAll, lw, markerFor, w) { // cells[ds][i] = values
-    const L = xs.length; const base = new Array(L).fill(0);
+    const L = xs.length; const base = new Array(L).fill(0); const segs = cells.map(() => []); const colTop = new Array(L).fill(-Infinity);
     cells.forEach((col, ds) => {
         const color = colorOf(t, ds); const name = dsName(t, ds); const ce = col.map(v => v && v.length ? centerErr(v, g) : null);
         const tops = ce.map((e, i) => e ? base[i] + e.c : null);
@@ -3981,8 +4011,13 @@ function stackExtras(t, g, cells, xs, data, yAll, lw, markerFor, w) { // cells[d
             col.forEach((v, i) => { if (!v || !v.length || !ce[i]) return; v.forEach((y, k) => { px.push(xs[i] + (v.length > 1 ? ((k / (v.length - 1)) - 0.5) * w * 0.55 : 0)); py.push(base[i] + y); tx.push(y); }); });
             if (px.length) { data.push({ type: 'scatter', mode: 'markers', x: px, y: py, customdata: tx, marker: markerFor(ds, color, { size: Math.max(3, (+g.pointSize || 7) * 0.75) }), showlegend: false, legendgroup: 'd' + ds, hovertemplate: `${esc(name)}: %{customdata}<extra></extra>` }); yAll.push(...py); }
         }
-        ce.forEach((e, i) => { if (e) { base[i] += e.c; yAll.push(base[i]); } });
+        ce.forEach((e, i) => { if (!e) return; const pts = g.points && col[i] && col[i].length ? Math.max(...col[i]) : -Infinity; const top = base[i] + Math.max(e.c, g.err !== 'none' ? e.hi : e.c, pts);
+            segs[ds][i] = { mid: base[i] + e.c / 2, top }; colTop[i] = Math.max(colTop[i], top); base[i] += e.c; yAll.push(base[i]); });
     });
+    return { segs, colTop };
+}
+function stackKeys(S, L, B, keyOf, tops, segs) { // stacked bars: brackets between bars sit above the whole stack; segment midpoints for brackets inside a bar
+    for (let i = 0; i < L; i++) for (let ds = 0; ds < B; ds++) { const sg = S.segs[ds] && S.segs[ds][i]; if (!sg) continue; segs[keyOf(i, ds)] = sg; if (isFinite(S.colTop[i])) tops[keyOf(i, ds)] = S.colTop[i]; }
 }
 /* which data set a trace belongs to (for click-to-style) */
 function traceDs(t, tr) {
@@ -4012,7 +4047,7 @@ function applyGraphStyles(t, g, data, layout) {
 }
 function buildGraph(t, R) {
     const dsName = (tt, ds) => gLabel(tt, ds); const esc = s => plotText(s); // rich names on the graph
-    let g = t.graph; const lw = +g.lineWidth || 1.5; const data = []; const tops = {}; let catAxis = null; let yAll = [];
+    let g = t.graph; const lw = +g.lineWidth || 1.5; const data = []; const tops = {}; const segs = {}; let barHalf = 0.06; let catAxis = null; let yAll = [];
     const allowed = graphTypesFor(t).map(x => x[0]); if (!allowed.includes(g.type)) g.type = allowed[0];
     const xyCat = t.type === 'xy' && xyIsCat(t); if (t.type === 'xy') autoXYType(t, xyCat);
     if (isSummary(t)) g = Object.assign({}, t.graph, { points: false, err: ['range', 'iqr'].includes(t.graph.err) ? 'sd' : t.graph.err }); // no individual values to show
@@ -4085,9 +4120,9 @@ function buildGraph(t, R) {
                 const px = [], py = []; G.rows.forEach((row, r) => { const v = row[ds]; const sx = swarm(v, xs[r], bw * 0.42, yScale, +g.pointSize || 7); px.push(...sx); py.push(...v); });
                 data.push({ type: 'scatter', mode: 'markers', x: px, y: py, name, marker: markerFor(ds, color), showlegend: g.type === 'gdots', legendgroup: 'd' + ds, hovertemplate: `${esc(name)}: %{y}<extra></extra>` });
             }
-            G.rows.forEach((row, r) => { const e = ce[r]; if (!e) return; setTop(r, ds, Math.max(e.hi, g.points ? Math.max(...row[ds]) : e.hi, g.type === 'gbox' ? Math.max(...row[ds]) : -Infinity)); yAll.push(...row[ds], e.lo); });
+            G.rows.forEach((row, r) => { const e = ce[r]; if (!e) return; if (g.type === 'ginter') segs[keyOf(r, ds)] = { mid: e.c, top: e.hi }; setTop(r, ds, Math.max(e.hi, g.points ? Math.max(...row[ds]) : e.hi, g.type === 'gbox' ? Math.max(...row[ds]) : -Infinity)); yAll.push(...row[ds], e.lo); });
         }
-        if (g.type === 'stacked') { yAll = [0]; stackExtras(t, g, t.datasets.map((d, ds) => G.rows.map(row => row[ds])), G.rows.map((r, i) => i), data, yAll, lw, markerFor, 0.6 * (+g.barWidth || 0.6) / 0.6); }
+        if (g.type === 'stacked') { yAll = [0]; const sw = 0.6 * (+g.barWidth || 0.6) / 0.6; const S = stackExtras(t, g, t.datasets.map((d, ds) => G.rows.map(row => row[ds])), G.rows.map((r, i) => i), data, yAll, lw, markerFor, sw); stackKeys(S, A, B, keyOf, tops, segs); barHalf = sw / 2; }
         catAxis = { tickvals: G.rows.map((r, i) => i), ticktext: G.labels, range: [-0.6, A - 0.4] };
         if (!xTitle && t.rtTitle) xTitle = t.rtTitle;
     }
@@ -4109,9 +4144,9 @@ function buildGraph(t, R) {
                     if (g.points && !stack) { const px = [], py = []; C.cells[ds].forEach((v, i) => v.forEach((y, k) => { px.push(xs[i] + (v.length > 1 ? ((k / (v.length - 1)) - 0.5) * w * 0.5 : 0)); py.push(y); }));
                         data.push({ type: 'scatter', mode: 'markers', x: px, y: py, marker: markerFor(ds, color, { size: Math.max(3, (+g.pointSize || 7) * 0.8) }), showlegend: false, legendgroup: 'd' + ds, hovertemplate: `${esc(name)}: %{y}<extra></extra>` });
                         yAll.push(...py); }
-                    ce.forEach((e, i) => { if (!e) return; if (stack) { sums[i] += e.c; yAll.push(sums[i]); } else yAll.push(e.lo, e.hi); });
+                    ce.forEach((e, i) => { if (!e) return; positions[keyOf(i, ds)] = xs[i]; if (stack) { sums[i] += e.c; yAll.push(sums[i]); } else { yAll.push(e.lo, e.hi); setTop(i, ds, Math.max(e.hi, g.points ? Math.max(...C.cells[ds][i]) : e.hi)); } });
                 });
-                if (stack) stackExtras(t, g, C.cells, pos, data, yAll, lw, markerFor, w);
+                if (stack) { const S = stackExtras(t, g, C.cells, pos, data, yAll, lw, markerFor, w); stackKeys(S, L, nds, keyOf, tops, segs); barHalf = w / 2; }
                 yAll.push(0); if (!g.yLog) yRangeMode = 'tozero';
             } else { // text X with a line, area or step graph: categories along the X axis
                 t.datasets.forEach((d, ds) => {
@@ -4122,7 +4157,7 @@ function buildGraph(t, R) {
                     if (t.nrep > 1) tr.error_y = errBar(keep.map(i => ce[i]), color, g);
                     data.push(tr);
                     if (g.points && t.nrep > 1) { const px = [], py = []; keep.forEach(i => C.cells[ds][i].forEach(y => { px.push(i); py.push(y); })); data.push({ type: 'scatter', mode: 'markers', x: px, y: py, marker: { color: rgba(color, 0.35), size: Math.max(3, (+g.pointSize || 7) * 0.6) }, showlegend: false, legendgroup: 'd' + ds, hoverinfo: 'y' }); yAll.push(...py); }
-                    keep.forEach(i => yAll.push(ce[i].lo, ce[i].hi));
+                    keep.forEach(i => { yAll.push(ce[i].lo, ce[i].hi); positions[keyOf(i, ds)] = i; segs[keyOf(i, ds)] = { mid: ce[i].c, top: ce[i].hi }; setTop(i, ds, Math.max(ce[i].hi, g.points && t.nrep > 1 ? Math.max(...C.cells[ds][i]) : ce[i].hi)); });
                 });
                 if (g.type === 'xyarea' && !g.yLog) { yRangeMode = 'tozero'; yAll.push(0); }
             }
@@ -4233,7 +4268,7 @@ function buildGraph(t, R) {
     }
     if (xyFitOK && g.showFit) { const FT = graphFits(t, R); if (FT.errors.length && t.datasets.some((d, ds) => xyPoints(t, ds).xs.length)) layout.annotations.push({ text: '⚠ Curve not fitted – ' + esc(FT.errors.join('; ')), xref: 'paper', yref: 'paper', x: 0, y: 1.02, xanchor: 'left', yanchor: 'bottom', showarrow: false, font: { size: 11, color: '#b45309' } }); }
     applyGraphStyles(t, g, data, layout);
-    return { data, layout, tops, positions, yAll, yRangeMode };
+    return { data, layout, tops, positions, yAll, yRangeMode, segs, barHalf };
 }
 
 /* ---------- significance brackets ---------- */
@@ -4243,11 +4278,11 @@ function bracketLabel(p, style) {
 }
 function addBrackets(t, R, G) {
     const a = t.annot; if (!a.show) return [];
-    if (t.type !== 'column' && t.type !== 'grouped') return [];
-    if (t.type === 'grouped' && ['stacked', 'ginter'].includes(t.graph.type)) return [];
+    if (t.analysis && t.analysis.off) return [];
+    if (t.type !== 'column' && t.type !== 'grouped' && t.type !== 'xy') return [];
     const items = [];
     (R.comparisons || []).forEach(c => { if (a.hidden[c.key]) return; if (a.hideNS && !(c.p < 0.05)) return; items.push({ key: c.key, a: c.a, b: c.b, text: a.textOverride[c.key] ? plotText(a.textOverride[c.key]) : bracketLabel(c.p, a.style) }); });
-    (a.custom || []).forEach((c, i) => { if (c.a == null || c.b == null || c.a === c.b) return; const parse = v => t.type === 'grouped' ? { row: +String(v).split(':')[0], ds: +String(v).split(':')[1] } : { ds: +v }; items.push({ key: 'u' + i, a: parse(c.a), b: parse(c.b), text: c.text || '*' }); });
+    (a.custom || []).forEach((c, i) => { if (c.a == null || c.b == null || c.a === c.b) return; const parse = v => t.type !== 'column' ? { row: +String(v).split(':')[0], ds: +String(v).split(':')[1] } : { ds: +v }; items.push({ key: 'u' + i, a: parse(c.a), b: parse(c.b), text: c.text || '*' }); });
     if (!items.length) return [];
     const log = !!t.graph.yLog; const T = v => log ? Math.log10(Math.max(v, 1e-300)) : v; const U = v => log ? Math.pow(10, v) : v;
     const pos = ep => G.positions[`${ep.row == null ? '' : ep.row}|${ep.ds}`];
@@ -4256,7 +4291,10 @@ function addBrackets(t, R, G) {
     let lo = Math.min(...fin), hi = Math.max(...fin); if (G.yRangeMode === 'tozero' && !log) lo = Math.min(0, lo);
     const span = (hi - lo) || 1; const gap = span * 0.06, tip = span * 0.025, step = span * (a.style === 'both' ? 0.17 : 0.085) * (a.fontSize / 14);
     const placed = []; const out = [];
-    const sortable = items.map(it => { const x1 = pos(it.a), x2 = pos(it.b); return Object.assign(it, { x1: Math.min(x1, x2), x2: Math.max(x1, x2) }); }).filter(it => Stats.isNum(it.x1) && Stats.isNum(it.x2));
+    let sortable = items.map(it => { const x1 = pos(it.a), x2 = pos(it.b); return Object.assign(it, { x1: Math.min(x1, x2), x2: Math.max(x1, x2) }); }).filter(it => Stats.isNum(it.x1) && Stats.isNum(it.x2));
+    const segOf = ep => (G.segs || {})[`${ep.row == null ? '' : ep.row}|${ep.ds}`];
+    const vert = sortable.filter(it => Math.abs(it.x1 - it.x2) < 1e-9 && segOf(it.a) && segOf(it.b)); // both ends at the same X (stacked segments, interaction/line points)
+    sortable = sortable.filter(it => !vert.includes(it));
     sortable.sort((p, q) => (p.x2 - p.x1) - (q.x2 - q.x1) || p.x1 - q.x1);
     sortable.forEach(it => {
         let y = topAt(it.x1, it.x2); if (!isFinite(y)) y = hi; y += gap;
@@ -4264,13 +4302,27 @@ function addBrackets(t, R, G) {
         if (a.bracketY[it.key] != null && Stats.isNum(a.bracketY[it.key])) y = T(a.bracketY[it.key]);
         placed.push({ x1: it.x1, x2: it.x2, y }); out.push(Object.assign(it, { y }));
     });
-    const lw = +a.lineWidth || 1.2; let maxY = hi;
+    const lw = +a.lineWidth || 1.2; let maxY = hi; const shared = Object.keys(G.segs || {}).length > 0;
     out.forEach(it => {
         const inset = 0.04; const xa = it.x1 + (it.x2 - it.x1 > 0.2 ? inset : 0), xb = it.x2 - (it.x2 - it.x1 > 0.2 ? inset : 0);
-        G.layout.shapes.push({ type: 'path', path: `M ${xa},${U(it.y - tip)} L ${xa},${U(it.y)} L ${xb},${U(it.y)} L ${xb},${U(it.y - tip)}`, line: { color: '#000', width: lw }, layer: 'above', xref: 'x', yref: 'y' });
-        G.layout.annotations.push({ x: (it.x1 + it.x2) / 2, y: log ? it.y : U(it.y), xref: 'x', yref: 'y', text: it.text, showarrow: false, yanchor: 'bottom', yshift: it.text.includes('*') && !it.text.includes('P') ? -2 : 1, font: { size: a.fontSize, family: t.graph.font, color: '#000' }, _bk: it.key, captureevents: false });
+        // on stacked bars and line graphs every data set shares one X, so a bracket between two X positions takes its data set's colour
+        const bc = shared && it.a.ds === it.b.ds && it.a.row !== it.b.row ? colorOf(t, it.a.ds) : '#000';
+        G.layout.shapes.push({ type: 'path', path: `M ${xa},${U(it.y - tip)} L ${xa},${U(it.y)} L ${xb},${U(it.y)} L ${xb},${U(it.y - tip)}`, line: { color: bc, width: lw }, layer: 'above', xref: 'x', yref: 'y' });
+        G.layout.annotations.push({ x: (it.x1 + it.x2) / 2, y: log ? it.y : U(it.y), xref: 'x', yref: 'y', text: it.text, showarrow: false, yanchor: 'bottom', yshift: it.text.includes('*') && !it.text.includes('P') ? -2 : 1, font: { size: a.fontSize, family: t.graph.font, color: bc }, _bk: it.key, captureevents: false });
         maxY = Math.max(maxY, it.y + step * 0.9);
     });
+    // brackets between two segments of one stacked bar (or two points at one X): drawn upright beside the bar
+    const vPlaced = []; let maxX = -Infinity; const vstep = 0.11 * (a.fontSize / 14) * (a.style === 'both' ? 1.6 : 1);
+    vert.map(it => { const ya = T(segOf(it.a).mid), yb = T(segOf(it.b).mid); return Object.assign(it, { ylo: Math.min(ya, yb), yhi: Math.max(ya, yb) }); })
+        .sort((p, q) => (p.yhi - p.ylo) - (q.yhi - q.ylo)).forEach(it => {
+            let lvl = 0; vPlaced.forEach(p => { if (Math.abs(p.x - it.x1) < 1e-9 && p.ylo <= it.yhi && p.yhi >= it.ylo) lvl = Math.max(lvl, p.lvl + 1); });
+            vPlaced.push({ x: it.x1, ylo: it.ylo, yhi: it.yhi, lvl });
+            const bx = it.x1 + (G.barHalf || 0.06) + 0.04 + lvl * vstep, tk = 0.025;
+            G.layout.shapes.push({ type: 'path', path: `M ${bx - tk},${U(it.ylo)} L ${bx},${U(it.ylo)} L ${bx},${U(it.yhi)} L ${bx - tk},${U(it.yhi)}`, line: { color: '#000', width: lw }, layer: 'above', xref: 'x', yref: 'y' });
+            G.layout.annotations.push({ x: bx, y: log ? (it.ylo + it.yhi) / 2 : U((it.ylo + it.yhi) / 2), xref: 'x', yref: 'y', text: it.text, showarrow: false, xanchor: 'left', xshift: 2, font: { size: a.fontSize, family: t.graph.font, color: '#000' }, _bk: it.key, captureevents: false });
+            maxX = Math.max(maxX, bx + vstep + 0.12 * String(it.text).replace(/<[^>]+>/g, '').length / 4); out.push(it);
+        });
+    if (isFinite(maxX) && Array.isArray(G.layout.xaxis.range) && maxX > G.layout.xaxis.range[1]) G.layout.xaxis.range = [G.layout.xaxis.range[0], maxX];
     if (!G.layout.yaxis.range || G.layout.yaxis.autorange !== false) {
         const yMin = parseNum(t.graph.yMin);
         G.layout.yaxis.range = [Stats.isNum(yMin) ? T(yMin) : (G.yRangeMode === 'tozero' && !log ? Math.min(0, lo) : lo - span * 0.05), maxY]; G.layout.yaxis.autorange = false;
@@ -4291,7 +4343,7 @@ function renderGraph(t, R) {
     catch (err) { console.error(err); plotMsg('Could not draw the graph: ' + err.message); return; }
     const ann = G.layout.annotations; state.lastPlot = { annIndex: ann.map(a => a._bk ? { bk: a._bk } : a._lbl != null ? { lbl: a._lbl } : null) };
     ann.forEach(a => { delete a._bk; delete a._lbl; });
-    const config = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toggleSpikelines', 'hoverCompareCartesian', 'hoverClosestCartesian', 'toImage'], modeBarButtonsToAdd: [{ name: 'Download PNG (3×)', icon: Plotly.Icons.camera, click: () => { const b = document.getElementById('quickPngBtn'); if (b) b.click(); } }],
+    const config = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toggleSpikelines', 'hoverCompareCartesian', 'hoverClosestCartesian', 'toImage'], modeBarButtonsToAdd: [{ name: 'Download PNG (3×)', icon: Plotly.Icons.camera, click: () => { const b = document.getElementById('quickPngBtn'); if (b) b.click(); } }, { name: 'Download SVG (vector)', icon: { width: 1000, height: 1000, path: 'M450 80h100v460l150-150 70 70-270 270-270-270 70-70 150 150zM150 840h700v100H150z' }, click: () => { const b = document.getElementById('quickSvgBtn'); if (b) b.click(); } }],
         toImageButtonOptions: { format: 'png', scale: 3, filename: safeName(t.name) }, editable: false,
         edits: state.editLabels ? { annotationPosition: true, annotationText: false, axisTitleText: false, titleText: false, legendPosition: true } : {} };
     if (state.editLabels) G.layout.annotations.forEach(a => { a.captureevents = true; });
@@ -4404,6 +4456,8 @@ function syncPanels() {
     const t = active(); if (!t) return;
     document.querySelectorAll('[data-g]').forEach(el => { const v = t.graph[el.dataset.g]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
     document.querySelectorAll('[data-a]').forEach(el => { const v = t.annot[el.dataset.a]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
+    $('anaShow').checked = !t.analysis.off; document.querySelectorAll('.ana-sub').forEach(el => { el.disabled = !!t.analysis.off; el.closest('label').classList.toggle('dim', !!t.analysis.off); });
+    ['analysisSel', 'analysisOpts', 'showResultsBtn'].forEach(id => $(id).classList.toggle('ana-off', !!t.analysis.off));
     $('editLabelsBtn').classList.toggle('active', state.editLabels);
     document.querySelectorAll('[data-gtypes]').forEach(el => { if (el.dataset.types && !el.dataset.types.split(' ').includes(t.type)) return; el.style.display = el.dataset.gtypes.split(' ').includes(t.graph.type) ? '' : 'none'; });
     { const pt = document.querySelector('[data-g="points"]'); if (pt) { const sm = isSummary(t); pt.disabled = sm; if (sm) pt.checked = false; pt.closest('label').title = sm ? 'Individual points need replicate values; this table is entered as Mean, ' + (t.entry === 'sem' ? 'SEM' : 'SD') + ' and N.' : ''; }
@@ -4454,9 +4508,9 @@ function renderAnalysisOpts(t) {
         h += `<div class="field"><label>Constrain parameters <span class="info" data-tip="Type a value to fix a parameter (e.g. Bottom = 0, Top = 100). Leave blank to fit it.">i</span></label><table class="param-table">${M.params.map((p, i) => `<tr><td>${esc(p)}</td><td><input type="text" data-fix="${i}" placeholder="fit" value="${esc((o.fixed || {})[i] ?? '')}"></td></tr>`).join('')}</table></div>`;
     } else if (t.type === 'xy' && kind === 'auc') {
         const o = aOpts(t, 'auc', { baseline: 0 }); h += `<div class="field"><label>Baseline (Y)</label><input type="text" data-opt="baseline" value="${esc(o.baseline)}"></div>`;
-    } else if (t.type === 'grouped' && kind === 'anova2') {
+    } else if ((t.type === 'grouped' || t.type === 'xy') && kind === 'anova2') {
         const o = aOpts(t, 'anova2', { compare: 'withinRow', method: 'sidak' });
-        h += optSel('compare', 'Multiple comparisons', [['withinRow', 'Within each row, compare data sets'], ['withinCol', 'Within each data set, compare rows'], ['mainCol', 'Main column effect (compare data set means)'], ['mainRow', 'Main row effect (compare row means)'], ['none', 'No multiple comparisons']], o.compare);
+        h += optSel('compare', 'Multiple comparisons', (t.type === 'xy' ? [['withinRow', 'Within each X, compare data sets'], ['withinCol', 'Within each data set, compare X categories'], ['both', 'Both (data sets within each X and X within each data set)']] : [['withinRow', 'Within each row, compare data sets'], ['withinCol', 'Within each data set, compare rows'], ['both', 'Both (data sets within each row and rows within each data set)']]).concat([ ['mainCol', 'Main column effect (compare data set means)'], ['mainRow', 'Main row effect (compare row means)'], ['none', 'No multiple comparisons']]), o.compare);
         if (o.compare !== 'none') h += optSel('method', 'Correction', [['sidak', 'Šídák'], ['tukey', 'Tukey'], ['holm', 'Holm–Šídák'], ['bonferroni', 'Bonferroni'], ['fisher', 'None (Fisher\'s LSD)']], o.method);
     } else if (t.type === 'grouped' && kind === 'multit') {
         const o = aOpts(t, 'multit', { a: 0, b: 1, welch: false, correction: 'holm' });
@@ -4483,7 +4537,8 @@ function renderAnalysisSummary(t, R) {
 }
 function renderCmpList(t, R) {
     const host = $('cmpList'); const list = (R && R.comparisons) || [];
-    if (t.type !== 'column' && t.type !== 'grouped') { host.innerHTML = '<div class="muted">Brackets are available for Column and Grouped graphs.</div>'; return; }
+    if (t.analysis.off) { host.innerHTML = '<div class="muted">The analysis is turned off (∑ Analyze tab → Show analysis), so no brackets are drawn.</div>'; return; }
+    if (t.type !== 'column' && t.type !== 'grouped' && t.type !== 'xy') { host.innerHTML = '<div class="muted">Brackets are available for Column, Grouped and XY bar/category graphs.</div>'; return; }
     if (!list.length) { host.innerHTML = '<div class="muted">No comparisons yet – choose an analysis with multiple comparisons (e.g. one-way ANOVA with Tukey) in the ∑ Analyze tab.</div>'; return; }
     host.innerHTML = list.map(c => `<label class="cmp-item"><input type="checkbox" data-key="${esc(c.key)}" ${t.annot.hidden[c.key] ? '' : 'checked'}><span class="cmp-name" title="${esc(c.label)}">${esc(c.label)}</span>${starsHtml(c.p)}</label>`).join('');
     host.querySelectorAll('input[data-key]').forEach(el => el.addEventListener('change', () => { if (el.checked) delete t.annot.hidden[el.dataset.key]; else t.annot.hidden[el.dataset.key] = true; scheduleSave(); renderGraph(t, state.result); }));
@@ -4491,7 +4546,7 @@ function renderCmpList(t, R) {
 function renderCustomLists(t) {
     // custom bracket endpoint selects
     let opts = [];
-    if (t.type === 'grouped') { const G = groupedCells(t); G.labels.forEach((l, r) => t.datasets.forEach((d, ds) => opts.push([`${r}:${ds}`, `${l} – ${dsName(t, ds)}`]))); }
+    if (t.type === 'grouped' || t.type === 'xy') { const G = groupedCells(t); G.labels.forEach((l, r) => t.datasets.forEach((d, ds) => opts.push([`${r}:${ds}`, `${l} – ${dsName(t, ds)}`]))); }
     else opts = t.datasets.map((d, i) => [String(i), dsName(t, i)]);
     const html = opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
     $('cbFrom').innerHTML = html; $('cbTo').innerHTML = html; if (opts[1]) $('cbTo').value = opts[1][0];
@@ -4675,6 +4730,7 @@ function init() {
     bind('undoBtn', 'click', undo); bind('redoBtn', 'click', redo);
     bind('editLabelsBtn', 'click', () => { state.editLabels = !state.editLabels; syncPanels(); if (state.view === 'data' || state.view === 'results') setView('graph'); renderGraph(active(), state.result); toast(state.editLabels ? 'Edit mode: click any title, label, legend entry, bar, line, point or axis to change it (text, symbols, colour, size, grid…). Click an empty part of the graph for overall style. Drag labels and the legend to move them.' : 'Edit mode off', '', 5200); });
     bind('quickPngBtn', 'click', () => { $('exFormat').value = 'png'; $('exScale').value = '3'; exportImage(); });
+    bind('quickSvgBtn', 'click', () => { const f = $('exFormat').value; $('exFormat').value = 'svg'; exportImage(); setTimeout(() => { $('exFormat').value = f; }, 0); });
     // data tab
     bind('newTableBtn', 'click', () => openNewTable()); bind('ntCreate', 'click', createFromModal);
     bind('importBtn', 'click', () => openImport()); bind('esImport', 'click', () => openImport());
@@ -4701,6 +4757,7 @@ function init() {
     bind('projectFile', 'change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); });
     bind('newProjectBtn', 'click', () => confirmBox('Start a new empty project? Save the current project first if you want to keep it.', 'New project', () => { state.project = { version: APP_VERSION, tables: [], activeId: null }; state.undo = {}; state.redo = {}; renderAll(); scheduleSave(); }, 'New project'));
     // analysis
+    bind('anaShow', 'change', () => { const t = active(); if (!t) return; t.analysis.off = !$('anaShow').checked; syncPanels(); refreshOutputs(); scheduleSave(); toast(t.analysis.off ? 'Analysis turned off for this table: results and significance marks are hidden.' : 'Analysis turned on.', '', 2600); });
     bind('analysisSel', 'change', () => { const t = active(); if (!t) return; t.analysis.kind = $('analysisSel').value; t.analysis.auto = false; t.annot.hidden = {}; t.annot.bracketY = {}; t.annot.textOverride = {}; renderAnalysisOpts(t); refreshOutputs(); scheduleSave(); });
     bind('showResultsBtn', 'click', () => setView('results'));
     bind('gFitModel', 'change', () => {
@@ -4721,7 +4778,7 @@ function init() {
     }));
     document.querySelectorAll('[data-a]').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
         const t = active(); if (!t) return; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.type === 'number') { v = parseFloat(v); if (!isFinite(v)) return; }
-        t.annot[el.dataset.a] = v; if (el.dataset.a === 'style') t.annot.textOverride = {}; scheduleSave(); clearTimeout(init._a); init._a = setTimeout(() => renderGraph(t, state.result), 120);
+        t.annot[el.dataset.a] = v; if (el.dataset.a === 'style') t.annot.textOverride = {}; document.querySelectorAll(`[data-a="${el.dataset.a}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } }); scheduleSave(); clearTimeout(init._a); init._a = setTimeout(() => renderGraph(t, state.result), 120);
     }));
     bind('resetGraphBtn', 'click', () => { const t = active(); if (!t) return; const keep = { type: t.graph.type, title: t.graph.title, xTitle: t.graph.xTitle, yTitle: t.graph.yTitle }; t.graph = Object.assign(defaultGraph(t.type), keep); t.annot.bracketY = {}; renderPanels(); renderGraph(t, state.result); scheduleSave(); });
     bind('cbAdd', 'click', () => { const t = active(); if (!t) return; const a = $('cbFrom').value, b = $('cbTo').value; if (a === b) { toast('Pick two different groups.', 'warn'); return; } t.annot.custom.push({ a, b, text: $('cbText').value.trim() || '*' }); $('cbText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); });
@@ -5718,7 +5775,7 @@ const FIG_LAYOUTS = [ // id, label, rows, cols, cells [row, col, rowSpan, colSpa
 ];
 function figState() {
     const p = state.project; if (!p.figure) p.figure = {};
-    return Object.assign(p.figure, Object.assign({ layout: '2x2', rows: 2, cols: 2, rowSizes: '', colSizes: '', slots: [], lbl: 'A', lblSize: 32, lblBold: true, W: 1600, H: 1200, gap: 24, font: 1, extra: [] }, p.figure));
+    return Object.assign(p.figure, Object.assign({ layout: '2x2', rows: 2, cols: 2, rowSizes: '', colSizes: '', slots: [], lbl: 'A', lblSize: 32, lblBold: true, W: 1600, H: 1200, gap: 24, font: 1, extra: [], images: [], plbl: [], pfont: [] }, p.figure));
 }
 function figCells(F) {
     const L = FIG_LAYOUTS.find(l => l[0] === F.layout) || FIG_LAYOUTS[4];
@@ -5735,20 +5792,30 @@ function figBoxes(F) { // pixel rectangle of each panel
     return C.cells.map(([r, c, rs, cs]) => ({ x: Math.round(cx[c]), y: Math.round(cy[r]), w: Math.round(cx[c + cs] - gap - cx[c]), h: Math.round(cy[r + rs] - gap - cy[r]) }));
 }
 function figLabel(F, i) {
+    const own = (F.plbl || [])[i]; if (own != null && String(own).trim() !== '') return String(own).trim();
     const n = i + 1; const A = String.fromCharCode(65 + (i % 26)); const roman = k => { const m = [[10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]; let s = ''; m.forEach(([v, r]) => { while (k >= v) { s += r; k -= v; } }); return s; };
     switch (F.lbl) { case 'a': return A.toLowerCase(); case '1': return String(n); case '(A)': return `(${A})`; case '(a)': return `(${A.toLowerCase()})`; case 'A.': return A + '.'; case 'i': return roman(n); case 'none': return ''; default: return A; }
 }
 function figSources(F) { return state.project.tables.concat((F.extra || []).map(sanitizeTable).filter(Boolean).map(t => Object.assign(t, { _extra: true }))); }
-function figTable(F, id) { return figSources(F).find(t => t.id === id) || null; }
-function figFigure(t, w, h, F) { // Plotly figure of one table at a given size
+function figTable(F, id) { return id && !String(id).startsWith('img:') ? figSources(F).find(t => t.id === id) || null : null; }
+function figImage(F, id) { return id && String(id).startsWith('img:') ? (F.images || []).find(m => 'img:' + m.id === id) || null : null; }
+function figFilled(F, i) { return !!(figTable(F, F.slots[i]) || figImage(F, F.slots[i])); }
+function figFit(im, b) { const k = Math.min(b.w / (im.w || b.w), b.h / (im.h || b.h)); const w = (im.w || b.w) * k, h = (im.h || b.h) * k; return { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h }; }
+function figFigure(t, w, h, F, i) { // Plotly figure of one table at a given size; i = panel index for its own text size
     const R = runAnalysis(t); const G = buildGraph(t, R); addBrackets(t, R, G); addTextLabels(t, G);
     const L = G.layout; L.annotations.forEach(a => { delete a._bk; delete a._lbl; delete a.captureevents; });
-    const k = +F.font || 1;
+    const k = (+F.font || 1) * (+(F.pfont || [])[i] || 1);
     if (k !== 1) { const sc = f => { if (f && f.size) f.size = f.size * k; }; sc(L.font); if (L.title) sc(L.title.font); sc(L.legend && L.legend.font); ['xaxis', 'yaxis'].forEach(a => { sc(L[a].tickfont); sc(L[a].title && L[a].title.font); }); L.annotations.forEach(a => sc(a.font)); }
     L.width = w; L.height = h; L.autosize = false; L.dragmode = false;
     return { data: G.data, layout: L };
 }
 const FIG = { busy: false };
+function figReadImage(f) { // images are kept in the project as data URLs; big photos are scaled down to 2400 px so the session stays a sensible size
+    return new Promise((res, rej) => { const rd = new FileReader(); rd.onerror = () => rej(new Error('read error')); rd.onload = () => { const src = rd.result; const im = new Image();
+        im.onerror = () => rej(new Error('not an image this browser can show')); im.onload = () => { let w = im.naturalWidth || 800, h = im.naturalHeight || 600, out = src; const big = Math.max(w, h);
+            if (big > 2400 && !/svg/i.test(f.type)) { const k = 2400 / big; w = Math.round(w * k); h = Math.round(h * k); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); out = /png/i.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.92); }
+            res({ id: uid(), name: f.name.replace(/\.[^.]+$/, ''), src: out, w, h }); }; im.src = src; }; rd.readAsDataURL(f); });
+}
 function openFigure() {
     const F = figState(); if (!F.slots.length) F.slots = state.project.tables.map(t => t.id);
     $('figLayouts').innerHTML = FIG_LAYOUTS.map(L => { const c = figCells({ layout: L[0], rows: 2, cols: 2 }); return `<button type="button" class="fig-lay" data-lay="${L[0]}" title="${esc(L[1])}" style="grid-template-rows:repeat(${c.rows},1fr);grid-template-columns:repeat(${c.cols},1fr)">${L[0] === 'custom' ? '<span style="grid-area:1/1/3/3;background:none;font-size:11px;display:flex;align-items:center;justify-content:center;color:#00695c">custom</span>' : c.cells.map(([r, cc, rs, cs]) => `<span style="grid-area:${r + 1}/${cc + 1}/${r + 1 + rs}/${cc + 1 + cs}"></span>`).join('')}</button>`; }).join('');
@@ -5760,8 +5827,15 @@ function figSync() {
     const map = { figRows: 'rows', figCols: 'cols', figRowSizes: 'rowSizes', figColSizes: 'colSizes', figLblStyle: 'lbl', figLblSize: 'lblSize', figW: 'W', figH: 'H', figGap: 'gap', figFont: 'font' };
     Object.keys(map).forEach(id => { if (document.activeElement !== $(id)) $(id).value = F[map[id]] ?? ''; }); $('figLblBold').checked = !!F.lblBold;
     const n = figCells(F).cells.length; const src = figSources(F);
-    const opts = sel => '<option value="">— empty —</option>' + src.map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}${t._extra ? ' (from file)' : ''} · ${esc(TYPES[t.type].label)}</option>`).join('');
-    $('figSlots').innerHTML = Array.from({ length: n }, (_, i) => `<div class="fig-slot"><b>${esc(figLabel(F, i) || String(i + 1))}</b><select data-slot="${i}" aria-label="Panel ${i + 1}">${opts(F.slots[i] || '')}</select></div>`).join('');
+    const imgs = F.images || [];
+    const opts = sel => '<option value="">— empty —</option><optgroup label="Graphs">' + src.map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}${t._extra ? ' (from file)' : ''} · ${esc(TYPES[t.type].label)}</option>`).join('') + '</optgroup>'
+        + (imgs.length ? '<optgroup label="Images">' + imgs.map(m => `<option value="img:${esc(m.id)}"${'img:' + m.id === sel ? ' selected' : ''}>🖼 ${esc(m.name)}</option>`).join('') + '</optgroup>' : '');
+    const autoLbl = i => { const G = Object.assign({}, F, { plbl: [] }); return figLabel(G, i); };
+    $('figSlots').innerHTML = Array.from({ length: n }, (_, i) => { const t = figTable(F, F.slots[i]); const own = !!(t && !t._extra);
+        return `<div class="fig-slot"><b>${esc(figLabel(F, i) || String(i + 1))}</b><select data-slot="${i}" aria-label="Panel ${i + 1}">${opts(F.slots[i] || '')}</select>
+        <div class="fig-slot-opts"><label>Label <input type="text" data-plbl="${i}" value="${esc((F.plbl || [])[i] || '')}" placeholder="${esc(autoLbl(i) || 'none')}"></label>
+        <label data-tip="Text size of this panel only (titles, axis labels, ticks, legend, brackets). 1 = as on the Graph tab.">Text × <input type="number" data-pfont="${i}" min="0.3" max="4" step="0.1" value="${+(F.pfont || [])[i] || 1}"></label>
+        ${own ? `<button type="button" class="button-ghost btn-sm" data-pedit="${esc(t.id)}" data-tip="Open this graph with ✏️ Edit labels on to change titles, axis labels, symbols, colours and sizes. Come back with 🧩 Figure.">✏️ Edit</button>` : ''}</div></div>`; }).join('');
 }
 function figRender() {
     const F = figState(); const st = $('figStage'), cv = $('figCanvas'); if (!st || !cv) return; const W = +F.W || 1600, H = +F.H || 1200;
@@ -5770,10 +5844,12 @@ function figRender() {
     cv.querySelectorAll('.js-plotly-plot').forEach(d => { try { Plotly.purge(d); } catch (e) { } }); cv.innerHTML = '';
     figBoxes(F).forEach((b, i) => {
         const cell = document.createElement('div'); cell.className = 'fig-cell'; Object.assign(cell.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); cv.appendChild(cell);
-        const lab = figLabel(F, i); const t = figTable(F, F.slots[i]);
+        const lab = figLabel(F, i); const t = figTable(F, F.slots[i]); const im = figImage(F, F.slots[i]);
+        if (im) { const r = figFit(im, { x: 0, y: 0, w: b.w, h: b.h }); const img = document.createElement('img'); img.src = im.src; img.alt = im.name; Object.assign(img.style, { position: 'absolute', left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); cell.appendChild(img);
+            if (lab) { const l = document.createElement('div'); l.className = 'fig-lbl'; l.textContent = lab; l.style.fontSize = (+F.lblSize || 32) + 'px'; l.style.fontWeight = F.lblBold ? '700' : '400'; cell.appendChild(l); } return; }
         if (!t) { cell.innerHTML = `<div class="fig-empty">${esc(lab || String(i + 1))} · choose a graph</div>`; return; }
         const pd = document.createElement('div'); pd.style.width = b.w + 'px'; pd.style.height = b.h + 'px'; cell.appendChild(pd);
-        try { const fg = figFigure(t, b.w, b.h, F); Plotly.newPlot(pd, fg.data, fg.layout, { staticPlot: true, displayModeBar: false }).then(() => stackSubSup(pd)); } catch (e) { console.error(e); cell.innerHTML = `<div class="fig-empty">Could not draw “${esc(t.name)}”</div>`; }
+        try { const fg = figFigure(t, b.w, b.h, F, i); Plotly.newPlot(pd, fg.data, fg.layout, { staticPlot: true, displayModeBar: false }).then(() => stackSubSup(pd)); } catch (e) { console.error(e); cell.innerHTML = `<div class="fig-empty">Could not draw “${esc(t.name)}”</div>`; }
         if (lab) { const l = document.createElement('div'); l.className = 'fig-lbl'; l.textContent = lab; l.style.fontSize = (+F.lblSize || 32) + 'px'; l.style.fontWeight = F.lblBold ? '700' : '400'; cell.appendChild(l); }
     });
 }
@@ -5781,25 +5857,28 @@ async function figCompose(fmt, scale) {
     const F = figState(); const W = +F.W || 1600, H = +F.H || 1200; const boxes = figBoxes(F); const lsz = +F.lblSize || 32; const fw = F.lblBold ? 'bold' : 'normal';
     if (fmt === 'svg') {
         let body = '';
-        for (let i = 0; i < boxes.length; i++) { const b = boxes[i]; const t = figTable(F, F.slots[i]); if (!t) continue; const fg = figFigure(t, b.w, b.h, F);
+        for (let i = 0; i < boxes.length; i++) { const b = boxes[i]; const im = figImage(F, F.slots[i]); if (im) { const r = figFit(im, b); body += `<image x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" preserveAspectRatio="xMidYMid meet" href="${im.src}" xlink:href="${im.src}"/>`; continue; }
+            const t = figTable(F, F.slots[i]); if (!t) continue; const fg = figFigure(t, b.w, b.h, F, i);
             const url = await richToImage(fg, { format: 'svg', width: b.w, height: b.h }); let svg = url.startsWith('data:image/svg+xml;base64,') ? atob(url.split(',')[1]) : decodeURIComponent(url.slice(url.indexOf(',') + 1));
             svg = svg.replace(/<\?xml[^>]*>/, '').replace(/<svg\b/, `<svg x="${b.x}" y="${b.y}"`); body += svg; }
-        boxes.forEach((b, i) => { const lab = figLabel(F, i); if (lab && figTable(F, F.slots[i])) body += `<text x="${b.x + 6}" y="${b.y + lsz * 0.9}" font-family="Arial, sans-serif" font-size="${lsz}" font-weight="${fw}" fill="#000">${esc(lab)}</text>`; });
+        boxes.forEach((b, i) => { const lab = figLabel(F, i); if (lab && figFilled(F, i)) body += `<text x="${b.x + 6}" y="${b.y + lsz * 0.9}" font-family="Arial, sans-serif" font-size="${lsz}" font-weight="${fw}" fill="#000">${esc(lab)}</text>`; });
         return new Blob([`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#fff"/>${body}</svg>`], { type: 'image/svg+xml' });
     }
     const c = document.createElement('canvas'); c.width = Math.round(W * scale); c.height = Math.round(H * scale); const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-    for (let i = 0; i < boxes.length; i++) { const b = boxes[i]; const t = figTable(F, F.slots[i]); if (!t) continue; const fg = figFigure(t, b.w, b.h, F);
+    const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('an image could not be drawn')); im.src = src; });
+    for (let i = 0; i < boxes.length; i++) { const b = boxes[i]; const pic = figImage(F, F.slots[i]); if (pic) { const r = figFit(pic, b); const img = await loadImg(pic.src); ctx.drawImage(img, r.x * scale, r.y * scale, r.w * scale, r.h * scale); continue; }
+        const t = figTable(F, F.slots[i]); if (!t) continue; const fg = figFigure(t, b.w, b.h, F, i);
         const url = await richToImage(fg, { format: 'png', width: b.w, height: b.h, scale }); const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
         ctx.drawImage(img, b.x * scale, b.y * scale, b.w * scale, b.h * scale); }
     ctx.fillStyle = '#000'; ctx.textBaseline = 'top'; ctx.font = `${fw} ${lsz * scale}px Arial, sans-serif`;
-    boxes.forEach((b, i) => { const lab = figLabel(F, i); if (lab && figTable(F, F.slots[i])) ctx.fillText(lab, (b.x + 6) * scale, (b.y + 2) * scale); });
+    boxes.forEach((b, i) => { const lab = figLabel(F, i); if (lab && figFilled(F, i)) ctx.fillText(lab, (b.x + 6) * scale, (b.y + 2) * scale); });
     return await new Promise(res => c.toBlob(res, fmt === 'jpeg' ? 'image/jpeg' : 'image/png', 0.95));
 }
-async function figExport(copy) {
-    if (FIG.busy) return; const F = figState(); if (!F.slots.some(id => figTable(F, id))) { toast('Choose at least one graph for the panels first.', 'warn'); return; }
-    FIG.busy = true; const btn = $(copy ? 'figCopy' : 'figExport'); const old = btn.textContent; btn.textContent = '⏳ Building figure…'; btn.disabled = true;
+async function figExport(copy, fmtOverride) {
+    if (FIG.busy) return; const F = figState(); if (!F.slots.some((id, i) => figFilled(F, i))) { toast('Choose at least one graph for the panels first.', 'warn'); return; }
+    FIG.busy = true; const btn = $(copy ? 'figCopy' : fmtOverride === 'svg' ? 'figSvg' : 'figExport'); const old = btn.textContent; btn.textContent = '⏳ Building figure…'; btn.disabled = true;
     try {
-        const fmt = copy ? 'png' : $('figFormat').value; const scale = +$('figScale').value || 2; const blob = await figCompose(fmt, scale);
+        const fmt = copy ? 'png' : (fmtOverride || $('figFormat').value); const scale = +$('figScale').value || 2; const blob = await figCompose(fmt, scale);
         if (copy) { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('Figure copied – paste it into Word, PowerPoint or an email.', 'success'); }
         else { download('figure.' + (fmt === 'jpeg' ? 'jpg' : fmt), blob); toast('Figure downloaded.', 'success'); }
     } catch (e) { console.error(e); toast((copy ? 'Copying failed (your browser may not allow it): ' : 'Export failed: ') + e.message, 'warn', 5000); }
@@ -5820,6 +5899,26 @@ function initFigure() {
             p.tables.forEach(t => { const s = sanitizeTable(t); if (!s) return; if (have.has(s.id)) s.id = uid(); s.name = s.name + ' – ' + f.name.replace(/\.json$/i, ''); F.extra.push(JSON.parse(JSON.stringify(s))); n++; });
             scheduleSave(); figSync(); toast(`Added ${n} graph${n === 1 ? '' : 's'} from ${f.name}. Pick them in the panel lists.`, 'success'); }
         catch (err) { toast('Could not read that file: ' + err.message, 'warn'); } });
+    $('figSlots').addEventListener('input', e => { const F = figState(); const a = e.target.closest('[data-plbl]'), b = e.target.closest('[data-pfont]');
+        if (a) { F.plbl = F.plbl || []; F.plbl[+a.dataset.plbl] = a.value; } else if (b) { const v = parseFloat(b.value); if (!(v > 0)) return; F.pfont = F.pfont || []; F.pfont[+b.dataset.pfont] = v; } else return;
+        scheduleSave(); clearTimeout(FIG._p); FIG._p = setTimeout(() => { figRender(); document.querySelectorAll('#figSlots .fig-slot > b').forEach((el, i) => el.textContent = figLabel(F, i) || String(i + 1)); }, 250); });
+    $('figSlots').addEventListener('click', e => { const b = e.target.closest('[data-pedit]'); if (!b) return; const id = b.dataset.pedit; if (!state.project.tables.some(t => t.id === id)) return;
+        closeModal('figModal'); commitEdit(); state.project.activeId = id; renderAll(); state.editLabels = true; setView('graph'); syncPanels(); renderGraph(active(), state.result);
+        toast('Edit mode is on: click any title, axis label, legend entry, bar or line to change its text, symbols, size or colour. Open 🧩 Figure again when you are done.', '', 6000); });
+    $('figImgBtn').addEventListener('click', () => $('figImgFile').click());
+    $('figImgFile').addEventListener('change', async e => { const files = [...e.target.files]; e.target.value = ''; if (!files.length) return; const F = figState(); F.images = F.images || []; let n = 0;
+        for (const f of files) { try { F.images.push(await figReadImage(f)); n++; } catch (err) { toast(`Could not read ${f.name}: ${err.message}`, 'warn'); } }
+        if (n) { const empty = []; figCells(F).cells.forEach((c, i) => { if (!figFilled(F, i)) empty.push(i); }); F.images.slice(-n).forEach((m, k) => { if (empty[k] != null) F.slots[empty[k]] = 'img:' + m.id; });
+            scheduleSave(); figSync(); figRender(); toast(`Added ${n} image${n === 1 ? '' : 's'}${empty.length ? ' to the empty panels' : ''}. Pick images in the panel lists.`, 'success'); } });
+    $('figSessSave').addEventListener('click', () => { const F = figState(); const name = 'figure_session_' + new Date().toISOString().slice(0, 10) + '.json';
+        download(name, JSON.stringify(Object.assign({ app: 'Advanced Data Analyzer', kind: 'figure-session', savedAt: new Date().toISOString() }, state.project), null, 1), 'application/json');
+        toast(`Saved ${name}: all tables, graphs, images and the figure layout in one file.`, 'success', 4200); });
+    $('figSessLoad').addEventListener('click', () => $('figSessFile').click());
+    $('figSessFile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        let p; try { p = JSON.parse(await f.text()); if (!p || !Array.isArray(p.tables)) throw new Error('not a figure session or project file'); } catch (err) { toast('Could not read that file: ' + err.message, 'warn'); return; }
+        const go = () => { try { loadProject(p, true); openFigure(); toast(`Opened ${f.name}: ${p.tables.length} table${p.tables.length === 1 ? '' : 's'}${p.figure && p.figure.images && p.figure.images.length ? ' and ' + p.figure.images.length + ' image' + (p.figure.images.length === 1 ? '' : 's') : ''}.`, 'success'); } catch (err) { toast('Could not open: ' + err.message, 'warn'); } };
+        if (state.project.tables.length) { closeModal('figModal'); confirmBox('Opening a figure session replaces the tables and figure that are open now. Save them first if you need them.', 'Open session', go, 'Open figure session'); } else go(); });
+    $('figSvg').addEventListener('click', () => figExport(false, 'svg'));
     $('figExport').addEventListener('click', () => figExport(false)); $('figCopy').addEventListener('click', () => figExport(true));
     window.addEventListener('resize', () => { if ($('figModal').classList.contains('open')) { clearTimeout(FIG._r); FIG._r = setTimeout(figRender, 150); } });
 }
