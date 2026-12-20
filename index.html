@@ -4348,7 +4348,7 @@ function renderAll() {
     renderGrid(); renderPanels(); renderTableCard(); updateUndoButtons(); if (!t) renderDsList();
     if (t) refreshOutputs(); else { $('resultsHost').innerHTML = ''; $('statusBar').textContent = 'Create or import a data table to begin.'; if (typeof Plotly !== 'undefined' && $('plot').data) { Plotly.purge($('plot')); $('plot')._adaBound = false; } plotReady = false; }
     document.querySelectorAll('.controls-panel button, .controls-panel input, .controls-panel select').forEach(el => {
-        if (['newTableBtn', 'importBtn', 'imgImportBtn', 'openProjectBtn', 'newProjectBtn', 'saveProjectBtn', 'exProjectBtn'].includes(el.id)) return;
+        if (['newTableBtn', 'sampleBtn', 'importBtn', 'imgImportBtn', 'openProjectBtn', 'newProjectBtn', 'saveProjectBtn', 'exProjectBtn'].includes(el.id)) return;
         el.disabled = !t;
     });
 }
@@ -4684,7 +4684,7 @@ function init() {
     ['imType', 'imLayout', 'imHeader', 'imReps'].forEach(id => bind(id, 'change', () => { if (id === 'imHeader' && imData) { const keep = $('imHeader').checked; guessImport(); $('imHeader').checked = keep; } renderImportPreview(); }));
     bind('imSheet', 'change', () => { sheetToData($('imSheet').value); guessImport(); renderImportPreview(); });
     bind('imGo', 'click', doImport);
-    bind('sampleBtn', 'click', () => { const t = active(); if (!t) return; confirmBox('Replace all values in this table with sample data?', 'Load sample', () => { pushUndo(t); sampleData(t); t.annot = defaultAnnot(); dataChanged(true); renderPanels(); }, 'Load sample data'); });
+    bind('sampleBtn', 'click', () => { const t = active(); if (!t) { const n = newTable('column'); sampleData(n); addTable(n); dataChanged(true); toast('Created a Column table with sample data. Use ➕ New data table for other table types.', 'success', 3600); return; } confirmBox('Replace all values in this table with sample data?', 'Load sample', () => { pushUndo(t); sampleData(t); t.annot = defaultAnnot(); dataChanged(true); renderPanels(); }, 'Load sample data'); });
     bind('tableName', 'change', () => { const t = active(); if (!t) return; t.name = $('tableName').value.trim() || t.name; renderSheets(); renderTableCard(); refreshOutputs(); scheduleSave(); });
     const setRep = k => { const t = active(); if (!t) return; k = Math.max(1, Math.min(50, k | 0)); if (k === t.nrep) { $('repCount').value = k; return; } if (k < t.nrep) { let lose = false; t.cells.forEach(row => t.datasets.forEach((d, ds) => { for (let rep = k; rep < t.nrep; rep++) if ((row[ds * t.nrep + rep] ?? '') !== '') lose = true; })); if (lose) toast('Values in removed replicate columns were discarded (Undo restores them).', 'warn'); } pushUndo(t); const was = t.nrep; setNrep(t, k); $('repCount').value = k; autoErrForReps(t, was); dataChanged(true); };
     bind('entryFmt', 'change', () => changeEntryFormat($('entryFmt').value)); window.setReplicates = setRep;
