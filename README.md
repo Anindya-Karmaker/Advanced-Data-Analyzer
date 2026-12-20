@@ -98,7 +98,11 @@ Everything runs in your browser. Your data are never uploaded; projects are auto
 
 ## 📄 License
 
-Free for academic, educational and non-profit use. Commercial use, redistribution and distribution of modified versions require written permission from the author. See [`LICENSE`](LICENSE) for the full terms. For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdonald-nandi.ech.ucdavis.edu/).
+Free for academic, educational and non-profit use. Redistribution and distribution of modified versions are not permitted. See [`LICENSE`](LICENSE) for the full terms.
+
+**Commercial usage needs written permission from the developer: Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).**
+
+For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdonald-nandi.ech.ucdavis.edu/).
 
 ## 📚 Citation
 
