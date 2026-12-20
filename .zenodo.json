@@ -1,0 +1,45 @@
+{
+  "title": "Advanced Data Analyzer",
+  "upload_type": "software",
+  "version": "3.0.0",
+  "description": "<p>A free, browser-based tool for scientific statistics and publication-ready graphs. Data tables (column, XY, grouped, contingency and survival) with t tests, nonparametric tests, one- and two-way ANOVA with multiple comparisons, nonlinear regression (dose-response, EC50/IC50), correlation, chi-square and Fisher's exact tests, and Kaplan-Meier survival analysis. Graphs update live and carry automatic significance brackets. Runs entirely client-side; data never leave the user's computer.</p><p>Live tool: <a href=\"https://anindya-karmaker.github.io/Advanced-Data-Analyzer/\">https://anindya-karmaker.github.io/Advanced-Data-Analyzer/</a></p>",
+  "creators": [
+    {
+      "name": "Karmaker, Anindya",
+      "affiliation": "University of California, Davis"
+    },
+    {
+      "name": "McCormick, Alison",
+      "affiliation": "University of California, Davis"
+    },
+    {
+      "name": "Nandi, Somen",
+      "affiliation": "University of California, Davis"
+    },
+    {
+      "name": "McDonald, Karen",
+      "affiliation": "University of California, Davis"
+    }
+  ],
+  "license": "other-nc",
+  "access_right": "open",
+  "keywords": [
+    "statistics",
+    "data visualization",
+    "ANOVA",
+    "t test",
+    "nonlinear regression",
+    "dose-response",
+    "survival analysis",
+    "scientific graphing",
+    "browser-based"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Development was supported by the National Science Foundation Partnerships for Innovation (PFI) program under Grant No. 2016563."
+}

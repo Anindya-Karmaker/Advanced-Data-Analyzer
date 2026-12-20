@@ -1,68 +1,128 @@
-# Advanced Data Analyzer
+# Advanced Data Analyzer v3.0
 
-A powerful, browser-based tool for visualizing, analyzing, and performing statistical tests on generic graphical data, chromatography data, and custom CSV/Excel sheets. No installation required.
+<p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
+A free, browser-based tool for scientific statistics and publication-ready graphs. Enter or paste your data into a table, pick an analysis, and get the results and a styled graph with significance brackets instantly. No installation, no account, and your data never leave your computer.
+
+**🔗 Live tool:** https://anindya-karmaker.github.io/Advanced-Data-Analyzer/
+
+<!-- After Zenodo archives the first release, replace this line with the DOI badge Zenodo gives you. -->
+
+![Main window: a column table with one-way ANOVA, Tukey brackets and the live graph](screenshots/01-main-column-anova.png)
 
 ## 🧬 Overview
 
-This tool was created for MALDI-TOF data, but has evolved into a fully-featured Advanced Data Analyzer. It provides researchers a fast, private, and flexible way to analyze datasets without being tied to proprietary software. It runs entirely in your web browser, meaning your experimental data never leaves your computer. It's designed to be intuitive for daily lab use while providing powerful features for in-depth statistical analysis, peak tracking, and generating publication-ready figures.
+Advanced Data Analyzer started as a MALDI-TOF and chromatography helper and has grown into a general scientific graphing and statistics package for everyday lab work. Version 3.0 is a complete rebuild around **data tables**: every table knows what kind of data it holds, offers only the analyses that make sense for it, and draws a matching graph that updates live while you type.
+
+The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karmaker.github.io/Advanced_chromatogram_analyzer/): the work area on the left, a tabbed control panel on the right (Data · Analyze · Graph · Annotate · Export), light and dark mode, tooltips on the controls and drag-and-drop import.
+
+## 📸 Screenshots
+
+| | |
+|---|---|
+| ![Full results](screenshots/02-results.png) **Full results** with ANOVA table, multiple comparisons, CIs and plain-language warnings | ![Scatter dot plot](screenshots/03-scatter-dots-brackets.png) **Scatter dot plot** with asterisks and exact P values |
+| ![Dose-response](screenshots/04-xy-dose-response-fit.png) **XY table**: 4-parameter dose-response fit with EC50 | ![Grouped](screenshots/05-grouped-two-way-anova.png) **Grouped table**: two-way ANOVA |
+| ![Survival](screenshots/06-survival-kaplan-meier.png) **Survival**: Kaplan–Meier curves and log-rank test | ![Contingency, dark mode](screenshots/09-dark-mode-contingency.png) **Contingency** table (Fisher's exact test), dark mode |
+| ![Which test should I use](screenshots/07-which-test-wizard.png) **🧭 Which test should I use?** | ![Guided tour](screenshots/08-guided-tour.png) **🎓 Guided tour** |
 
 ## 🚀 Key Features
 
--   **Smart Data Import:**
-    -   **Custom Import Wizard:** Map columns from generic CSV or Excel (`.xlsx`, `.xls`) files.
--   **Session Management:** Save your entire analysis state—including data, annotations, integration bounds, and visual settings—into a single `.json` file to resume work later.
--   **Interactive Multi-Axis Plotting:**
-    -   Visualize multiple variables on a single plot with synchronized axes.
-    -   Full control over line color, thickness, style, markers, and labels.
--   **Advanced Statistical Analysis:**
-    -   **Comprehensive Testing:** Perform built-in T-Tests, One-Way ANOVA, Two-Way ANOVA, and Tukey HSD post-hoc analysis natively.
-    -   **Replicate Data Modes:** Combine multiple replicate traces automatically with dynamically generated standard deviation error bars.
--   **Rich Annotations & Significance Brackets:**
-    -   **Drag Labels Mode:** Add, move, and edit fully customizable text labels dynamically.
-    -   **Significance Brackets:** Use "auto-add from last test" to seamlessly link stats test results to bracket markers (*, **, ns) directly on the plot. Brackets can be dragged and individually styled.
--   **Publication-Ready Styling:**
-    -   **Professional Axis Styling:** Enable and customize **Minor Ticks** for both X and Y axes.
-    -   **Typography Control:** Customize font sizes and toggle **Bold** styles independently for Titles, Axes, Fractions, and Regions.
-    -   **High-Res Export:** Save plots as PNGs at high resolution.
-    -   **Fine-Grained Control:** Adjust legend positions, label rotation, and offsets via a dedicated settings panel.
--   **100% Client-Side:** Your data is processed locally in your browser. Nothing is ever uploaded to a server, ensuring complete data privacy.
+### What's new in v3.0
+A complete rebuild around data tables, with live graphs, a much larger statistics engine, automatic significance brackets, a guided tour and a test chooser for new users. Session files saved with v2.x cannot be opened in v3.0; re-import the original CSV or Excel data instead.
+
+### Made for first-time users
+- **🎓 Guided tour**: a 16-step walkthrough of the whole workflow, from entering data to exporting the graph. It starts on the first visit and can be restarted at any time from the top bar or Help.
+- **🧭 "Which test should I use?"**: answer a few plain-language questions (how many groups? paired? normally distributed? compare with a control?). The app recommends the right test, explains why, checks your data's normality and sets up the analysis in one click.
+- **Easy deleting**: hover a group header and click the red **×**, or use the group list in the Data tab (rename, move ↑ ↓, delete 🗑). Click or drag row numbers to select whole rows, then click **Delete selected rows**. Every delete shows an **Undo** button.
+- Tooltips (ⓘ) on the main controls explain what to choose, for example SD vs. SEM. Hints in an empty table show what to do next, and the Help window has a *Common questions* section.
+
+### Five kinds of data tables
+| Table | Layout | Analyses |
+|---|---|---|
+| **Column** | One column per group | Unpaired / Welch / paired t test, Mann–Whitney, Wilcoxon, one-way ANOVA, Welch's ANOVA, repeated-measures ANOVA, Kruskal–Wallis, Friedman, descriptive statistics, normality tests, one-sample tests, Grubbs' outliers, correlation matrix |
+| **XY** | X column + Y data sets with optional replicates | Nonlinear curve fitting (dose–response 3/4-parameter, IC50/EC50, Michaelis–Menten, binding, exponential, Gaussian, Boltzmann, polynomial), linear regression, correlation, area under the curve |
+| **Grouped** | Rows × data sets with replicates | Two-way ANOVA (Type III SS, unequal n), simple-effect and main-effect multiple comparisons, multiple t tests with Holm–Šídák or FDR |
+| **Contingency** | Groups × outcomes (counts) | Chi-square (± Yates), Fisher's exact test, relative risk, odds ratio |
+| **Survival** | Time + event (1) / censored (0) | Kaplan–Meier curves, median survival, log-rank (Mantel–Cox), Gehan–Breslow–Wilcoxon, hazard ratio |
+
+### Multiple comparisons
+Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, Holm–Šídák, Bonferroni, Fisher's LSD, Games–Howell (after Welch's ANOVA) and Dunn's test (after Kruskal–Wallis / Friedman). Results show the mean difference, 95% CI, adjusted P value and asterisk summary.
+
+### Graphs
+- Column: bar + points, scatter dot plot, bar ± error, box & whiskers (Tukey or min–max), violin, mean ± error, before–after.
+- XY: mean ± error with fitted curves, connected lines or every replicate; log axes.
+- Grouped: grouped bars, grouped dots, grouped boxes, stacked bars, interaction plot.
+- Contingency: grouped or stacked bars (counts or percent). Survival: percent/fraction survival or percent death with censor ticks.
+- Error bars: SD, SEM, 95% CI, range or IQR; mean or median.
+- **Significance brackets** are drawn automatically from the multiple comparisons (asterisks, P values or both), stack without overlapping and can be hidden one by one. Add custom brackets and text labels.
+- **Edit labels** mode: click titles to rewrite them and drag labels, bracket text or the legend.
+- Colorblind-safe and other color schemes, per-data-set colors, point shapes, fonts, axis ranges, gridlines and frame.
+
+### Data entry
+- Spreadsheet-style grid: arrow keys, Tab/Enter, Shift-select, copy/cut/paste from Excel or Google Sheets (rows and data sets are added automatically), undo/redo, right-click to insert or delete rows and columns.
+- Import CSV, TSV, TXT and Excel (`.xlsx`, `.xls`, `.ods`) in wide or long (group + value) layout.
+- Transform: log10, ln, reciprocal, square root, scaling, normalize to 0–100 %, X = log10(X).
+
+### Results & export
+- Full results view with plain-language verdicts and warnings (e.g. failed normality, unequal variances, small expected counts).
+- Export graphs as PNG/JPEG (up to 4×) or SVG, copy graphs to the clipboard, export results and data as CSV, copy results straight into Excel or Word.
+- Projects with many tables are auto-saved in the browser and can be saved/opened as a single `.json` file.
+
+### Verified statistics
+Every test was checked against SciPy and statsmodels on reference data sets (t tests, Mann–Whitney, Wilcoxon, ANOVA, Welch's ANOVA, Brown–Forsythe, Bartlett, Tukey, Dunnett, Kruskal–Wallis, Friedman, repeated-measures and two-way ANOVA, correlation, regression, 4-parameter logistic fit, chi-square, Fisher's exact test, log-rank and Gehan–Breslow–Wilcoxon).
 
 ## ⚙️ How to Use
 
-No installation is needed!
+No installation needed.
 
-1.  **Visit the Live Tool:** [https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer](https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer)
-2.  **Or Download:** Download the `index.html` file from this repository and open it in any modern web browser (like Chrome, Firefox, or Safari).
+1. Open the **live tool** (link above), or download `index.html` and `logo.png` and open `index.html` in Chrome, Edge, Firefox or Safari.
+2. New here? Click **🎓 Tour** for a 1-minute guided walkthrough.
+3. Click **➕ New data table**, choose the table type and start from sample data or an empty table.
+4. Type or paste your values. Click a column header to rename a group, or hover it and click **×** to delete it (Undo brings it back).
+5. Open **∑ Analyze** and choose the test, or click **🧭 Which test should I use?** if you are unsure. Results and the graph update as you edit.
+6. Style the graph in **📊 Graph**, pick the brackets in **✳️ Annotate**, and download in **💾 Export**.
 
+Press **?** in the app for keyboard shortcuts, common questions and the methods behind each test.
+
+## 🔒 Privacy
+
+Everything runs in your browser. Your data are never uploaded; projects are auto-saved only in your browser's local storage, or to a `.json` file when you click **Save project**. The page loads its libraries from public CDNs and uses an anonymous visitor counter.
 
 ## 🛠️ Built With
 
--   [Plotly.js](https://plotly.com/javascript/) - For interactive charting.
--   [PapaParse](https://www.papaparse.com/) - For robust in-browser CSV parsing.
--   [SheetJS (js-xlsx)](https://sheetjs.com/) - For reading Excel files.
--   [jstat](https://jstat.github.io/) - For robust statistical computing.
--   Plain HTML, CSS, and JavaScript - No frameworks, no servers, just a single file.
+- [Plotly.js](https://plotly.com/javascript/): interactive charting
+- [jStat](https://jstat.github.io/): statistical distributions
+- [PapaParse](https://www.papaparse.com/): CSV parsing
+- [SheetJS](https://sheetjs.com/): Excel files (loaded only when needed)
+- Plain HTML, CSS and JavaScript in a single file: no frameworks, no servers.
 
 ## 📄 License
 
-Uses the MIT License so anyone can use it and modify it. 
+Free for academic, educational and non-profit use. Commercial use, redistribution and distribution of modified versions require written permission from the author. See [`LICENSE`](LICENSE) for the full terms. For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdonald-nandi.ech.ucdavis.edu/).
 
-## Citation
+## 📚 Citation
 
-If you use **Advanced Data Analyzer** in your research, presentations, or publications, please cite it as follows:
+If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Once the release is archived on Zenodo, please cite its DOI.
 
-**APA Format:**
-> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* [Software]. McDonald-Nandi Lab, University of California, Davis. https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer
+**APA:**
+> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.0) [Computer software]. McDonald-Nandi Lab, University of California, Davis. https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
-  author = {Karmaker, Anindya and McCormick, Alison and Nandi, Somen and McDonald, Karen},
-  title = {Advanced Data Analyzer},
-  year = {2026},
-  url = {https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer},
-  organization = {McDonald-Nandi Lab, University of California, Davis},
-  version = {2.1}
+  author       = {Karmaker, Anindya and McCormick, Alison and Nandi, Somen and McDonald, Karen},
+  title        = {Advanced Data Analyzer},
+  version      = {3.0},
+  year         = {2026},
+  url          = {https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer},
+  organization = {McDonald-Nandi Lab, University of California, Davis}
 }
 ```
+
+## 💰 Funding
+
+The development of this tool was supported by the National Science Foundation Partnerships for Innovation (PFI) program under Grant No. 2016563.
+
+## ⚠️ Disclaimer
+
+This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use. Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.0.

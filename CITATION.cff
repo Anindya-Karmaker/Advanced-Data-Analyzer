@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use Advanced Data Analyzer in your research, please cite it as below."
+type: software
+title: "Advanced Data Analyzer"
+abstract: >-
+  A free, browser-based tool for scientific statistics and publication-ready
+  graphs. Data tables (column, XY, grouped, contingency and survival) with
+  t tests, nonparametric tests, one- and two-way ANOVA with multiple
+  comparisons, nonlinear regression (dose-response, EC50/IC50), correlation,
+  chi-square and Fisher's exact tests, and Kaplan-Meier survival analysis.
+  Graphs update live and carry automatic significance brackets. Runs entirely
+  client-side; data never leave the user's computer.
+authors:
+  - family-names: Karmaker
+    given-names: Anindya
+    affiliation: "University of California, Davis"
+  - family-names: McCormick
+    given-names: Alison
+    affiliation: "University of California, Davis"
+  - family-names: Nandi
+    given-names: Somen
+    affiliation: "University of California, Davis"
+  - family-names: McDonald
+    given-names: Karen
+    affiliation: "University of California, Davis"
+version: "3.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer"
+url: "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/"
+license-url: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer/blob/main/LICENSE"
+keywords:
+  - statistics
+  - data visualization
+  - ANOVA
+  - t test
+  - nonlinear regression
+  - dose-response
+  - survival analysis
+  - scientific graphing
+  - browser-based
