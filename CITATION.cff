@@ -25,6 +25,14 @@ authors:
     affiliation: "University of California, Davis"
 version: "3.1.0"
 date-released: "2026-12-20"
+doi: "10.5281/zenodo.25439543"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25439543"
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25439544"
+    description: "Version 3.1.0"
 repository-code: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer"
 url: "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/"
 license-url: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer/blob/main/LICENSE"
@@ -38,3 +46,21 @@ keywords:
   - survival analysis
   - scientific graphing
   - browser-based
+preferred-citation:
+  type: software
+  title: "Advanced Data Analyzer"
+  authors:
+    - family-names: Karmaker
+      given-names: Anindya
+    - family-names: McCormick
+      given-names: Alison
+    - family-names: Nandi
+      given-names: Somen
+    - family-names: McDonald
+      given-names: Karen
+  version: "3.1.0"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25439544"
+  url: "https://doi.org/10.5281/zenodo.25439544"

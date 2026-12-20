@@ -12,7 +12,7 @@ A free, browser-based tool for scientific statistics and publication-ready graph
 > - **Cookies:** one optional visitor counter, used **only to count new and returning visitors**. It loads only after you accept the privacy notice, can be switched off at any time, and is never loaded when your browser sends a Global Privacy Control signal. Details: [Privacy](#-privacy).
 > - **Commercial use** needs written permission from the developer, Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).
 
-<!-- After Zenodo archives the first release, replace this line with the DOI badge Zenodo gives you. -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25439543.svg)](https://doi.org/10.5281/zenodo.25439543)
 
 ![Main window: a column table with one-way ANOVA, Tukey brackets and the live graph](screenshots/01-main-column-anova.png)
 
@@ -127,10 +127,15 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 
 ## 📚 Citation
 
-If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Once the release is archived on Zenodo, please cite its DOI.
+If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
+
+- **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
+- **Version 3.1.0:** [10.5281/zenodo.25439544](https://doi.org/10.5281/zenodo.25439544)
+
+Please cite the DOI of the version you used.
 
 **APA:**
-> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer
+> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439544
 
 **BibTeX:**
 ```bibtex
@@ -139,7 +144,9 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
   title        = {Advanced Data Analyzer},
   version      = {3.1},
   year         = {2026},
-  url          = {https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25439544},
+  url          = {https://doi.org/10.5281/zenodo.25439544},
   organization = {McDonald-Nandi Lab, University of California, Davis}
 }
 ```
