@@ -1082,6 +1082,12 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         .ana-toggle .check-line.dim { opacity: 0.5; }
         .ana-off { opacity: 0.45; pointer-events: none; }
         html[data-theme="dark"] .ana-toggle { background: #1b2530; border-color: #2c3a48; }
+
+        .grid-box { border: 1px solid var(--border, #dfe6ee); border-radius: 8px; padding: 6px 9px 8px; margin: 8px 0; }
+        .grid-box .gb-head { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+        .grid-box .gb-row { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 4px; align-items: center; font-size: 12.5px; margin: 2px 0; }
+        .grid-box .gb-row span { color: var(--muted, #607080); font-weight: 600; }
+        .grid-box .gb-row label { display: flex; align-items: center; gap: 4px; margin: 0; font-weight: 500; }
     </style>
 </head>
 
@@ -1266,8 +1272,20 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     </div>
                     <label class="check-line" data-tip="Use when values span several orders of magnitude (all values must be positive)."><input type="checkbox" data-g="yLog"> Logarithmic Y axis</label>
                     <label class="check-line" data-types="xy"><input type="checkbox" data-g="xLog"> Logarithmic X axis</label>
-                    <label class="check-line"><input type="checkbox" data-g="grid"> Show gridlines</label>
                     <label class="check-line"><input type="checkbox" data-g="frame"> Frame (box around plot)</label>
+                    <div class="grid-box">
+                        <div class="gb-head">Grid lines <span class="info" data-tip="Major lines sit at the labelled ticks; minor lines sit between them (on a log axis at 2, 3 … 9 of each decade). Click an axis with ✏️ Edit labels for more axis settings.">i</span></div>
+                        <div class="gb-row"><span>Major</span><label><input type="checkbox" data-g="xGrid"> X (vertical)</label><label><input type="checkbox" data-g="yGrid"> Y (horizontal)</label></div>
+                        <div class="gb-row"><span>Minor</span><label><input type="checkbox" data-g="xMinor"> X (vertical)</label><label><input type="checkbox" data-g="yMinor"> Y (horizontal)</label></div>
+                        <label class="check-line" style="margin:2px 0 4px"><input type="checkbox" data-g="minorTicks"> Minor tick marks on the axes</label>
+                        <div class="grid-2">
+                            <div class="field" style="margin:0"><label>Major colour</label><input type="color" data-g="gridColor" style="width:100%;height:32px;padding:2px"></div>
+                            <div class="field" style="margin:0"><label>Minor colour</label><input type="color" data-g="minorColor" style="width:100%;height:32px;padding:2px"></div>
+                            <div class="field" style="margin:0"><label>Line width</label><input type="number" data-g="gridW" min="0.25" max="6" step="0.25" placeholder="1"></div>
+                            <div class="field" style="margin:0"><label>Minor style</label><select data-g="minorDash"><option value="dot">Dotted</option><option value="dash">Dashed</option><option value="solid">Solid</option></select></div>
+                            <div class="field" style="margin:0" data-tip="How many minor intervals between two major ticks (linear axes)."><label>Minor divisions</label><input type="number" data-g="minorN" min="2" max="10" step="1" placeholder="5"></div>
+                        </div>
+                    </div>
                     <div class="grid-2" style="margin-top:6px">
                         <div class="field" data-types="column grouped contingency"><label>X label angle</label><select data-g="tickAngle"><option value="0">0°</option><option value="-30">30°</option><option value="-45">45°</option><option value="-90">90°</option></select></div>
                         <div class="field"><label>Legend</label><select data-g="legend"><option value="auto">Auto</option><option value="right">Right</option><option value="top">Top</option><option value="inside">Inside (top left)</option><option value="none">Hidden</option></select></div>
@@ -1707,6 +1725,8 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <li><b>Panel text and labels:</b> each panel has its own <b>Label</b> (type any text, e.g. A′ or Ctrl) and <b>Text ×</b> size; <b>✏️ Edit</b> opens that graph in edit mode to change titles, axis labels and symbols. <b>🖼 Add image panel(s)</b> puts blots, gels or micrographs next to the graphs.</li>
                         <li><b>Figure session:</b> <b>💾 Save session</b> writes every table, graph, image and the layout to one .json file; <b>📂 Open session</b> brings it all back. <b>⬇ SVG</b> exports a vector figure (the toolbar <b>⬇ SVG</b> does the same for one graph).</li>
                         <li><b>Statistics on any graph:</b> brackets stay when you switch between grouped bars, dots, box, stacked bars and interaction lines. On stacked bars, comparisons inside one bar are drawn upright beside it; brackets between bars take the data set's colour. Untick <b>Show analysis</b> on the ∑ Analyze tab to hide all statistics for a table.</li>
+                        <li><b>Grid lines and log axes:</b> the Graph tab sets major and minor grid lines separately for X and Y, their colours, width and style, and minor tick marks. On a logarithmic Y axis bars start at the decade below the smallest value, so nothing is cut off.</li>
+                        <li><b>Undo</b> (↶ or Ctrl/⌘+Z) also covers graph changes: deleted or hidden brackets, labels, colours, styles and dragged annotations.</li>
                     </ul>
                     <h3 style="margin-top:12px">Table types</h3>
                     <ul>
@@ -3090,12 +3110,14 @@ function saveProject() {
 }
 
 /* ---------- undo / redo ---------- */
-function snap(t) { return JSON.stringify({ x: t.x, rowTitles: t.rowTitles, cells: t.cells, datasets: t.datasets, nrep: t.nrep, entry: t.entry || 'raw', xTitle: t.xTitle, rtTitle: t.rtTitle }); }
+function snap(t) { return JSON.stringify({ x: t.x, rowTitles: t.rowTitles, cells: t.cells, datasets: t.datasets, nrep: t.nrep, entry: t.entry || 'raw', xTitle: t.xTitle, rtTitle: t.rtTitle, graph: t.graph, annot: t.annot, analysis: t.analysis }); }
+/* graph, bracket and label edits: one undo step per burst of changes (typing a title is one step, not one per letter) */
+function pushUndoSoft(t) { if (!t) return; const now = Date.now(); if (!(state._softAt && now - state._softAt < 900 && state._softId === t.id)) pushUndo(t); state._softAt = now; state._softId = t.id; }
 function pushUndo(t) {
     const u = state.undo[t.id] = state.undo[t.id] || []; u.push(snap(t)); if (u.length > 150) u.shift();
     state.redo[t.id] = []; updateUndoButtons();
 }
-function restoreSnap(t, s) { Object.assign(t, JSON.parse(s)); }
+function restoreSnap(t, s) { Object.assign(t, JSON.parse(s)); state._softAt = 0; }
 function undo() { const t = active(); if (!t) return; const u = state.undo[t.id]; if (!u || !u.length) return; (state.redo[t.id] = state.redo[t.id] || []).push(snap(t)); restoreSnap(t, u.pop()); dataChanged(true); toast('Undone', '', 900); }
 function redo() { const t = active(); if (!t) return; const r = state.redo[t.id]; if (!r || !r.length) return; (state.undo[t.id] = state.undo[t.id] || []).push(snap(t)); restoreSnap(t, r.pop()); dataChanged(true); }
 function updateUndoButtons() { const t = active(); $('undoBtn').disabled = !t || !(state.undo[t.id] || []).length; $('redoBtn').disabled = !t || !(state.redo[t.id] || []).length; }
@@ -4013,7 +4035,7 @@ function stackExtras(t, g, cells, xs, data, yAll, lw, markerFor, w) { // cells[d
             if (px.length) { data.push({ type: 'scatter', mode: 'markers', x: px, y: py, customdata: tx, marker: markerFor(ds, color, { size: Math.max(3, (+g.pointSize || 7) * 0.75) }), showlegend: false, legendgroup: 'd' + ds, hovertemplate: `${esc(name)}: %{customdata}<extra></extra>` }); yAll.push(...py); }
         }
         ce.forEach((e, i) => { if (!e) return; const pts = g.points && col[i] && col[i].length ? Math.max(...col[i]) : -Infinity; const top = base[i] + Math.max(e.c, g.err !== 'none' ? e.hi : e.c, pts);
-            segs[ds][i] = { mid: base[i] + e.c / 2, top }; colTop[i] = Math.max(colTop[i], top); base[i] += e.c; yAll.push(base[i]); });
+            segs[ds][i] = { mid: base[i] + e.c / 2, top, lo: base[i], hi: base[i] + e.c }; colTop[i] = Math.max(colTop[i], top); base[i] += e.c; yAll.push(base[i]); });
     });
     return { segs, colTop };
 }
@@ -4044,6 +4066,10 @@ function applyGraphStyles(t, g, data, layout) {
         if (Stats.isNum(dt) && dt > 0 && ax.type !== 'log' && ax.tickmode !== 'array') { ax.dtick = dt; ax.tickmode = 'linear'; }
         const gk = g[k + 'Grid']; ax.showgrid = gk == null ? !!g.grid : !!gk;
         if (+g.gridW > 0) ax.gridwidth = +g.gridW; if (g.gridColor) ax.gridcolor = g.gridColor;
+        const mg = !!g[k + 'Minor'], mt = !!g.minorTicks && ax.tickmode !== 'array';
+        if (mg || mt) { const gc = g.minorColor || ax.gridcolor || '#e6e6e6'; ax.minor = { showgrid: mg && ax.tickmode !== 'array', gridcolor: gc, gridwidth: Math.max(0.25, (+g.gridW || 1) * 0.6), griddash: g.minorDash || 'dot' };
+            if (mt) Object.assign(ax.minor, { ticks: 'outside', ticklen: 3, tickwidth: Math.max(0.5, (+g.lineWidth || 1.5) * 0.6), tickcolor: '#000' });
+            if (ax.type !== 'log' && ax.tickmode !== 'array') ax.minor.nticks = Math.max(2, Math.min(10, +g.minorN || 5)); }
     });
 }
 function buildGraph(t, R) {
@@ -4258,7 +4284,12 @@ function buildGraph(t, R) {
     // explicit axis ranges
     const yMin = parseNum(g.yMin), yMax = parseNum(g.yMax), xMin = parseNum(g.xMin), xMax = parseNum(g.xMax);
     const L = v => g.yLog ? Math.log10(v) : v;
-    if (Stats.isNum(yMin) || Stats.isNum(yMax)) {
+    let logFloor = null;
+    if (g.yLog && data.some(d => d.type === 'bar') && !Stats.isNum(yMin)) { // bars on a log axis: start at the decade below the smallest value so nothing is cut off
+        const pos = yAll.filter(v => Stats.isNum(v) && v > 0); if (pos.length) { const mn = Math.min(...pos), mx = Math.max(...pos); logFloor = Math.floor(Math.log10(mn) + 1e-9); if (Math.log10(mn) - logFloor < 0.02) logFloor -= 1;
+            const top = Stats.isNum(yMax) ? Math.log10(yMax) : Math.log10(mx) + (Math.log10(mx) - logFloor) * 0.06; layout.yaxis.range = [logFloor, top]; layout.yaxis.autorange = false; }
+    }
+    if (!logFloor && (Stats.isNum(yMin) || Stats.isNum(yMax))) {
         const fin = yAll.filter(Stats.isNum).filter(v => !g.yLog || v > 0); const lo = fin.length ? Math.min(...fin) : 0, hi = fin.length ? Math.max(...fin) : 1;
         layout.yaxis.range = [Stats.isNum(yMin) ? L(yMin) : L(yRangeMode === 'tozero' ? Math.min(0, lo) : lo), Stats.isNum(yMax) ? L(yMax) : L(hi + (hi - lo) * 0.08)]; layout.yaxis.autorange = false;
     }
@@ -4269,7 +4300,7 @@ function buildGraph(t, R) {
     }
     if (xyFitOK && g.showFit) { const FT = graphFits(t, R); if (FT.errors.length && t.datasets.some((d, ds) => xyPoints(t, ds).xs.length)) layout.annotations.push({ text: '⚠ Curve not fitted – ' + esc(FT.errors.join('; ')), xref: 'paper', yref: 'paper', x: 0, y: 1.02, xanchor: 'left', yanchor: 'bottom', showarrow: false, font: { size: 11, color: '#b45309' } }); }
     applyGraphStyles(t, g, data, layout);
-    return { data, layout, tops, positions, yAll, yRangeMode, segs, barHalf };
+    return { data, layout, tops, positions, yAll, yRangeMode, segs, barHalf, logFloor };
 }
 
 /* ---------- significance brackets ---------- */
@@ -4289,8 +4320,8 @@ function addBrackets(t, R, G) {
     const pos = ep => G.positions[`${ep.row == null ? '' : ep.row}|${ep.ds}`];
     const topAt = (x1, x2) => { let m = -Infinity; Object.keys(G.positions).forEach(k => { const x = G.positions[k]; if (x >= x1 - 1e-9 && x <= x2 + 1e-9 && G.tops[k] != null) m = Math.max(m, T(G.tops[k])); }); return m; };
     const fin = G.yAll.filter(Stats.isNum).filter(v => !log || v > 0).map(T); if (!fin.length) return [];
-    let lo = Math.min(...fin), hi = Math.max(...fin); if (G.yRangeMode === 'tozero' && !log) lo = Math.min(0, lo);
-    const span = (hi - lo) || 1; const gap = span * 0.06, tip = span * 0.025, step = span * (a.style === 'both' ? 0.17 : 0.085) * (a.fontSize / 14);
+    let lo = Math.min(...fin), hi = Math.max(...fin); if (G.yRangeMode === 'tozero' && !log) lo = Math.min(0, lo); if (log && G.logFloor != null) lo = G.logFloor;
+    const span = (hi - (log && G.logFloor != null ? Math.min(...fin) : lo)) || 1; const gap = span * 0.06, tip = span * 0.025, step = span * (a.style === 'both' ? 0.17 : 0.085) * (a.fontSize / 14);
     const placed = []; const out = [];
     let sortable = items.map(it => { const x1 = pos(it.a), x2 = pos(it.b); return Object.assign(it, { x1: Math.min(x1, x2), x2: Math.max(x1, x2) }); }).filter(it => Stats.isNum(it.x1) && Stats.isNum(it.x2));
     const segOf = ep => (G.segs || {})[`${ep.row == null ? '' : ep.row}|${ep.ds}`];
@@ -4314,7 +4345,7 @@ function addBrackets(t, R, G) {
     });
     // brackets between two segments of one stacked bar (or two points at one X): drawn upright beside the bar
     const vPlaced = []; let maxX = -Infinity; const vstep = 0.11 * (a.fontSize / 14) * (a.style === 'both' ? 1.6 : 1);
-    vert.map(it => { const ya = T(segOf(it.a).mid), yb = T(segOf(it.b).mid); return Object.assign(it, { ylo: Math.min(ya, yb), yhi: Math.max(ya, yb) }); })
+    vert.map(it => { const sm = sg => log && sg.lo != null ? (Math.max(T(Math.max(sg.lo, 1e-300)), lo) + T(sg.hi)) / 2 : T(sg.mid); const ya = sm(segOf(it.a)), yb = sm(segOf(it.b)); return Object.assign(it, { ylo: Math.min(ya, yb), yhi: Math.max(ya, yb) }); })
         .sort((p, q) => (p.yhi - p.ylo) - (q.yhi - q.ylo)).forEach(it => {
             let lvl = 0; vPlaced.forEach(p => { if (Math.abs(p.x - it.x1) < 1e-9 && p.ylo <= it.yhi && p.yhi >= it.ylo) lvl = Math.max(lvl, p.lvl + 1); });
             vPlaced.push({ x: it.x1, ylo: it.ylo, yhi: it.yhi, lvl });
@@ -4324,9 +4355,9 @@ function addBrackets(t, R, G) {
             maxX = Math.max(maxX, bx + vstep + 0.12 * String(it.text).replace(/<[^>]+>/g, '').length / 4); out.push(it);
         });
     if (isFinite(maxX) && Array.isArray(G.layout.xaxis.range) && maxX > G.layout.xaxis.range[1]) G.layout.xaxis.range = [G.layout.xaxis.range[0], maxX];
-    if (!G.layout.yaxis.range || G.layout.yaxis.autorange !== false) {
+    if ((!G.layout.yaxis.range || G.layout.yaxis.autorange !== false || G.logFloor != null) && !Stats.isNum(parseNum(t.graph.yMax))) {
         const yMin = parseNum(t.graph.yMin);
-        G.layout.yaxis.range = [Stats.isNum(yMin) ? T(yMin) : (G.yRangeMode === 'tozero' && !log ? Math.min(0, lo) : lo - span * 0.05), maxY]; G.layout.yaxis.autorange = false;
+        G.layout.yaxis.range = [Stats.isNum(yMin) ? T(yMin) : (G.yRangeMode === 'tozero' && !log ? Math.min(0, lo) : log && G.logFloor != null ? lo : lo - span * 0.05), maxY]; G.layout.yaxis.autorange = false;
     }
     return out;
 }
@@ -4354,7 +4385,7 @@ function renderGraph(t, R) {
     Plotly.react(el, G.data, G.layout, config).then(() => { plotReady = true; if (!el._adaBound) { el._adaBound = true; el.on('plotly_relayout', onPlotRelayout); el.on('plotly_afterplot', () => stackSubSup(el)); } if (typeof leBindPlot === 'function') leBindPlot(el); stackSubSup(el); });
 }
 function onPlotRelayout(ev) {
-    const t = active(); if (!t || !state.editLabels || !ev) return; let changed = false; const g = t.graph, a = t.annot;
+    const t = active(); if (!t || !state.editLabels || !ev) return; let changed = false; if (Object.keys(ev).some(k => /^(title\.text|xaxis\.title|yaxis\.title|legend\.[xy]|annotations\[)/.test(k))) pushUndoSoft(t); const g = t.graph, a = t.annot;
     Object.keys(ev).forEach(k => {
         const v = ev[k];
         if (k === 'title.text') { g.title = stripB(v); changed = true; }
@@ -4455,6 +4486,7 @@ function changeEntryFormat(fmt) {
 }
 function syncPanels() {
     const t = active(); if (!t) return;
+    if (t.graph.xGrid == null) t.graph.xGrid = !!t.graph.grid; if (t.graph.yGrid == null) t.graph.yGrid = !!t.graph.grid; if (!t.graph.gridColor) t.graph.gridColor = '#e6e6e6'; if (!t.graph.minorColor) t.graph.minorColor = '#f0f0f0'; if (!t.graph.minorDash) t.graph.minorDash = 'dot';
     document.querySelectorAll('[data-g]').forEach(el => { const v = t.graph[el.dataset.g]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
     document.querySelectorAll('[data-a]').forEach(el => { const v = t.annot[el.dataset.a]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
     $('anaShow').checked = !t.analysis.off; document.querySelectorAll('.ana-sub').forEach(el => { el.disabled = !!t.analysis.off; el.closest('label').classList.toggle('dim', !!t.analysis.off); });
@@ -4470,7 +4502,7 @@ function renderColorList(t) {
     const host = $('colorList'); host.innerHTML = '';
     t.datasets.forEach((d, ds) => { const row = document.createElement('div'); row.className = 'color-row';
         row.innerHTML = `<input type="color" value="${colorOf(t, ds)}" aria-label="Color of ${esc(dsName(t, ds))}"><span>${esc(dsName(t, ds))}</span>`;
-        row.querySelector('input').addEventListener('input', e => { t.graph.colors[ds] = e.target.value; scheduleSave(); clearTimeout(renderColorList._t); renderColorList._t = setTimeout(() => renderGraph(t, state.result), 40); });
+        row.querySelector('input').addEventListener('input', e => { pushUndoSoft(t); t.graph.colors[ds] = e.target.value; scheduleSave(); clearTimeout(renderColorList._t); renderColorList._t = setTimeout(() => renderGraph(t, state.result), 40); });
         host.appendChild(row); });
     if (t.datasets.length) { const b = document.createElement('button'); b.className = 'button-ghost btn-sm'; b.textContent = 'Use scheme colors'; b.style.marginBottom = '6px'; b.onclick = () => { t.graph.colors = {}; renderColorList(t); renderGraph(t, state.result); scheduleSave(); }; host.appendChild(b); }
 }
@@ -4542,7 +4574,7 @@ function renderCmpList(t, R) {
     if (t.type !== 'column' && t.type !== 'grouped' && t.type !== 'xy') { host.innerHTML = '<div class="muted">Brackets are available for Column, Grouped and XY bar/category graphs.</div>'; return; }
     if (!list.length) { host.innerHTML = '<div class="muted">No comparisons yet – choose an analysis with multiple comparisons (e.g. one-way ANOVA with Tukey) in the ∑ Analyze tab.</div>'; return; }
     host.innerHTML = list.map(c => `<label class="cmp-item"><input type="checkbox" data-key="${esc(c.key)}" ${t.annot.hidden[c.key] ? '' : 'checked'}><span class="cmp-name" title="${esc(c.label)}">${esc(c.label)}</span>${starsHtml(c.p)}</label>`).join('');
-    host.querySelectorAll('input[data-key]').forEach(el => el.addEventListener('change', () => { if (el.checked) delete t.annot.hidden[el.dataset.key]; else t.annot.hidden[el.dataset.key] = true; scheduleSave(); renderGraph(t, state.result); }));
+    host.querySelectorAll('input[data-key]').forEach(el => el.addEventListener('change', () => { pushUndo(t); if (el.checked) delete t.annot.hidden[el.dataset.key]; else t.annot.hidden[el.dataset.key] = true; scheduleSave(); renderGraph(t, state.result); }));
 }
 function renderCustomLists(t) {
     // custom bracket endpoint selects
@@ -4554,11 +4586,11 @@ function renderCustomLists(t) {
     const cl = $('customList'); cl.innerHTML = '';
     (t.annot.custom || []).forEach((c, i) => { const lab = v => (opts.find(o => o[0] === String(v)) || [0, '?'])[1];
         const row = document.createElement('div'); row.className = 'label-item'; row.innerHTML = `<span class="muted">${esc(lab(c.a))} ↔ ${esc(lab(c.b))}: <b>${esc(c.text)}</b></span><button class="button-danger btn-sm" title="Remove">✕</button>`;
-        row.querySelector('button').onclick = () => { t.annot.custom.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; cl.appendChild(row); });
+        row.querySelector('button').onclick = () => { pushUndo(t); t.annot.custom.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; cl.appendChild(row); });
     const ll = $('labelList'); ll.innerHTML = '';
     (t.annot.labels || []).forEach((l, i) => { const row = document.createElement('div'); row.className = 'label-item'; row.innerHTML = `<input type="text" value="${esc(l.text)}"><button class="button-danger btn-sm" title="Remove">✕</button>`;
         row.querySelector('input').addEventListener('change', e => { l.text = e.target.value; renderGraph(t, state.result); scheduleSave(); });
-        row.querySelector('button').onclick = () => { t.annot.labels.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; ll.appendChild(row); });
+        row.querySelector('button').onclick = () => { pushUndo(t); t.annot.labels.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; ll.appendChild(row); });
 }
 
 /* ---------- new table ---------- */
@@ -4772,27 +4804,27 @@ function init() {
     document.querySelectorAll('[data-g]').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
         const t = active(); if (!t) return; const k = el.dataset.g; let v = el.type === 'checkbox' ? el.checked : el.value;
         if (el.type === 'number') { v = parseFloat(v); if (!isFinite(v)) return; }
-        t.graph[k] = v; if (k === 'err') t.graph.errTouched = true; if (k === 'type' || k === 'showFit') setTimeout(syncPanels, 0); document.querySelectorAll(`[data-g="${k}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } });
+        pushUndoSoft(t); t.graph[k] = v; if (k === 'err') t.graph.errTouched = true; if (k === 'type' || k === 'showFit') setTimeout(syncPanels, 0); document.querySelectorAll(`[data-g="${k}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } });
         if (k === 'palette') { t.graph.colors = {}; renderColorList(t); }
         if (['yMin', 'yMax'].includes(k)) t.annot.bracketY = {};
         scheduleSave(); clearTimeout(init._g); init._g = setTimeout(() => { if (state.view === 'data' || state.view === 'results') setView('split'); else renderGraph(t, state.result); }, el.type === 'text' || el.type === 'number' ? 250 : 0);
     }));
     document.querySelectorAll('[data-a]').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
         const t = active(); if (!t) return; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.type === 'number') { v = parseFloat(v); if (!isFinite(v)) return; }
-        t.annot[el.dataset.a] = v; if (el.dataset.a === 'style') t.annot.textOverride = {}; document.querySelectorAll(`[data-a="${el.dataset.a}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } }); scheduleSave(); clearTimeout(init._a); init._a = setTimeout(() => renderGraph(t, state.result), 120);
+        pushUndoSoft(t); t.annot[el.dataset.a] = v; if (el.dataset.a === 'style') t.annot.textOverride = {}; document.querySelectorAll(`[data-a="${el.dataset.a}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } }); scheduleSave(); clearTimeout(init._a); init._a = setTimeout(() => renderGraph(t, state.result), 120);
     }));
     bind('resetGraphBtn', 'click', () => { const t = active(); if (!t) return; const keep = { type: t.graph.type, title: t.graph.title, xTitle: t.graph.xTitle, yTitle: t.graph.yTitle }; t.graph = Object.assign(defaultGraph(t.type), keep); t.annot.bracketY = {}; renderPanels(); renderGraph(t, state.result); scheduleSave(); });
-    bind('cbAdd', 'click', () => { const t = active(); if (!t) return; const a = $('cbFrom').value, b = $('cbTo').value; if (a === b) { toast('Pick two different groups.', 'warn'); return; } t.annot.custom.push({ a, b, text: $('cbText').value.trim() || '*' }); $('cbText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); });
-    bind('lblAdd', 'click', () => { const t = active(); if (!t) return; const txt = $('lblText').value.trim(); if (!txt) { toast('Type the label text first.', 'warn'); return; } t.annot.labels.push({ text: txt, x: 0.5, y: 0.95 }); $('lblText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); toast('Label added at the top – turn on ✏️ Edit labels to drag it.', '', 2600); });
+    bind('cbAdd', 'click', () => { const t = active(); if (!t) return; const a = $('cbFrom').value, b = $('cbTo').value; if (a === b) { toast('Pick two different groups.', 'warn'); return; } pushUndo(t); t.annot.custom.push({ a, b, text: $('cbText').value.trim() || '*' }); $('cbText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); });
+    bind('lblAdd', 'click', () => { const t = active(); if (!t) return; const txt = $('lblText').value.trim(); if (!txt) { toast('Type the label text first.', 'warn'); return; } pushUndo(t); t.annot.labels.push({ text: txt, x: 0.5, y: 0.95 }); $('lblText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); toast('Label added at the top – turn on ✏️ Edit labels to drag it.', '', 2600); });
     // export
     bind('exImgBtn', 'click', exportImage); bind('exCopyBtn', 'click', copyImage);
     bind('exResultsBtn', 'click', exportResultsCSV); bind('exResultsCopyBtn', 'click', copyResults); bind('exDataBtn', 'click', exportDataCSV);
     // global keys
     document.addEventListener('keydown', e => {
-        const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement !== keySink;
+        const ae = document.activeElement; const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae !== keySink && !(ae.tagName === 'INPUT' && /^(checkbox|radio|button|color|range)$/.test(ae.type));
         if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); saveProject(); return; }
         if (e.key === 'Escape') { document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id)); hideCtx(); }
-        if (!inField && document.activeElement !== keySink && (e.ctrlKey || e.metaKey) && !document.querySelector('.modal.open')) {
+        if (!inField && document.activeElement !== keySink && (e.ctrlKey || e.metaKey) && !document.querySelector('.modal.open:not(#dsStyleModal):not(#axisModal):not(#chartModal)')) {
             if (e.key === 'z' || e.key === 'Z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
             if (e.key === 'y' || e.key === 'Y') { e.preventDefault(); redo(); return; }
         }
@@ -5691,7 +5723,7 @@ function openDsStyle(ds) {
     openModal('dsStyleModal');
 }
 function dssChanged(which) {
-    const t = active(); const ds = DSS.ds; if (!t || ds == null) return; const g = t.graph; g.dsStyle = g.dsStyle || {};
+    const t = active(); const ds = DSS.ds; if (!t || ds == null) return; pushUndoSoft(t); const g = t.graph; g.dsStyle = g.dsStyle || {};
     if (which === 'color') { g.colors = Object.assign({}, g.colors, { [ds]: $('dssColor').value }); if (typeof renderColorList === 'function') renderColorList(t); }
     else {
         const num = id => { const v = parseFloat($(id).value); return Stats.isNum(v) ? v : undefined; };
