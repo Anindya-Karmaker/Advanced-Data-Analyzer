@@ -1,8 +1,8 @@
-# Advanced Data Analyzer v3.1
+# Advanced Data Analyzer (ADA) v3.1
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
-A free, browser-based tool for scientific statistics and publication-ready graphs. Enter or paste your data into a table, pick an analysis, and get the results and a styled graph with significance brackets instantly. No installation, no account, and your data never leave your computer.
+**ADA (Advanced Data Analyzer)** is a free, browser-based tool for scientific statistics and publication-ready graphs. Enter or paste your data into a table, pick an analysis, and get the results and a styled graph with significance brackets instantly. No installation, no account, and your data never leave your computer.
 
 **🔗 Live tool:** https://anindya-karmaker.github.io/Advanced-Data-Analyzer/
 
@@ -33,11 +33,24 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Data from image](screenshots/10-data-from-image.png) **📷 Data from image**: a chromatogram traced from a figure | ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |
 | ![XY bar chart](screenshots/12-xy-text-labels-bar-chart.png) **XY bar chart**: text X values (cell lines) switch to bars with replicate points and SD | ![Mean SD N entry](screenshots/13-mean-sd-n-entry.png) **Mean, SD and N entry** and the data set right-click menu |
 | ![Label editor](screenshots/14-label-editor.png) **Label editor**: sub- and superscripts (also stacked), symbols, size and colour | ![Click to style](screenshots/15-click-to-style.png) **Click a data set** on the graph to change its colour, shape and size |
+| ![Formulas](screenshots/18-formulas-calculate.png) **ƒx Formulas** in the table and the Calculate dialog | ![Multiple Y axes](screenshots/19-multiple-y-axes.png) **Y1 and Y2 axes** with the Y axes settings |
+| ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** now includes the graph | ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped |
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
 
 ### What's new in v3.1
+- **Formulas in the table**: type `=SUM(B1:B8)`, `=AVERAGE(…)`, `=MEDIAN(…)`, `=STDEV(…)`, `=SQRT(B2)`, `=B2*C2`, `=B2/C2`, `=B2-C2`, `=B2^2`, `=LOG10(B2)` and more in any cell, like a spreadsheet. **ƒx Calculate…** adds a sum, mean, median, SD, SEM, min, max or count under (or beside) the selection, or a new column such as A + B, A − B, A × B, A ÷ B, √A, A² or log(A).
+- **Hide rows or columns from the graph**: right-click a row number or a column header (or click 👁 in the data set list). Hidden values stay in the table, so formulas can still use them, but the graph and the analysis leave them out.
+- **Up to four Y axes (Y1–Y4)**: right-click the Y axis on the graph, or a data set header, to add an axis (the first one becomes Y1) and choose which data set goes on which axis. Each axis has its own title, side, range and log scale, and the Analyze tab lets you analyse all data sets or only those on one axis.
+- **🧲 Snap** button next to Figure: on, a dragged significance label stays centred on its bracket and moves the bracket up or down; off, the label goes wherever you drop it.
+- **Point styling**: in ✏️ Edit labels, click a single point (or drag a box around several) to change its colour, shape and size. Click the grid to open every grid option.
+- **Grid lines**: major and minor line thickness, colour and line type (solid, dot, dash, long dash…) and the number of minor divisions.
+- **Graph size**: type a width and height (pixels) on the Graph tab and the graph on screen updates at once; exports use the same size.
+- **Export to PowerPoint** with editable shapes: bars, points, lines, error bars, brackets and text become native PowerPoint shapes and text boxes (also for multi-panel figures).
+- **Dark mode** now darkens the graph too; downloaded images and PowerPoint files stay on a white background.
+- **Import**: skip description rows or columns at the start of a file (detected automatically, shown crossed out in the preview).
+- **Curve fits**: the fitted values (A, B, Top, Bottom, LogEC50…) appear under the curve type on the Graph tab and next to each parameter in the constraint table; constraints carry over when you switch to a model with the same parameter. A straight line through the origin is now drawn from X = 0.
 - **More chart types for XY tables**: bar chart (mean ± error with individual points), stacked bars, area chart and step line, besides the XY graph. Type text in the X column (A, B, C or sample names) and the graph switches to a bar chart automatically.
 - **Replicates made easy**: right-click a data set header to add or remove replicate columns or set their number. As soon as there are replicates, error bars show the SD (change it to SEM, 95% CI or range at any time).
 - **Enter Mean, SD and N or Mean, SEM and N** instead of raw values (Data → Data format, or the header right-click menu), for example from a paper. Bars, error bars, t tests, ANOVA, curve fits and Pearson correlation are computed exactly from the summaries; tests that need raw values say so.
