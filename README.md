@@ -156,12 +156,12 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
 
 - **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
-- **Version 3.1.0:** [10.5281/zenodo.25439544](https://doi.org/10.5281/zenodo.25439544)
+- **Version 3.1.0:** [10.5281/zenodo.25501531](https://doi.org/10.5281/zenodo.25501531)
 
 Please cite the DOI of the version you used.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439544
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25501531
 
 **BibTeX:**
 ```bibtex
@@ -171,8 +171,8 @@ Please cite the DOI of the version you used.
   version      = {3.1},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25439544},
-  url          = {https://doi.org/10.5281/zenodo.25439544},
+  doi          = {10.5281/zenodo.25501531},
+  url          = {https://doi.org/10.5281/zenodo.25501531},
   organization = {McDonald-Nandi Lab, University of California, Davis}
 }
 ```
