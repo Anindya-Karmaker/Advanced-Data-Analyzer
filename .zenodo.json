@@ -9,10 +9,6 @@
       "affiliation": "University of California, Davis"
     },
     {
-      "name": "McCormick, Alison",
-      "affiliation": "University of California, Davis"
-    },
-    {
       "name": "Nandi, Somen",
       "affiliation": "University of California, Davis"
     },
@@ -32,7 +28,16 @@
     "dose-response",
     "survival analysis",
     "scientific graphing",
-    "browser-based"
+    "browser-based",
+    "ADA",
+    "Advanced Data Analyzer",
+    "free GraphPad Prism alternative",
+    "curve fitting",
+    "EC50",
+    "IC50",
+    "Kaplan-Meier",
+    "open source statistics",
+    "online graphing tool"
   ],
   "related_identifiers": [
     {
