@@ -1101,7 +1101,12 @@ html.dark .dgrid th.sum-sub, body.dark .dgrid th.sum-sub { color: #5eead4; }
 .rich-row input { flex: 1; min-width: 0; }
 .rich-btn { width: auto !important; padding: 4px 9px !important; font-family: Georgia, serif; font-weight: 600; flex: none; }
 #lePreview sub, #lePreview sup { font-size: 70%; }
-html[data-theme="dark"] .le-prev-box { background: #f5f5f5 !important; }
+html[data-theme="dark"] .le-prev-box { background: #17212b !important; border-color: #3a4a58 !important; color: #e3eaf0; }
+html[data-theme="dark"] .modal-header[style*="#e0f2f1"] { background: linear-gradient(135deg, #12302d, #174440) !important; border-bottom-color: #2f7d74 !important; }
+html[data-theme="dark"] .modal-header[style*="#fff3e0"] { background: linear-gradient(135deg, #2e2214, #3a2a14) !important; border-bottom-color: #8a5a1c !important; }
+html[data-theme="dark"] .ds-del { background: #3a1c1c; color: #ff8a80; }
+html[data-theme="dark"] .tb-btn.active#snapBtn { background: #3a2a14; border-color: #ffb74d; color: #ffcc80; }
+html[data-theme="dark"] .param-table input[type=text] { color: inherit; }
 .js-plotly-plot.le-on .gtitle, .js-plotly-plot.le-on .g-xtitle text, .js-plotly-plot.le-on .g-ytitle text, .js-plotly-plot.le-on .legendtext { pointer-events: all !important; cursor: pointer; }
 .js-plotly-plot.le-on .gtitle:hover, .js-plotly-plot.le-on .g-xtitle text:hover, .js-plotly-plot.le-on .g-ytitle text:hover { fill: #e65100 !important; }
 .js-plotly-plot.le-col .xtick text { pointer-events: all !important; cursor: pointer; }
@@ -3324,7 +3329,7 @@ function renderGrid() {
     if (T.x) h += `<th class="hd-x" data-head="x" ${two ? 'rowspan="2"' : ''} title="Click to rename the X column">${esc(t.xTitle || 'X')}</th>`;
     t.datasets.forEach((d, ds) => { h += `<th class="ds-head${d.hidden ? ' ds-hid' : ''}" data-head="ds" data-ds="${ds}" ${two ? `colspan="${t.nrep}"` : ''} title="${d.hidden ? 'Hidden from the graph and analysis (right-click to show it again) · ' : ''}Click to rename · × to delete · right-click for more">${d.hidden ? '🙈 ' : ''}${t.datasets.length > 1 ? `<span class="ds-del" data-dsdel="${ds}" title="Delete “${esc(d.name)}”" role="button" aria-label="Delete data set">×</span>` : ''}${esc(d.name)}${multiAx ? `<span class="ax-badge">Y${dsAxis(t, ds)}</span>` : ''}${t.nrep === 1 && (t.type === 'xy' || t.type === 'survival') ? `<span class="ds-letter">${t.type === 'survival' ? '1 = event · 0 = censored' : 'Y'}</span>` : ''}</th>`; });
     h += `<th class="add-col" data-head="add" ${two ? 'rowspan="2"' : ''} title="Add a ${T.dsWord}">＋ ${T.dsWord}</th></tr>`;
-    if (two) { h += '<tr>'; t.datasets.forEach(() => { for (let rep = 0; rep < t.nrep; rep++) h += `<th${isSummary(t) ? ' class="sum-sub"' : ''}>${subLabel(t, rep)}</th>`; }); h += '</tr>'; }
+    if (two) { h += '<tr>'; t.datasets.forEach((d, ds) => { for (let rep = 0; rep < t.nrep; rep++) h += `<th data-subds="${ds}" title="Right-click to add or remove replicate columns, hide this data set or move it to another Y axis"${isSummary(t) ? ' class="sum-sub"' : ''}>${subLabel(t, rep)}</th>`; }); h += '</tr>'; }
     h += '</thead><tbody>';
     for (let r = 0; r < shown; r++) {
         h += `<tr><td class="rn${hidR[r] ? ' hid' : ''}" data-rn="${r}" title="${hidR[r] ? 'Hidden from the graph and analysis · ' : ''}Click to select the row · right-click to insert, delete or hide">${r + 1}</td>`;
@@ -3542,7 +3547,8 @@ function initGridEvents() {
     wrap.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const td = e.target.closest('td[data-r]'); touchPrev = td && state.sel.r === state.sel.r2 && state.sel.c === state.sel.c2 && +td.dataset.r === state.sel.r2 && +td.dataset.c === state.sel.c2 ? td : null; });
     wrap.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') return; const td = e.target.closest('td[data-r]'); if (td && td === touchPrev && !state.editing) startEdit(null, false); touchPrev = null; });
     wrap.addEventListener('contextmenu', e => {
-        const th = e.target.closest('th.ds-head');
+        let th = e.target.closest('th.ds-head');
+        if (!th) { const cl = e.target.closest('th[data-colsel], th[data-subds]'); const t0 = active(); if (cl && t0) { const ds = cl.dataset.subds != null ? +cl.dataset.subds : (gcols(t0)[+cl.dataset.colsel] || {}).ds; if (ds != null) th = wrap.querySelector(`th.ds-head[data-ds="${ds}"]`); else { e.preventDefault(); return; } } }
         const td = e.target.closest('td[data-r]');
         if (th) { e.preventDefault(); const t = active(); const ds = +th.dataset.ds; const T = TYPES[t.type];
             showCtx(e.clientX, e.clientY, [
@@ -4750,6 +4756,7 @@ function renderAnalysisOpts(t) {
         t.annot.hidden = {}; t.annot.bracketY = {}; t.annot.textOverride = {};
         scheduleSave(); if (['test', 'posthoc', 'model', 'compare'].includes(el.dataset.opt)) renderAnalysisOpts(t); if (el.dataset.opt === 'model') syncPanels(); refreshOutputs();
     }));
+    if (state.result && kind === 'fit') { try { renderFitValues(t, state.result); } catch (e) { } }
     host.querySelectorAll('[data-fix]').forEach(el => el.addEventListener('change', () => { const o = aOpts(t, 'fit', { model: 'agonist4', fixed: {} }); const v = el.value.trim(); if (v === '') delete o.fixed[el.dataset.fix]; else o.fixed[el.dataset.fix] = v; scheduleSave(); refreshOutputs(); }));
 }
 function renderAnalysisSummary(t, R) {
@@ -5824,7 +5831,7 @@ function leClear() { const el = leInput(); el.value = el.value.replace(/<br\s*\/
 function lePreview() {
     const p = $('lePreview'); const sz = parseFloat($('leSize').value); const col = $('leColorOn').checked ? $('leColor').value : '';
     p.innerHTML = richSafe(leInput().value) || '<span class="muted">(empty)</span>';
-    p.style.fontSize = (Stats.isNum(sz) && sz > 0 ? Math.min(sz, 40) : 16) + 'px'; p.style.color = col || ''; p.style.fontFamily = (active() && active().graph.font) || '';
+    p.style.fontSize = (Stats.isNum(sz) && sz > 0 ? Math.min(sz, 40) : 16) + 'px'; p.style.color = col ? (isDark() ? darkColor(col) : col) : ''; p.style.fontFamily = (active() && active().graph.font) || '';
 }
 /* what a target holds: {text, size, color, canStyle, canDelete, canReset, what} */
 function leRead(t, tg) {
@@ -5889,6 +5896,9 @@ function leBindPlot(el) {
         const axisHit = e.target.closest('.ytick, .yaxislayer-above') || (t.type !== 'column' && e.target.closest('.xtick, .xaxislayer-above'));
         if (axisHit) { e.stopPropagation(); const yk = e.target.closest('.ytick') ? 1 : 1; openAxisStyle(yk); return; }
         if (e.target.closest('.gridlayer, .minor-gridlayer, .gridlayer path')) { e.stopPropagation(); openAxisStyle(1, true); return; }
+        if (e.target.closest('.nsewdrag') && el._fullLayout) { // a click on (or right next to) a grid line opens the grid options
+            const fl = el._fullLayout, b = el.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; const near = (ax, pos) => { if (!ax || !ax.showgrid || !ax._vals) return false; return ax._vals.some(v => Math.abs(ax._offset + ax.l2p(v.x) - pos) <= 4); };
+            if (near(fl.yaxis, py) || near(fl.xaxis, px)) { e.stopPropagation(); el._leTrace = Date.now(); openAxisStyle(1, true); return; } }
         if (e.target.closest('.nsewdrag')) { setTimeout(() => { if (Date.now() - (el._leTrace || 0) > 450 && !document.querySelector('.modal.open')) openChartStyle(); }, 60); return; }
         const tick = e.target.closest('.xtick'); if (tick && t.type === 'column') { const ticks = [...el.querySelectorAll('.xtick')]; const i = ticks.indexOf(tick); const tv = el.layout && el.layout.xaxis && el.layout.xaxis.tickvals; const gds = tv && tv[i] != null ? Math.round(tv[i]) : i; const map = state.lastPlot && state.lastPlot.dsMap; const ds = map && map[gds] != null ? map[gds] : gds; if (t.datasets[ds]) openLabelEditor({ kind: 'ds', ds }); return; }
     }, true); }
