@@ -148,12 +148,12 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 Please cite the DOI of the version you used.
 
 **APA:**
-> Karmaker, A., McCormick, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439544
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439544
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
-  author       = {Karmaker, Anindya and McCormick, Alison and Nandi, Somen and McDonald, Karen},
+  author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
   version      = {3.1},
   year         = {2026},
