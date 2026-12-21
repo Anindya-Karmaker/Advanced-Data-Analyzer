@@ -14,9 +14,6 @@ authors:
   - family-names: Karmaker
     given-names: Anindya
     affiliation: "University of California, Davis"
-  - family-names: McCormick
-    given-names: Alison
-    affiliation: "University of California, Davis"
   - family-names: Nandi
     given-names: Somen
     affiliation: "University of California, Davis"
@@ -52,8 +49,6 @@ preferred-citation:
   authors:
     - family-names: Karmaker
       given-names: Anindya
-    - family-names: McCormick
-      given-names: Alison
     - family-names: Nandi
       given-names: Somen
     - family-names: McDonald
