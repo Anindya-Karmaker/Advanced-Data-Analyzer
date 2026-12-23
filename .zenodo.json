@@ -1,8 +1,8 @@
 {
   "title": "Advanced Data Analyzer",
   "upload_type": "software",
-  "version": "3.1.0",
-  "description": "<p>A free, browser-based tool for scientific statistics and publication-ready graphs. Data tables (column, XY, grouped, contingency and survival) with t tests, nonparametric tests, one- and two-way ANOVA with multiple comparisons, nonlinear regression (dose-response, EC50/IC50), correlation, chi-square and Fisher's exact tests, and Kaplan-Meier survival analysis. Graphs update live and carry automatic significance brackets. Runs entirely client-side; data never leave the user's computer.</p><p>Live tool: <a href=\"https://anindya-karmaker.github.io/Advanced-Data-Analyzer/\">https://anindya-karmaker.github.io/Advanced-Data-Analyzer/</a></p>",
+  "version": "3.2.0",
+  "description": "<p>A free, browser-based tool for scientific statistics and publication-ready graphs. Data tables (column, XY, grouped, contingency, survival and volcano) with t tests, nonparametric tests, one- and two-way ANOVA with multiple comparisons, nonlinear regression (dose-response, EC50/IC50), correlation, chi-square and Fisher's exact tests, and Kaplan-Meier survival analysis. Graphs update live and carry automatic significance brackets. Runs entirely client-side; data never leave the user's computer.</p><p>Live tool: <a href=\"https://anindya-karmaker.github.io/Advanced-Data-Analyzer/\">https://anindya-karmaker.github.io/Advanced-Data-Analyzer/</a></p>",
   "creators": [
     {
       "name": "Karmaker, Anindya",
