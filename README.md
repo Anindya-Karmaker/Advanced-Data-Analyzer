@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.1
+# Advanced Data Analyzer (ADA) v3.2
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -35,9 +35,19 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Label editor](screenshots/14-label-editor.png) **Label editor**: sub- and superscripts (also stacked), symbols, size and colour | ![Click to style](screenshots/15-click-to-style.png) **Click a data set** on the graph to change its colour, shape and size |
 | ![Formulas](screenshots/18-formulas-calculate.png) **ƒx Formulas** in the table and the Calculate dialog | ![Multiple Y axes](screenshots/19-multiple-y-axes.png) **Y1 and Y2 axes** with the Y axes settings |
 | ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** now includes the graph | ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped |
+| ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits |
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
+
+### What's new in v3.2
+
+- **Movable titles**: in ✏️ Edit labels mode, drag the X axis title, any of the Y axis titles or the graph title. Pink guides appear when a title lines up with the plot or with another label, and it snaps into place. Exact positions can be typed in the label editor, and **Reset label positions** puts everything back. Moved titles are kept in projects, figure sessions, multi-panel figures and all exports.
+- **Four Y axes in one click**: **Y1–Y4** in the toolbar opens the axis settings; choose 1, 2, 3 or 4 axes and the data sets are spread over them. Axis titles start with the data set name, and the axes are spaced so that their numbers do not overlap.
+- **Volcano plots**: a new Volcano table for fold changes and P values. Columns are recognised from their titles, the cut-offs are adjustable, the best hits are named on the graph, names can be dragged, and clicking a point names it. MA plot and P value histogram included.
+- **Large comparisons from a Grouped table**: volcano plot, MA plot, heatmap (z scores, clustering) and PCA of the samples, with a row-by-row comparison (Welch or unpaired t test, Benjamini–Hochberg adjusted P values).
+- **Long tables**: tables with thousands of rows scroll and edit smoothly.
+- **Safer saving**: an edit made just before closing the page is kept, Ctrl/⌘+S works while a cell is being typed in, there is a warning when a project is too large for auto-save, and opening a project offers a way back to the previous one.
 
 ### What's new in v3.1
 - **Formulas in the table**: type `=SUM(B1:B8)`, `=AVERAGE(…)`, `=MEDIAN(…)`, `=STDEV(…)`, `=SQRT(B2)`, `=B2*C2`, `=B2/C2`, `=B2-C2`, `=B2^2`, `=LOG10(B2)` and more in any cell, like a spreadsheet. **ƒx Calculate…** adds a sum, mean, median, SD, SEM, min, max or count under (or beside) the selection, or a new column such as A + B, A − B, A × B, A ÷ B, √A, A² or log(A).
@@ -161,18 +171,18 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 Please cite the DOI of the version you used.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25501531
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.2) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.1},
+  version      = {3.2},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25501531},
-  url          = {https://doi.org/10.5281/zenodo.25501531},
+  doi          = {10.5281/zenodo.25439543},
+  url          = {https://doi.org/10.5281/zenodo.25439543},
   organization = {McDonald-Nandi Lab, University of California, Davis}
 }
 ```

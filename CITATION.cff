@@ -4,7 +4,8 @@ type: software
 title: "Advanced Data Analyzer"
 abstract: >-
   A free, browser-based tool for scientific statistics and publication-ready
-  graphs. Data tables (column, XY, grouped, contingency and survival) with
+  graphs. Data tables (column, XY, grouped, contingency, survival and
+  volcano) with
   t tests, nonparametric tests, one- and two-way ANOVA with multiple
   comparisons, nonlinear regression (dose-response, EC50/IC50), correlation,
   chi-square and Fisher's exact tests, and Kaplan-Meier survival analysis.
@@ -20,8 +21,8 @@ authors:
   - family-names: McDonald
     given-names: Karen
     affiliation: "University of California, Davis"
-version: "3.1.0"
-date-released: "2026-12-21"
+version: "3.2.0"
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.25439543"
 identifiers:
   - type: doi
@@ -57,9 +58,9 @@ preferred-citation:
       given-names: Somen
     - family-names: McDonald
       given-names: Karen
-  version: "3.1.0"
+  version: "3.2.0"
   year: 2026
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25501531"
-  url: "https://doi.org/10.5281/zenodo.25501531"
+  doi: "10.5281/zenodo.25439543"
+  url: "https://doi.org/10.5281/zenodo.25439543"
