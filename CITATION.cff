@@ -29,8 +29,8 @@ identifiers:
     value: "10.5281/zenodo.25439543"
     description: "Concept DOI: all versions, resolves to the latest"
   - type: doi
-    value: "10.5281/zenodo.25501531"
-    description: "Version 3.1.0"
+    value: "10.5281/zenodo.25577809"
+    description: "Version 3.2.0"
 repository-code: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer"
 url: "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/"
 license-url: "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer/blob/main/LICENSE"
@@ -62,5 +62,5 @@ preferred-citation:
   year: 2026
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25439543"
-  url: "https://doi.org/10.5281/zenodo.25439543"
+  doi: "10.5281/zenodo.25577809"
+  url: "https://doi.org/10.5281/zenodo.25577809"
