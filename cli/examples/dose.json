@@ -1,0 +1,13 @@
+{
+ "ada": 3.3, "type": "xy", "name": "Dose response",
+ "size": { "width": 58, "height": 45, "unit": "mm", "dpi": 600 },
+ "font": { "family": "Arial", "size": 7.5, "ticks": 6 },
+ "x": { "title": "Dose (\\mu M)", "scale": "log" },
+ "y": { "title": "Response (%)", "min": 0, "max": 100 },
+ "legend": "inside",
+ "series": [
+  { "name": "WT", "x": [0.01, 0.1, 1, 10, 100], "y": [[2, 3], [10, 14], [50, 56], [90, 94], [98, 99]], "draw": "both" },
+  { "name": "Mut", "x": [0.01, 0.1, 1, 10, 100], "y": [[1, 2], [4, 6], [20, 26], [60, 64], [88, 89]], "draw": "both", "dash": "dash" }
+ ],
+ "lines": [ { "type": "h", "at": 50, "label": "50%", "size": 6 } ]
+}
