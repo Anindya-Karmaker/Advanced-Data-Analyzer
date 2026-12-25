@@ -1,0 +1,20 @@
+{
+  "name": "ada-cli",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Advanced Data Analyzer from the command line: a spec or project file in, SVG, PNG, JPEG or PDF out",
+  "type": "module",
+  "bin": { "ada": "ada.mjs" },
+  "engines": { "node": ">=18" },
+  "license": "SEE LICENSE IN ../LICENSE",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@resvg/resvg-js": "2.6.2",
+    "jsdom": "24.1.3",
+    "jstat": "1.9.6",
+    "papaparse": "5.4.1",
+    "pdfkit": "0.21.0",
+    "plotly.js-cartesian-dist-min": "2.26.0",
+    "svg-to-pdfkit": "0.1.8"
+  }
+}

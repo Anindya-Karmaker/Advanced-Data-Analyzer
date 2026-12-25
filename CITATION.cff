@@ -21,8 +21,8 @@ authors:
   - family-names: McDonald
     given-names: Karen
     affiliation: "University of California, Davis"
-version: "3.2.0"
-date-released: "2026-12-23"
+version: "3.3.0"
+date-released: "2026-12-24"
 doi: "10.5281/zenodo.25439543"
 identifiers:
   - type: doi
@@ -58,9 +58,9 @@ preferred-citation:
       given-names: Somen
     - family-names: McDonald
       given-names: Karen
-  version: "3.2.0"
+  version: "3.3.0"
   year: 2026
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25577809"
-  url: "https://doi.org/10.5281/zenodo.25577809"
+  doi: "10.5281/zenodo.25439543"
+  url: "https://doi.org/10.5281/zenodo.25439543"

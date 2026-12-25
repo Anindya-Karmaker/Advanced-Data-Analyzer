@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.2
+# Advanced Data Analyzer (ADA) v3.3
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -36,9 +36,26 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Formulas](screenshots/18-formulas-calculate.png) **ƒx Formulas** in the table and the Calculate dialog | ![Multiple Y axes](screenshots/19-multiple-y-axes.png) **Y1 and Y2 axes** with the Y axes settings |
 | ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** now includes the graph | ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped |
 | ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits |
+| ![Drawing tools](screenshots/24-drawing-tools.png) **Drawing tools**, a callout, the identity line and a ±10% band | ![Figure in print size](screenshots/25-print-size-figure.png) **Figure in print size**: panels in line, with a drawing on a gel picture |
+| ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings | |
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
+
+### What's new in v3.3
+
+- **Axis ticks you control**: exact and uneven tick values (`-20, -10, 0, 10, 30`), your own text at a tick (`1000 = 1k`, `100 = 100%`), minor ticks, thousands separators, fixed decimals, text before or after the number, and log axes in base 10, 2 or e with labels as powers.
+- **Broken axes**: `20 to 80` leaves out a part of the X or Y axis, with bars and lines cut at the break.
+- **Drawing tools** in the Annotate tab: arrows, double arrows, lines, rectangles, rounded boxes, ellipses and text. Draw with the mouse, then move, resize, restyle or delete. Everything is saved in projects and figure sessions.
+- **Reference lines and bands**: horizontal, vertical and diagonal lines (y = x), and shaded ranges such as ±10%, with a name on the line or in the legend.
+- **Callouts**: click a point to label it with an arrow. New labels avoid the data and each other.
+- **Each data set its own way**: points, line, both, or steps, chosen per data set. Empty cells leave a gap, repeated category names can stay apart, and column tables have a cumulative distribution graph.
+- **Legends and categories**: legend below the graph or in any corner, columns, title, border and your own entries; category order, wrapped long names, and values written on the bars.
+- **Print size**: a graph or figure in mm with text in points and a set dpi, for example 58 × 45 mm at 7.5 pt. PNG, JPEG, SVG and PDF files carry that exact size.
+- **Figures**: neighbouring panels line up, X and Y ranges can be shared, and picture panels (gels, photos) can be cropped and drawn on.
+- **Command line**: [`cli/`](cli/README.md) draws a spec or a saved project to SVG, PNG, JPEG or PDF without a browser.
+- **Clear messages**: settings that cannot be used are listed with the reason and a suggestion instead of being ignored.
+- **Symbols** in any title or label: `\mu`, `\alpha`, `\pm`, `log_{10}`, `10^{3}`.
 
 ### What's new in v3.2
 
@@ -169,21 +186,21 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 - **Version 3.2.0:** [10.5281/zenodo.25577809](https://doi.org/10.5281/zenodo.25577809)
 - **Version 3.1.0:** [10.5281/zenodo.25501531](https://doi.org/10.5281/zenodo.25501531)
 
-Please cite the DOI of the version you used.
+Please cite the all-versions DOI together with the version number you used. It always leads to the latest release.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.2) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25577809
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.3) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.2},
+  version      = {3.3},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25577809},
-  url          = {https://doi.org/10.5281/zenodo.25577809},
+  doi          = {10.5281/zenodo.25439543},
+  url          = {https://doi.org/10.5281/zenodo.25439543},
   organization = {McDonald-Nandi Lab, University of California, Davis}
 }
 ```
