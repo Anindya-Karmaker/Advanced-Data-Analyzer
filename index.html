@@ -35,7 +35,7 @@
       "url": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/",
       "image": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
       "screenshot": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
-      "softwareVersion": "3.3",
+      "softwareVersion": "3.4",
       "identifier": "https://doi.org/10.5281/zenodo.25439543",
       "codeRepository": "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer",
       "sameAs": ["https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer", "https://doi.org/10.5281/zenodo.25439543"],
@@ -910,7 +910,7 @@
         .color-row { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 6px; align-items: center; margin-bottom: 4px; }
         .color-row span { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .cmp-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; margin-top: 6px; }
-        .cmp-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; font-size: 12.5px; padding: 3px 6px; border: 1px solid #e6ebf0; border-radius: 6px; background: #fbfcfd; }
+        .cmp-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: 12.5px; padding: 3px 6px; border: 1px solid #e6ebf0; border-radius: 6px; background: #fbfcfd; }
         .cmp-item .cmp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .label-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; margin-bottom: 4px; }
         .label-item button { width: auto; margin: 0; }
@@ -1174,6 +1174,18 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         #pmStage { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 0 0 1px #cfd8dc; } #pmPic svg { display: block; } .fig-pic svg { display: block; } #figSlots .fig-size { font-size: 11px; }
         @media (min-width: 901px) { .fig-main { position: sticky; top: 0; } }
         html[data-theme="dark"] .grid-box, html[data-theme="dark"] .it33 { border-color: #33424f; }
+        /* ---------- v3.4 ---------- */
+        #leChip { display: none; position: absolute; z-index: 7; pointer-events: none; font-size: 12px; line-height: 1.3; color: #fff; background: rgba(38, 50, 56, .94); border-radius: 6px; padding: 4px 8px; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+        .js-plotly-plot.le-on .le-hot { filter: drop-shadow(0 0 1.5px #ff6d00) drop-shadow(0 0 2px #ff6d00); } .js-plotly-plot.le-pt .nsewdrag { cursor: pointer !important; } .js-plotly-plot.le-mv .nsewdrag, .js-plotly-plot.le-mv g.annotation * { cursor: move !important; }
+        .js-plotly-plot.le-on .legendtitletext { pointer-events: all !important; cursor: pointer; }
+        .more34 { margin-top: 10px; } .more34 .field { margin: 0; } .more34 .grid-2 { align-items: end; margin-bottom: 8px; } .more34 .gb-head { margin: 10px 0 6px; } .opt34 { display: flex; align-items: center; gap: 5px; } .opt34 input { width: auto; margin: 0; } input[type="color"]:disabled { opacity: .35; }
+        #lblEditModal .button-group { position: sticky; bottom: calc(-1 * clamp(16px, 2.4vw, 28px)); background: var(--card, #fff); padding: 10px 0; margin-bottom: -10px; z-index: 2; } #lblEditModal .button-group button { width: auto; flex: 1 1 auto; margin: 0; }
+        .b34 > summary { cursor: pointer; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .b34[open] > summary { margin-bottom: 6px; } .b34 .grid-2 { align-items: end; } .btns34 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .btns34 button { width: auto; margin: 0; }
+        .tab-content > * { flex-shrink: 0; }
+        .tab-content .h33 button + button { margin-top: 0; }
+        .label-item.l34 { grid-template-columns: minmax(0, 1fr) auto auto; } .bk34 { width: auto; margin: 0; padding: 0 4px; background: none; border: 0; font-size: 12px; line-height: 1.4; box-shadow: none; min-height: 0; }
+        .chart-toolbar .tb-btn.active:not(#snapBtn):hover:not(:disabled) { background: var(--accent); color: #fff; filter: brightness(.94); }
+        @media (min-width: 1000px) { #lblEditModal { background: transparent; justify-content: flex-end; padding-right: 26px; } #lblEditModal.to-left { justify-content: flex-start; padding-left: 26px; } #lblEditModal .modal-content { width: 400px; margin: 40px 0 auto; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); } }
         html[data-theme="dark"] #plotNotes { background: #3a2f10; color: #ffe9a8; border-color: #8d6e18; }
     </style>
 </head>
@@ -1182,7 +1194,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
     <div class="container">
         <div class="app-header">
             <div class="header">
-                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.3</span></h1>
+                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.4</span></h1>
                 <h2 style="display:none;">Free scientific graphing and statistics in the browser: data tables, t tests, ANOVA, nonlinear regression, survival curves and publication-quality graphs.</h2>
                 <p class="app-subtitle">Free data tables, statistics and publication-ready graphs – right in your browser.</p>
             </div>
@@ -1227,7 +1239,8 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     </div>
                     <div class="pane pane-results" id="paneResults"><div class="results" id="resultsHost"></div></div>
                     <div class="pane pane-graph chart-wrap" id="chartWrap">
-                        <span id="editModeHint"><strong>Click</strong> a label, point or axis to edit • <strong>Drag</strong> labels to move (pink guides = aligned) • <strong>E</strong> to exit</span>
+                        <span id="leChip"></span>
+                        <span id="editModeHint"><strong>Click</strong> anything to edit it • <strong>Drag</strong> labels and drawings to move them (pink guides = aligned) • <strong>E</strong> to exit</span>
                         <div id="plot"></div>
                         <div id="drawHost"></div>
                         <div class="guide-layer" id="guideLayer"></div>
@@ -1413,6 +1426,9 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                 <div class="tab-content" id="tab-annotate">
                     <div class="h33" id="draw33"></div>
                     <div class="h33" id="call33"></div>
+                    <div class="h33" id="lbl33"></div>
+                    <div class="field"><input type="text" id="lblText" placeholder="New text label" aria-label="New text label"></div>
+                    <div class="button-grid-2" style="margin-bottom:12px"><button class="button-ghost" id="lblAdd" style="white-space:nowrap">＋ Add text label</button><button class="button-ghost" data-rich="label" style="white-space:nowrap" data-tip="Add a label and open the label editor (symbols, sub/superscript, font, size, colour, shape)">Aa Rich label…</button></div>
                     <div class="h33" id="ref33"></div>
                     <div class="tab-section-label">Significance brackets <span class="info" data-tip="Brackets are added automatically from the multiple comparisons of the current analysis and update when the data change. Tick the comparisons you want to show.">i</span></div>
                     <label class="check-line"><input type="checkbox" data-a="show"> Show significance brackets</label>
@@ -1431,11 +1447,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <div class="field"><label>Text</label><input type="text" id="cbText" placeholder="e.g. * or P = 0.03"></div>
                     <button class="button-ghost" id="cbAdd">＋ Add bracket</button>
                     <div id="customList" style="margin-top:6px"></div>
-                    <div class="tab-section-label">Text labels</div>
-                    <div class="field"><input type="text" id="lblText" placeholder="Label text"></div>
-                    <div class="button-grid-2"><button class="button-ghost" id="lblAdd" style="white-space:nowrap">＋ Add text label</button><button class="button-ghost" data-rich="label" style="white-space:nowrap" data-tip="Add a label and open the label editor (symbols, sub/superscript, size, colour)">Aa Rich label…</button></div>
-                    <div id="labelList" style="margin-top:6px"></div>
-                    <div class="hint">Turn on <b>✏️ Edit labels</b> in the toolbar, then <b>click</b> any title, label, legend entry, bar, line, point or axis to edit it (text with symbols and sub/superscripts, colour, size, grid…). Click an empty part of the graph for overall style. <b>Drag</b> labels, bracket text and the legend to move them.</div>
+                    <div class="hint">Turn on <b>✏️ Edit labels</b> in the toolbar, then <b>click</b> anything on the graph to edit it: titles, labels, callouts and their arrows, drawings, brackets, reference lines, legend, bars, lines, points and axes. Click an empty part of the graph for overall style. <b>Drag</b> labels, drawings, bracket text and the legend to move them.</div>
                 </div>
 
                 <!-- EXPORT TAB -->
@@ -1647,13 +1659,13 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
 
     <!-- Rich label editor -->
     <div id="lblEditModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="leTitle">
-        <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-content" style="max-width: 440px;">
             <div class="modal-header" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-bottom: 2px solid #ffb74d; margin: -8px -8px 14px; padding: 8px 10px; border-radius: 8px;">
                 <h2 style="color: #e65100;" id="leTitle">✏️ Edit label</h2>
                 <button class="close" data-close="lblEditModal" aria-label="Close">&times;</button>
             </div>
             <div class="muted" id="leWhat" style="margin:-6px 0 8px"></div>
-            <div class="form-group">
+            <div class="form-group" id="leTextRow">
                 <div class="fmt-bar" id="leBar" role="toolbar" aria-label="Text formatting">
                     <button type="button" data-wrap="b" data-tip="<b>Bold</b> the selected text (Ctrl/⌘+B)" aria-label="Bold"><b>B</b></button>
                     <button type="button" data-wrap="i" data-tip="<i>Italic</i> (Ctrl/⌘+I) – e.g. species names, <i>E. coli</i>" aria-label="Italic"><i>I</i></button>
@@ -1678,11 +1690,12 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                 <small class="fmt-hint">Select text, then click a button. Formatting shows as tags here (e.g. <code>IC&lt;sub&gt;50&lt;/sub&gt;</code>); the preview below shows the result. Shortcuts you can type: <code>X_{a}^{2}</code>, <code>cm^-1</code>, <code>Ca^2+</code>. A subscript followed by a superscript is drawn stacked.</small>
             </div>
             <div class="grid-2" id="leStyleRow" style="margin-top:10px">
-                <div class="form-group" style="margin:0"><label for="leSize">Font size (pt)</label><input type="number" id="leSize" min="6" max="96" step="1"></div>
+                <div class="form-group" style="margin:0"><label for="leSize">Text size</label><input type="number" id="leSize" min="4" max="96" step="1"></div>
                 <div class="form-group" style="margin:0"><label for="leColor">Colour</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="leColor" value="#000000" style="width:52px;padding:2px"><label class="check-line" style="margin:0"><input type="checkbox" id="leColorOn"> use this colour</label></div></div>
             </div>
+            <div id="leMore" class="more34"></div>
             <div class="form-group" id="lePosRow" style="margin:10px 0 0"><label>Position <span class="info" data-tip="Distance from the automatic position in pixels. It is easier to close this box and drag the title on the graph; type numbers here for fine adjustments.">i</span></label><div style="display:flex;gap:8px;align-items:center"><label style="margin:0;white-space:nowrap" for="lePosX">→ right</label><input type="number" id="lePosX" step="1" value="0"><label style="margin:0;white-space:nowrap" for="lePosY">↓ down</label><input type="number" id="lePosY" step="1" value="0"><button type="button" class="button-ghost btn-sm" id="lePosReset" style="width:auto;margin:0" title="Automatic position">↺</button></div></div>
-            <div style="margin-top:14px;padding:12px;background:#f5f5f5;border-radius:6px;text-align:center;border:1px dashed #ccc" class="le-prev-box">
+            <div style="margin-top:14px;padding:12px;background:#f5f5f5;border-radius:6px;text-align:center;border:1px dashed #ccc" class="le-prev-box" id="lePrevBox">
                 <span style="color:#666;font-size:12px">Preview:</span>
                 <div id="lePreview" style="margin-top:5px;overflow-wrap:anywhere;color:#000">Label</div>
             </div>
@@ -1896,6 +1909,15 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <li>Style the graph in <b>📊 Graph</b>; brackets with asterisks are added from the multiple comparisons (<b>✳️ Annotate</b>).</li>
                         <li><b>💾 Export</b> the graph (PNG, SVG, JPEG or PowerPoint with editable shapes), the results (CSV) or the whole project.</li>
                     </ol>
+                    <h3 style="margin-top:12px">New in 3.4</h3>
+                    <ul>
+                        <li><b>✏️ Edit labels reaches everything</b>: point at any part of the graph and it lights up with its name. Click to edit, drag to move. This now includes callouts and their arrows, drawings, bracket lines, reference lines and bands, values on bars, category names and the legend.</li>
+                        <li><b>Labels and callouts</b>: text, font, size, colour, angle, opacity, and a shape around the text (rectangle, rounded box or ellipse) with its own fill and outline. Callouts also have a choice of arrow tips, arrow size, line width and arrow colour.</li>
+                        <li><b>Drawings</b>: change the shape afterwards, the arrow size, the fill and the opacity.</li>
+                        <li><b>Brackets</b>: each bracket can have its own text, size, font, colour and line width. Brackets you added yourself can be edited and deleted on the graph.</li>
+                        <li><b>Live editor</b>: changes show on the graph while you type. <b>Apply</b>, or a click outside the editor, keeps them. <b>Cancel</b> or Esc puts everything back.</li>
+                        <li><b>✳️ Annotate</b> has the same settings for every label, callout, line and drawing.</li>
+                    </ul>
                     <h3 style="margin-top:12px">New in 3.3</h3>
                     <ul>
                         <li><b>Axis ticks</b> (📊 Graph → Ticks, numbers and breaks): type the values you want, evenly spaced or not, e.g. <b>-20, -10, 0, 10, 30</b>. To write something else at a tick, add it after an equals sign: <b>1000=1k, 100=100%</b>. Choose a number format, decimals, text before or after, and minor ticks. Log axes in base 10, 2 or e.</li>
@@ -2026,7 +2048,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         <p><strong>License:</strong> Free for academic and non-profit use. <strong>Commercial usage needs written permission from the developer: Anindya Karmaker</strong> (<a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>). See the LICENSE file in the repository.</p>
         <p><strong>Citation:</strong> If you use Advanced Data Analyzer in your research, presentations, or publications, please cite it.
             DOI: <a href="https://doi.org/10.5281/zenodo.25439543" target="_blank" rel="noopener">10.5281/zenodo.25439543</a> (all versions).<br>
-            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.3 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
+            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.4 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
         <p><strong>Disclaimer:</strong> This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use.
             Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.x.</p>
 
@@ -2978,9 +3000,9 @@ if (typeof module !== 'undefined') module.exports = Stats;
 
 'use strict';
 /* =====================================================================
-   Advanced Data Analyzer v3.3 — app core: model, project, data grid
+   Advanced Data Analyzer v3.4 — app core: model, project, data grid
    ===================================================================== */
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 const STORE_KEY = 'ada-project-v5';
 const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const $ = id => document.getElementById(id);
@@ -3322,7 +3344,7 @@ function sanitizeTable(t) {
     out.nrep = out.entry !== 'raw' ? 3 : TYPES[t.type].reps ? Math.max(1, Math.min(50, t.nrep | 0 || 1)) : 1;
     out.graph = migrateGraph(Object.assign(defaultGraph(t.type), t.graph && !t.graph.gv ? Object.assign({}, t.graph, { gv: 1 }) : (t.graph || {})));
     if (out.graph.titlePos) out.graph.titlePos = cleanTitlePos(out.graph.titlePos); ['colors', 'dsStyle', 'ptStyle', 'lblStyle', 'yAxes'].forEach(k => { if (out.graph[k] != null && typeof out.graph[k] !== 'object') delete out.graph[k]; }); if (!out.graph.colors) out.graph.colors = {};
-    out.annot = Object.assign(defaultAnnot(), t.annot || {}); ['hidden', 'bracketY', 'textOverride'].forEach(k => { if (!out.annot[k] || typeof out.annot[k] !== 'object') out.annot[k] = {}; }); ['custom', 'labels'].forEach(k => { if (!Array.isArray(out.annot[k])) out.annot[k] = []; });
+    out.annot = Object.assign(defaultAnnot(), t.annot || {}); if (out.annot.bkStyle != null && !isObj(out.annot.bkStyle)) delete out.annot.bkStyle; ['hidden', 'bracketY', 'textOverride'].forEach(k => { if (!out.annot[k] || typeof out.annot[k] !== 'object') out.annot[k] = {}; }); ['custom', 'labels'].forEach(k => { if (!Array.isArray(out.annot[k])) out.annot[k] = []; });
     ['refs', 'callouts', 'draw', 'labels'].forEach(k => { out.annot[k] = Array.isArray(out.annot[k]) ? out.annot[k].filter(isObj).map(o => { const q = Object.assign({}, o); delete q._drop; return q; }) : []; }); ['ax', 'print', 'lg', 'valLbl'].forEach(k => { if (out.graph[k] != null && !isObj(out.graph[k])) delete out.graph[k]; }); if (isObj(out.graph.ax)) AX_KEYS.forEach(k => { if (out.graph.ax[k] != null && !isObj(out.graph.ax[k])) delete out.graph.ax[k]; }); if (isObj(out.graph.lg) && out.graph.lg.items != null) out.graph.lg.items = Array.isArray(out.graph.lg.items) ? out.graph.lg.items.filter(isObj) : [];
     if (t.annot && !t.annot.nsV2) { out.annot.hideNS = false; out.annot.nsV2 = true; } // v3.1: ns is shown by default
     out.analysis = (t.analysis && t.analysis.kind) ? { kind: t.analysis.kind, opts: t.analysis.opts || {} } : defaultAnalysis(t.type, out.datasets.length); if (t.analysis && t.analysis.off) out.analysis.off = true; if (t.analysis && t.analysis.auto === false) out.analysis.auto = false;
@@ -3357,8 +3379,8 @@ function saveProject() {
 function snap(t) { return JSON.stringify({ x: t.x, rowTitles: t.rowTitles, cells: t.cells, datasets: t.datasets, rowHide: t.rowHide || {}, nrep: t.nrep, entry: t.entry || 'raw', xTitle: t.xTitle, rtTitle: t.rtTitle, graph: t.graph, annot: t.annot, analysis: t.analysis }); }
 /* graph, bracket and label edits: one undo step per burst of changes (typing a title is one step, not one per letter) */
 function pushUndoSoft(t) { if (!t) return; const now = Date.now(); if (!(state._softAt && now - state._softAt < 900 && state._softId === t.id)) pushUndo(t); state._softAt = now; state._softId = t.id; }
-function pushUndo(t) {
-    const u = state.undo[t.id] = state.undo[t.id] || []; u.push(snap(t)); const last = u[u.length - 1].length; const cap = last > 3e6 ? 5 : last > 4e5 ? 15 : 150; while (u.length > cap) u.shift();
+function pushUndo(t, was) { // was = the state before the change, when it is already made
+    const u = state.undo[t.id] = state.undo[t.id] || []; u.push(was || snap(t)); const last = u[u.length - 1].length; const cap = last > 3e6 ? 5 : last > 4e5 ? 15 : 150; while (u.length > cap) u.shift();
     state.redo[t.id] = []; updateUndoButtons();
 }
 function restoreSnap(t, s) { Object.assign(t, JSON.parse(s)); state._softAt = 0; }
@@ -3373,7 +3395,7 @@ function toast(msg, kind = '', ms = 3200, action) {
     setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 300); }, ms);
 }
 function openModal(id) { $(id).classList.add('open'); const f = $(id).querySelector('input:not([type=radio]):not([type=checkbox]), select, button.type-card, button:not(.close)'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); }
-function closeModal(id) { $(id).classList.remove('open'); }
+function closeModal(id) { $(id).classList.remove('open'); if (id === 'lblEditModal' && LE.snap) leCancel(); }
 let confirmCb = null;
 function confirmBox(text, okLabel, cb, title) { $('cfText').textContent = text; $('cfOk').textContent = okLabel || 'OK'; $('cfTitle').textContent = title || 'Are you sure?'; confirmCb = cb; openModal('confirmModal'); }
 
@@ -4537,13 +4559,13 @@ function buildGraph(t, R) {
     const layout = {
         font: { family: g.font, size: fsz, color: '#000' }, paper_bgcolor: '#fff', plot_bgcolor: '#fff',
         margin: { l: 70, r: legendMode === 'right' ? 20 : 25, t: g.title ? 60 : 24, b: 60 }, showlegend: legendMode !== 'none', hovermode: 'closest',
-        title: g.title ? { text: '<b>' + plotText(g.title) + '</b>', font: { size: lblStyle(g, 'title').size || fsz + 4, family: g.font, color: lblStyle(g, 'title').color || '#000' }, x: 0.5, xanchor: 'center' } : undefined,
+        title: g.title ? { text: '<b>' + plotText(g.title) + '</b>', font: { size: lblStyle(g, 'title').size || fsz + 4, family: lblStyle(g, 'title').font || g.font, color: lblStyle(g, 'title').color || '#000' }, x: 0.5, xanchor: 'center' } : undefined,
         xaxis: Object.assign(axisBase(g, lw), { title: Object.assign(axisBase(g, lw).title, { text: boldIf(g, plotText(xTitle || '')) }) }),
         yaxis: Object.assign(axisBase(g, lw), { title: Object.assign(axisBase(g, lw).title, { text: boldIf(g, plotText(yTitle || '')) }), rangemode: yRangeMode }),
         legend: { font: { size: fsz - 1, family: g.font, color: '#000' }, bgcolor: 'rgba(255,255,255,0)', borderwidth: 0 },
         bargap: 0.2, shapes: [], annotations: [], dragmode: 'zoom', meta: { titlePos: cleanTitlePos(g.titlePos) }
     };
-    ['x', 'y'].forEach(k => { const s = lblStyle(g, k); const f = layout[k + 'axis'].title.font; if (s.size) f.size = s.size; if (s.color) f.color = s.color; });
+    ['x', 'y'].forEach(k => { const s = lblStyle(g, k); const f = layout[k + 'axis'].title.font; if (s.size) f.size = s.size; if (s.color) f.color = s.color; if (s.font) f.family = s.font; });
     if (barmode) layout.barmode = barmode;
     if (legendMode === 'top') Object.assign(layout.legend, { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.02, yanchor: 'bottom' });
     if (legendMode === 'inside') Object.assign(layout.legend, { x: 0.02, y: 0.98, xanchor: 'left', yanchor: 'top' });
@@ -4598,15 +4620,16 @@ function addBrackets(t, R, G) {
     const items = [];
     (R.comparisons || []).forEach(c => { if (a.hidden[c.key]) return; if (a.hideNS && !(c.p < 0.05)) return; items.push({ key: c.key, a: c.a, b: c.b, text: a.textOverride[c.key] ? plotText(a.textOverride[c.key]) : bracketLabel(c.p, a.style) }); });
     const gi = o => t._dsMap ? t._dsMap.indexOf(o) : o;
-    (a.custom || []).forEach((c, i) => { if (c.a == null || c.b == null || c.a === c.b) return; const parse = v => t.type !== 'column' ? { row: +String(v).split(':')[0], ds: gi(+String(v).split(':')[1]) } : { ds: gi(+v) }; const A = parse(c.a), B = parse(c.b); if (A.ds < 0 || B.ds < 0) return; items.push({ key: 'u' + i, a: A, b: B, text: c.text || '*' }); });
+    (a.custom || []).forEach((c, i) => { if (c.a == null || c.b == null || c.a === c.b) return; const parse = v => t.type !== 'column' ? { row: +String(v).split(':')[0], ds: gi(+String(v).split(':')[1]) } : { ds: gi(+v) }; const A = parse(c.a), B = parse(c.b); if (A.ds < 0 || B.ds < 0) return; items.push({ key: 'u' + i, a: A, b: B, text: plotText(c.text || '*') }); });
     if (!items.length) return [];
     if (!G.axOf) return bracketsOnAxis(t, G, items, 1);
     const out = []; const axes = [...new Set(items.map(it => G.axOf(it.a.ds)))].sort();
     axes.forEach(k => { const sub = items.filter(it => G.axOf(it.a.ds) === k && G.axOf(it.b.ds) === k); if (sub.length) out.push(...bracketsOnAxis(t, G, sub, k)); });
     return out;
 }
+const tagShape = (G, q) => { const L = G.layout.shapes; G.tags = G.tags || new Map(); G.tags.set(L[L.length - 1], q); }; // which bracket, line or drawing a shape belongs to
 function bracketsOnAxis(t, G, items, k) {
-    const a = t.annot; const g = t.graph; const s = k > 1 ? ((g.yAxes || {})[k] || {}) : {}; const tp = a.textPos || {};
+    const a = t.annot; const g = t.graph; const s = k > 1 ? ((g.yAxes || {})[k] || {}) : {}; const tp = a.textPos || {}; const BS = q => (isObj(a.bkStyle) && isObj(a.bkStyle[q]) ? a.bkStyle[q] : {}); const bfs = Math.max(+a.fontSize, ...items.map(it => +BS(it.key).size || 0));
     const yref = k > 1 ? 'y' + k : 'y'; const axL = G.layout[k > 1 ? 'yaxis' + k : 'yaxis']; const yAllK = k > 1 ? ((G.yAllAx || {})[k] || []) : G.yAll; const logFloor = k > 1 ? null : G.logFloor;
     const yMaxS = k > 1 ? s.max : g.yMax, yMinS = k > 1 ? s.min : g.yMin;
     const log = k > 1 ? !!s.log : !!t.graph.yLog; const T = v => log ? Math.log10(Math.max(v, 1e-300)) : v; const U = v => log ? Math.pow(10, v) : v;
@@ -4614,7 +4637,7 @@ function bracketsOnAxis(t, G, items, k) {
     const topAt = (x1, x2) => { let m = -Infinity; Object.keys(G.positions).forEach(k => { const x = G.positions[k]; if (x >= x1 - 1e-9 && x <= x2 + 1e-9 && G.tops[k] != null) m = Math.max(m, T(G.tops[k])); }); return m; };
     const fin = yAllK.filter(Stats.isNum).filter(v => !log || v > 0).map(T); if (!fin.length) return [];
     let lo = Math.min(...fin), hi = Math.max(...fin); if (G.yRangeMode === 'tozero' && !log) lo = Math.min(0, lo); if (log && logFloor != null) lo = logFloor;
-    const span = (hi - (log && logFloor != null ? Math.min(...fin) : lo)) || 1; const gap = span * 0.06, tip = span * 0.025; let step = span * (a.style === 'both' ? 0.17 : 0.085) * (a.fontSize / 14);
+    const span = (hi - (log && logFloor != null ? Math.min(...fin) : lo)) || 1; const gap = span * 0.06, tip = span * 0.025; let step = span * (a.style === 'both' ? 0.17 : 0.085) * (bfs / 14);
     const placed = []; const out = [];
     let sortable = items.map(it => { const x1 = pos(it.a), x2 = pos(it.b); return Object.assign(it, { x1: Math.min(x1, x2), x2: Math.max(x1, x2) }); }).filter(it => Stats.isNum(it.x1) && Stats.isNum(it.x2));
     const segOf = ep => (G.segs || {})[`${ep.row == null ? '' : ep.row}|${ep.ds}`];
@@ -4622,7 +4645,7 @@ function bracketsOnAxis(t, G, items, k) {
     sortable = sortable.filter(it => !vert.includes(it));
     sortable.sort((p, q) => (p.x2 - p.x1) - (q.x2 - q.x1) || p.x1 - q.x1);
     { const levels = st => { const pl = []; let m = 0; sortable.forEach(it => { let y = topAt(it.x1, it.x2); if (!isFinite(y)) y = hi; y += gap; pl.forEach(p => { if (p.x1 <= it.x2 + 1e-9 && p.x2 >= it.x1 - 1e-9) y = Math.max(y, p.y + st); }); pl.push({ x1: it.x1, x2: it.x2, y }); m = Math.max(m, y - hi); }); return m; };
-        const H = plotEst(t, G).h, need = a.fontSize * (a.style === 'both' ? 2.3 : sortable.every(it => /^\**$/.test(it.text)) ? 0.95 : 1.45); for (let i = 0; i < 6 && sortable.length > 1; i++) { const total = hi - lo + levels(step) + step * 0.9; const px = step / total * H; if (px >= need - 0.2) break; step = Math.min(span * 0.6, step * Math.min(1.6, need / px)); } }
+        const H = plotEst(t, G).h, need = bfs * (a.style === 'both' ? 2.3 : sortable.every(it => /^\**$/.test(it.text)) ? 0.95 : 1.45); for (let i = 0; i < 6 && sortable.length > 1; i++) { const total = hi - lo + levels(step) + step * 0.9; const px = step / total * H; if (px >= need - 0.2) break; step = Math.min(span * 0.6, step * Math.min(1.6, need / px)); } }
     sortable.forEach(it => {
         let y = topAt(it.x1, it.x2); if (!isFinite(y)) y = hi; y += gap;
         placed.forEach(p => { if (p.x1 <= it.x2 + 1e-9 && p.x2 >= it.x1 - 1e-9) y = Math.max(y, p.y + step); });
@@ -4633,10 +4656,10 @@ function bracketsOnAxis(t, G, items, k) {
     out.forEach(it => {
         const inset = 0.04; const xa = it.x1 + (it.x2 - it.x1 > 0.2 ? inset : 0), xb = it.x2 - (it.x2 - it.x1 > 0.2 ? inset : 0);
         // on stacked bars and line graphs every data set shares one X, so a bracket between two X positions takes its data set's colour
-        const bc = shared && it.a.ds === it.b.ds && it.a.row !== it.b.row ? colorOf(t, it.a.ds) : '#000';
-        G.layout.shapes.push({ type: 'path', path: `M ${xa},${U(it.y - tip)} L ${xa},${U(it.y)} L ${xb},${U(it.y)} L ${xb},${U(it.y - tip)}`, line: { color: bc, width: lw }, layer: 'above', xref: 'x', yref });
+        const st = BS(it.key), bc = st.color || (shared && it.a.ds === it.b.ds && it.a.row !== it.b.row ? colorOf(t, it.a.ds) : '#000');
+        G.layout.shapes.push({ type: 'path', path: `M ${xa},${U(it.y - tip)} L ${xa},${U(it.y)} L ${xb},${U(it.y)} L ${xb},${U(it.y - tip)}`, line: { color: bc, width: +st.lw || lw }, layer: 'above', xref: 'x', yref }); tagShape(G, { bk: it.key });
         const fp = tp[it.key] && Stats.isNum(tp[it.key].x) && Stats.isNum(tp[it.key].y) ? tp[it.key] : null;
-        G.layout.annotations.push({ x: fp ? fp.x : (it.x1 + it.x2) / 2, y: fp ? (log ? Math.log10(Math.max(fp.y, 1e-300)) : fp.y) : (log ? it.y : U(it.y)), xref: 'x', yref, _bkLog: log, text: it.text, showarrow: false, yanchor: 'bottom', yshift: it.text.includes('*') && !it.text.includes('P') ? -2 : 1, font: { size: a.fontSize, family: t.graph.font, color: bc }, _bk: it.key, captureevents: false });
+        G.layout.annotations.push({ x: fp ? fp.x : (it.x1 + it.x2) / 2, y: fp ? (log ? Math.log10(Math.max(fp.y, 1e-300)) : fp.y) : (log ? it.y : U(it.y)), xref: 'x', yref, _bkLog: log, text: it.text, showarrow: false, yanchor: 'bottom', yshift: it.text.includes('*') && !it.text.includes('P') ? -2 : 1, font: { size: +st.size || a.fontSize, family: st.font || t.graph.font, color: bc }, _bk: it.key, captureevents: false });
         maxY = Math.max(maxY, it.y + step * 0.9);
     });
     // brackets between two segments of one stacked bar (or two points at one X): drawn upright beside the bar
@@ -4646,9 +4669,9 @@ function bracketsOnAxis(t, G, items, k) {
             let lvl = 0; vPlaced.forEach(p => { if (Math.abs(p.x - it.x1) < 1e-9 && p.ylo <= it.yhi && p.yhi >= it.ylo) lvl = Math.max(lvl, p.lvl + 1); });
             vPlaced.push({ x: it.x1, ylo: it.ylo, yhi: it.yhi, lvl });
             const bx = it.x1 + (G.barHalf || 0.06) + 0.04 + lvl * vstep, tk = 0.025;
-            G.layout.shapes.push({ type: 'path', path: `M ${bx - tk},${U(it.ylo)} L ${bx},${U(it.ylo)} L ${bx},${U(it.yhi)} L ${bx - tk},${U(it.yhi)}`, line: { color: '#000', width: lw }, layer: 'above', xref: 'x', yref });
+            G.layout.shapes.push({ type: 'path', path: `M ${bx - tk},${U(it.ylo)} L ${bx},${U(it.ylo)} L ${bx},${U(it.yhi)} L ${bx - tk},${U(it.yhi)}`, line: { color: BS(it.key).color || '#000', width: +BS(it.key).lw || lw }, layer: 'above', xref: 'x', yref }); tagShape(G, { bk: it.key });
             const fv = tp[it.key] && Stats.isNum(tp[it.key].x) && Stats.isNum(tp[it.key].y) ? tp[it.key] : null;
-            G.layout.annotations.push({ x: fv ? fv.x : bx, y: fv ? (log ? Math.log10(Math.max(fv.y, 1e-300)) : fv.y) : (log ? (it.ylo + it.yhi) / 2 : U((it.ylo + it.yhi) / 2)), xref: 'x', yref, _bkLog: log, text: it.text, showarrow: false, xanchor: 'left', xshift: 2, font: { size: a.fontSize, family: t.graph.font, color: '#000' }, _bk: it.key, captureevents: false });
+            G.layout.annotations.push({ x: fv ? fv.x : bx, y: fv ? (log ? Math.log10(Math.max(fv.y, 1e-300)) : fv.y) : (log ? (it.ylo + it.yhi) / 2 : U((it.ylo + it.yhi) / 2)), xref: 'x', yref, _bkLog: log, text: it.text, showarrow: false, xanchor: 'left', xshift: 2, font: { size: +BS(it.key).size || a.fontSize, family: BS(it.key).font || t.graph.font, color: BS(it.key).color || '#000' }, _bk: it.key, captureevents: false });
             maxX = Math.max(maxX, bx + vstep + 0.12 * String(it.text).replace(/<[^>]+>/g, '').length / 4); out.push(it);
         });
     if (isFinite(maxX) && Array.isArray(G.layout.xaxis.range) && maxX > G.layout.xaxis.range[1]) G.layout.xaxis.range = [G.layout.xaxis.range[0], maxX];
@@ -4667,7 +4690,7 @@ function renderGraph(t, R) {
     let G;
     try { G = graphFigure(t, R); }
     catch (err) { console.error(err); plotMsg('Could not draw the graph: ' + err.message); return; }
-    const ann = G.layout.annotations; state.lastPlot = { annIndex: ann.map(annInfo), annPos: ann.map(a => ({ x: a.x, y: a.y, xs: a._bx ? a._bx.xs : 0, ys: a._bx ? a._bx.ys : 0 })), inv: Object.assign({}, G.inv, G.catInv ? { x: G.catInv } : {}), fwd: Object.assign({}, G.fwd), cat: G.cat || null, dsMap: G.E && G.E._dsMap };
+    const ann = G.layout.annotations; state.lastPlot = { annIndex: ann.map(annInfo), annPos: ann.map(a => ({ x: a.x, y: a.y, xs: a._bx ? a._bx.xs : 0, ys: a._bx ? a._bx.ys : 0 })), inv: Object.assign({}, G.inv, G.catInv ? { x: G.catInv } : {}), fwd: Object.assign({}, G.fwd), cat: G.cat || null, dsMap: G.E && G.E._dsMap, shapeInfo: G.shapeInfo || [], traceRef: G.traceRef || [], keyInfo: G.keyInfo || [] };
     ann.forEach(cleanAnn); showNotes(G.warn);
     const SZ = graphSize(t); const wrap = $('chartWrap'); wrap.classList.toggle('fixed-size', !!(SZ.W || SZ.H)); el.style.width = SZ.W ? SZ.W + 'px' : ''; el.style.height = SZ.H ? SZ.H + 'px' : '';
     wrap.classList.toggle('print-size', !!printOf(t)); if (SZ.W || SZ.H) { G.layout.autosize = false; G.layout.width = SZ.W || el.clientWidth || 700; G.layout.height = SZ.H || el.clientHeight || 500; }
@@ -4896,7 +4919,8 @@ function renderCmpList(t, R) {
     if (t.analysis.off) { host.innerHTML = '<div class="muted">The analysis is turned off (∑ Analyze tab → Show analysis), so no brackets are drawn.</div>'; return; }
     if (t.type !== 'column' && t.type !== 'grouped' && t.type !== 'xy') { host.innerHTML = '<div class="muted">Brackets are available for Column, Grouped and XY bar/category graphs.</div>'; return; }
     if (!list.length) { host.innerHTML = '<div class="muted">No comparisons yet – choose an analysis with multiple comparisons (e.g. one-way ANOVA with Tukey) in the ∑ Analyze tab.</div>'; return; }
-    host.innerHTML = list.map(c => `<label class="cmp-item"><input type="checkbox" data-key="${esc(c.key)}" ${t.annot.hidden[c.key] ? '' : 'checked'}><span class="cmp-name" title="${esc(c.label)}">${esc(c.label)}</span>${starsHtml(c.p)}</label>`).join('');
+    host.innerHTML = list.map(c => `<label class="cmp-item"><input type="checkbox" data-key="${esc(c.key)}" ${t.annot.hidden[c.key] ? '' : 'checked'}><span class="cmp-name" title="${esc(c.label)}">${esc(c.label)}</span>${starsHtml(c.p)}<button type="button" class="bk34" data-bkedit="${esc(c.key)}" title="Edit this bracket: text, size, colour, line" aria-label="Edit this bracket">✏️</button></label>`).join('');
+    host.querySelectorAll('[data-bkedit]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openLabelEditor({ kind: 'bracket', key: b.dataset.bkedit, auto: bkAuto(b.dataset.bkedit) }); }));
     host.querySelectorAll('input[data-key]').forEach(el => el.addEventListener('change', () => { pushUndo(t); if (el.checked) delete t.annot.hidden[el.dataset.key]; else t.annot.hidden[el.dataset.key] = true; scheduleSave(); renderGraph(t, state.result); }));
 }
 function renderCustomLists(t) {
@@ -4908,12 +4932,10 @@ function renderCustomLists(t) {
     $('cbFrom').innerHTML = html; $('cbTo').innerHTML = html; if (opts[1]) $('cbTo').value = opts[1][0];
     const cl = $('customList'); cl.innerHTML = '';
     (t.annot.custom || []).forEach((c, i) => { const lab = v => (opts.find(o => o[0] === String(v)) || [0, '?'])[1];
-        const row = document.createElement('div'); row.className = 'label-item'; row.innerHTML = `<span class="muted">${esc(lab(c.a))} ↔ ${esc(lab(c.b))}: <b>${esc(c.text)}</b></span><button class="button-danger btn-sm" title="Remove">✕</button>`;
-        row.querySelector('button').onclick = () => { pushUndo(t); t.annot.custom.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; cl.appendChild(row); });
-    const ll = $('labelList'); ll.innerHTML = '';
-    (t.annot.labels || []).forEach((l, i) => { const row = document.createElement('div'); row.className = 'label-item'; row.innerHTML = `<input type="text" value="${esc(l.text)}"><button class="button-danger btn-sm" title="Remove">✕</button>`;
-        row.querySelector('input').addEventListener('change', e => { l.text = e.target.value; renderGraph(t, state.result); scheduleSave(); });
-        row.querySelector('button').onclick = () => { pushUndo(t); t.annot.labels.splice(i, 1); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; ll.appendChild(row); });
+        const row = document.createElement('div'); row.className = 'it33'; row.innerHTML = `<div class="muted" style="font-size:12px;margin-bottom:4px">${esc(lab(c.a))} ↔ ${esc(lab(c.b))}</div><div class="label-item l34"><input type="text" value="${esc(c.text)}" aria-label="Text of the bracket"><button type="button" class="button-ghost btn-sm" title="Edit: size, colour, font, line" aria-label="Edit">✏️</button><button type="button" class="button-danger btn-sm" title="Remove">✕</button></div>`; const B = row.querySelectorAll('button');
+        row.querySelector('input').addEventListener('input', e => { pushUndoSoft(t); c.text = e.target.value; redraw33(200); }); B[0].onclick = () => openLabelEditor({ kind: 'bracket', key: 'u' + i });
+        B[1].onclick = () => { pushUndo(t); dropCustom(t, i); renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); }; cl.appendChild(row); });
+    renderBoxes33();
 }
 
 /* ---------- new table ---------- */
@@ -5093,11 +5115,11 @@ function init() {
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
-    document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeModal(m.id); }));
+    document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target !== m) return; if (m.id === 'lblEditModal') { leApply(); if (state.editLabels && !e.button) setTimeout(() => { const h = lePick(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY)); if (h) leOpenPicked(h.tg); }, 260); return; } closeModal(m.id); }));
     bind('cfOk', 'click', () => { closeModal('confirmModal'); const cb = confirmCb; confirmCb = null; if (cb) cb(); });
     bind('themeBtn', 'click', toggleTheme); bind('helpBtn', 'click', () => openModal('helpModal'));
     bind('undoBtn', 'click', undo); bind('redoBtn', 'click', redo);
-    bind('editLabelsBtn', 'click', () => { state.editLabels = !state.editLabels; syncPanels(); if (state.view === 'data' || state.view === 'results') setView('graph'); renderGraph(active(), state.result); toast(state.editLabels ? 'Edit mode: click any title, label, legend entry, bar, line, point or axis to change it (text, symbols, colour, size, grid…). Click an empty part of the graph for overall style. Drag labels and the legend to move them.' : 'Edit mode off', '', 5200); });
+    bind('editLabelsBtn', 'click', () => { state.editLabels = !state.editLabels; UI33.sel = -1; if (UI33.tool) setTool33(null); if (!state.editLabels) { leHot(null); leChip(null, null); $('plot').classList.remove('le-mv', 'le-pt'); } syncPanels(); if (state.view === 'data' || state.view === 'results') setView('graph'); renderGraph(active(), state.result); toast(state.editLabels ? 'Edit mode: click anything on the graph to change it: titles, labels, arrows, drawings, brackets, lines, legend, bars, points or an axis. Drag labels and drawings to move them. Click an empty part for overall style.' : 'Edit mode off', '', 5200); });
     bind('quickPngBtn', 'click', () => { $('exFormat').value = 'png'; $('exScale').value = '3'; exportImage(); });
     bind('quickSvgBtn', 'click', () => { const f = $('exFormat').value; $('exFormat').value = 'svg'; exportImage(); setTimeout(() => { $('exFormat').value = f; }, 0); });
     // data tab
@@ -5954,10 +5976,10 @@ function leWrap(tag) {
         if (other && v.slice(a - 5, a) === `<${other}>` && v.slice(b, b + 6) === `</${other}>`) { el.value = v.slice(0, a - 5) + open + v.slice(a, b) + close + v.slice(b + 6); el.setSelectionRange(a, b); }
         else { el.value = v.slice(0, a) + open + v.slice(a, b) + close + v.slice(b); el.setSelectionRange(a + open.length, b + open.length); }
     }
-    el.focus(); lePreview();
+    el.focus(); lePreview(); leLive();
 }
-function leInsert(txt) { const el = leInput(), v = el.value, a = el.selectionStart ?? v.length, b = el.selectionEnd ?? v.length; el.value = v.slice(0, a) + txt + v.slice(b); el.setSelectionRange(a + txt.length, a + txt.length); el.focus(); lePreview(); }
-function leClear() { const el = leInput(); el.value = el.value.replace(/<br\s*\/?>/gi, ' ').replace(new RegExp('<\\/?(' + RICH_TAGS + ')>', 'gi'), '').replace(/\s{2,}/g, ' '); el.focus(); lePreview(); }
+function leInsert(txt) { const el = leInput(), v = el.value, a = el.selectionStart ?? v.length, b = el.selectionEnd ?? v.length; el.value = v.slice(0, a) + txt + v.slice(b); el.setSelectionRange(a + txt.length, a + txt.length); el.focus(); lePreview(); leLive(); }
+function leClear() { const el = leInput(); el.value = el.value.replace(/<br\s*\/?>/gi, ' ').replace(new RegExp('<\\/?(' + RICH_TAGS + ')>', 'gi'), '').replace(/\s{2,}/g, ' '); el.focus(); lePreview(); leLive(); }
 function lePreview() {
     const p = $('lePreview'); const sz = parseFloat($('leSize').value); const col = $('leColorOn').checked ? $('leColor').value : '';
     p.innerHTML = richSafe(leInput().value) || '<span class="muted">(empty)</span>';
@@ -5971,63 +5993,64 @@ function leRead(t, tg) {
         case 'xTitle': case 'yTitle': { const k = tg.kind === 'xTitle' ? 'x' : 'y'; const s = lblStyle(g, k); return { what: (k === 'x' ? 'X' : 'Y') + ' axis title', text: g[tg.kind] || tg.auto || '', size: s.size || '', color: s.color || '', canStyle: true, canReset: !!g[tg.kind], def: fsz + 2 }; }
         case 'yAx': { const s = lblStyle(g, 'y' + tg.k); const ya = (g.yAxes || {})[tg.k] || {}; return { what: `Y${tg.k} axis title`, text: ya.title || autoYTitle(t, tg.k), size: s.size || '', color: s.color || '', canStyle: true, canReset: !!ya.title, canDelete: true, def: fsz + 2 }; }
         case 'ds': { const d = t.datasets[tg.ds]; return { what: `${TYPES[t.type].dsWord[0].toUpperCase() + TYPES[t.type].dsWord.slice(1)} name (legend and axis)`, text: d ? (d.gname || d.name) : '', canStyle: false, canReset: false }; }
-        case 'bracket': return { what: 'Significance label', text: a.textOverride[tg.key] || tg.auto || '', canStyle: false, canReset: !!a.textOverride[tg.key], canDelete: true };
-        case 'call': { const l = (a.callouts || [])[tg.i] || {}; return { what: 'Callout', text: l.text || '', size: l.size || '', color: l.color || '', canStyle: true, canDelete: true, def: Math.max(5, fsz - 2) }; }
-        case 'ref': { const l = (a.refs || [])[tg.i] || {}; return { what: 'Name of the reference line', text: l.label || '', size: l.size || '', color: l.lcolor || '', canStyle: true, canDelete: true, def: Math.max(5, fsz - 2) }; }
-        case 'label': { const l = a.labels[tg.i] || {}; return { what: 'Text label', text: l.text || '', size: l.size || '', color: l.color || '', canStyle: true, canDelete: true, def: fsz }; }
+        case 'bracket': if (customOf(tg.key) >= a.custom.length) return null; return { what: customOf(tg.key) >= 0 ? 'Your own bracket' : 'Significance bracket', text: customOf(tg.key) >= 0 ? (a.custom[customOf(tg.key)] || {}).text || '' : a.textOverride[tg.key] || tg.auto || '', size: ((a.bkStyle || {})[tg.key] || {}).size || '', color: ((a.bkStyle || {})[tg.key] || {}).color || '', canStyle: true, canReset: !!(a.textOverride[tg.key] || (a.bkStyle || {})[tg.key] || (a.textPos || {})[tg.key] || (a.bracketY || {})[tg.key] != null), canDelete: true, def: a.fontSize };
+        case 'call': { const l = (a.callouts || [])[tg.i]; if (!l) return null; return { what: 'Callout', text: l.text || '', size: l.size || '', color: l.color || '', canStyle: true, canDelete: true, def: Math.max(5, fsz - 2) }; }
+        case 'ref': { const l = (a.refs || [])[tg.i]; if (!l) return null; return { what: 'Reference line or band', text: l.label || '', size: l.size || '', color: l.lcolor || '', canStyle: true, canDelete: true, def: Math.max(5, fsz - 2) }; }
+        case 'label': { const l = a.labels[tg.i]; if (!l) return null; return { what: 'Text label', text: l.text || '', size: l.size || '', color: l.color || '', canStyle: true, canDelete: true, def: fsz }; }
+        case 'draw': return (a.draw || [])[tg.i] ? { what: 'Drawing: ' + leName(t, tg).toLowerCase(), text: null, canDelete: true } : null;
+        case 'cat': return { what: 'Name on the X axis (the first column of the table)', text: tg.label };
+        case 'val': return { what: 'Values on the bars', text: null, canDelete: true, del: '🗑 Hide the values' };
+        case 'vl': return { what: `Name on the graph: ${tg.name}`, text: null, canDelete: true, del: '🗑 Hide this name' };
+        case 'legend': return { what: 'Legend title (can be empty). Click an entry to edit that entry.', text: (g.lg || {}).title || '', canReset: !!(g.lg || g.legendXY) };
+        case 'volg': return { what: 'Name of this group of points in the legend', text: volOpts(t)['n' + tg.k] || VOLG34[tg.k], canReset: !!volOpts(t)['n' + tg.k] };
+        case 'legi': { const q = ((g.lg || {}).items || [])[tg.i]; return q ? { what: 'Your own legend entry', text: q.text || '', canDelete: true } : null; }
     }
     return null;
 }
 function openLabelEditor(tg) {
-    const t = active(); if (!t) return; const info = leRead(t, tg); if (!info) return; LE.target = tg; LE.info = info;
-    $('leWhat').textContent = info.what; leInput().value = info.text;
+    const t = active(); if (!t) return; if (LE.snap) leApply(); const info = leRead(t, tg); if (!info) return; LE.target = tg; LE.info = info; if (tg.kind === 'vl') volOpts(t); LE.snap = snap(t); LE.tid = t.id; LE.posOn = false; LE.own = !!t.graph[tg.kind]; LE.rows = tg.kind === 'cat' ? catRows34(t, tg.label) : null; LE.order = t.graph.orderList;
+    const txt = info.text != null; $('leTitle').textContent = txt ? '✏️ Edit label' : '✏️ Edit'; $('leTextRow').style.display = $('lePrevBox').style.display = txt ? '' : 'none'; $('leWhat').textContent = info.what; leInput().value = info.text || '';
     $('leStyleRow').style.display = info.canStyle ? '' : 'none';
     $('leSize').value = info.size || ''; $('leSize').placeholder = info.def ? `auto (${info.def})` : 'auto';
-    $('leColorOn').checked = !!info.color; $('leColor').value = info.color || '#000000';
-    $('leDelete').style.display = info.canDelete ? '' : 'none'; $('leReset').style.display = info.canReset ? '' : 'none';
-    lePosSync(t, tg); if (LE_TITLE_KEY(tg) && (t.graph.titlePos || {})[LE_TITLE_KEY(tg)]) $('leReset').style.display = ''; openModal('lblEditModal'); lePreview(); setTimeout(() => { leInput().focus(); leInput().select(); }, 30);
+    $('leColorOn').checked = !!info.color; $('leColor').value = toHex(info.color || '#000000'); leMoreRender(t, tg);
+    $('leDelete').style.display = info.canDelete ? '' : 'none'; $('leDelete').textContent = info.del || '🗑 Delete'; $('leReset').style.display = info.canReset ? '' : 'none';
+    lePosSync(t, tg); if (LE_TITLE_KEY(tg) && (t.graph.titlePos || {})[LE_TITLE_KEY(tg)]) $('leReset').style.display = ''; openModal('lblEditModal'); $('lblEditModal').querySelector('.modal-content').scrollTop = 0; lePreview(); leHot(tg); lePlacePanel(tg); setTimeout(() => { if (txt) { leInput().focus(); leInput().select(); } else { const f = $('leMore').querySelector('select, input'); if (f) f.focus({ preventScroll: true }); } }, 40);
 }
 function leApply() {
-    const t = active(); const tg = LE.target; if (!t || !tg) return; const g = t.graph, a = t.annot;
-    const txt = leInput().value.trim(); const sz = parseFloat($('leSize').value); const col = $('leColorOn').checked ? $('leColor').value : '';
-    const style = {}; if (Stats.isNum(sz) && sz > 0) style.size = Math.min(96, sz); if (col) style.color = col;
-    pushUndo(t); lePosApply(t, tg);
-    if (tg.kind === 'title') { g.title = txt; g.lblStyle = Object.assign({}, g.lblStyle, { title: style }); }
-    else if (tg.kind === 'xTitle' || tg.kind === 'yTitle') { g[tg.kind] = (txt === (tg.auto || '') && !g[tg.kind]) ? '' : txt; g.lblStyle = Object.assign({}, g.lblStyle, { [tg.kind === 'xTitle' ? 'x' : 'y']: style }); }
-    else if (tg.kind === 'yAx') { g.yAxes = g.yAxes || {}; g.yAxes[tg.k] = Object.assign({}, g.yAxes[tg.k], { title: txt === autoYTitle(t, tg.k) ? '' : txt }); g.lblStyle = Object.assign({}, g.lblStyle, { ['y' + tg.k]: style }); }
-    else if (tg.kind === 'ds') { const d = t.datasets[tg.ds]; if (d && txt) { const plain = plainText(txt).trim() || d.name; d.name = plain; if (txt !== plain) d.gname = txt; else delete d.gname; } }
-    else if (tg.kind === 'bracket') { if (txt && txt !== tg.auto) a.textOverride[tg.key] = txt; else delete a.textOverride[tg.key]; }
-    else if (tg.kind === 'call') { const l = a.callouts[tg.i]; if (l) { l.text = txt; delete l.size; delete l.color; Object.assign(l, style); } }
-    else if (tg.kind === 'ref') { const l = a.refs[tg.i]; if (l) { l.label = txt; delete l.size; delete l.lcolor; if (style.size) l.size = style.size; if (style.color) l.lcolor = style.color; } }
-    else if (tg.kind === 'label') { const l = a.labels[tg.i]; if (l) { if (!txt) a.labels.splice(tg.i, 1); else { l.text = txt; delete l.size; delete l.color; Object.assign(l, style); } } }
-    closeModal('lblEditModal'); LE.target = null; leRefresh(t, tg.kind === 'ds'); if (tg.kind === 'yAx') renderYAxesBox(t);
+    const t = active(), tg = LE.target; if (!t || !tg || !LE.snap || LE.tid !== t.id) { leEnd(t); return; } const was = LE.snap; const names = JSON.stringify(t.datasets.map(d => [d.name, d.gname])) !== JSON.stringify(JSON.parse(was).datasets.map(d => [d.name, d.gname])); leWrite(t, tg, true); const same = snap(t) === was; leEnd(t); if (same) return; pushUndo(t, was); state._softAt = 0;
+    leRefresh(t, tg.kind === 'ds' || tg.kind === 'cat' || names); if (tg.kind === 'yAx') renderYAxesBox(t); if (tg.kind === 'vl') renderVolBoxes(t);
 }
 function leReset() {
-    const t = active(); const tg = LE.target; if (!t || !tg) return; pushUndo(t); { const pk = LE_TITLE_KEY(tg); if (pk && t.graph.titlePos) { t.graph.titlePos = Object.assign({}, t.graph.titlePos); delete t.graph.titlePos[pk]; } }
+    const t = active(); const tg = LE.target; if (!t || !tg) return; if (LE.snap) restoreSnap(t, LE.snap); LE.snap = null; pushUndo(t); { const pk = LE_TITLE_KEY(tg); if (pk && t.graph.titlePos) { t.graph.titlePos = Object.assign({}, t.graph.titlePos); delete t.graph.titlePos[pk]; } }
     if (tg.kind === 'title') { t.graph.title = ''; if (t.graph.lblStyle) delete t.graph.lblStyle.title; }
     else if (tg.kind === 'xTitle' || tg.kind === 'yTitle') { t.graph[tg.kind] = ''; if (t.graph.lblStyle) delete t.graph.lblStyle[tg.kind === 'xTitle' ? 'x' : 'y']; }
-    else if (tg.kind === 'bracket') delete t.annot.textOverride[tg.key];
+    else if (tg.kind === 'bracket') ['textOverride', 'bkStyle', 'textPos', 'bracketY'].forEach(k => { if (t.annot[k]) delete t.annot[k][tg.key]; });
+    else if (tg.kind === 'volg') delete volOpts(t)['n' + tg.k];
+    else if (tg.kind === 'legend') { const it = (t.graph.lg || {}).items; t.graph.lg = it && it.length ? { items: it } : undefined; if (!t.graph.lg) delete t.graph.lg; t.graph.legendXY = null; }
     else if (tg.kind === 'yAx') { if (t.graph.yAxes && t.graph.yAxes[tg.k]) t.graph.yAxes[tg.k].title = ''; if (t.graph.lblStyle) delete t.graph.lblStyle['y' + tg.k]; }
     closeModal('lblEditModal'); LE.target = null; leRefresh(t, false); renderYAxesBox(t);
 }
 function leDelete() {
-    const t = active(); const tg = LE.target; if (!t || !tg) return; pushUndo(t);
+    const t = active(); const tg = LE.target; if (!t || !tg) return; if (LE.snap) restoreSnap(t, LE.snap); LE.snap = null; if (tg.kind === 'vl') { leEnd(t); volToggleLabel(t, tg.name); return; } pushUndo(t);
     if (tg.kind === 'label') t.annot.labels.splice(tg.i, 1); else if (tg.kind === 'call') t.annot.callouts.splice(tg.i, 1); else if (tg.kind === 'ref') t.annot.refs.splice(tg.i, 1);
-    else if (tg.kind === 'bracket') t.annot.hidden[tg.key] = true;
+    else if (tg.kind === 'draw') { t.annot.draw.splice(tg.i, 1); UI33.sel = -1; } else if (tg.kind === 'val') t.graph.valLbl.on = false; else if (tg.kind === 'legi') t.graph.lg.items.splice(tg.i, 1);
+    else if (tg.kind === 'bracket') { if (customOf(tg.key) >= 0) dropCustom(t, customOf(tg.key)); else t.annot.hidden[tg.key] = true; }
     else if (tg.kind === 'yAx') { closeModal('lblEditModal'); LE.target = null; removeYAxis(t, tg.k); return; }
     closeModal('lblEditModal'); LE.target = null; leRefresh(t, false);
 }
-function leRefresh(t, structural) { scheduleSave(); if (structural) { renderAll(); dataChanged(false); } else { syncPanels(); if (typeof renderCustomLists === 'function') renderCustomLists(t); renderBoxes33(true); renderGraph(t, state.result); } }
+function leRefresh(t, structural) { scheduleSave(); if (structural) { renderAll(); dataChanged(false); } else { syncPanels(); if (typeof renderCustomLists === 'function') renderCustomLists(t); renderCmpList(t, state.result); renderBoxes33(true); renderGraph(t, state.result); } }
 
 /* clicks on the graph while ✏️ Edit labels is on */
 function leBindPlot(el) {
     if (!el._leDom) { el._leDom = true; el.addEventListener('click', e => {
-        if (!state.editLabels) return; const t = active(); if (!t) return;
+        if (!state.editLabels) return; const t = active(); if (!t) return; if (lePicked()) { e.stopPropagation(); return; }
         if (el._titleDragged && Date.now() - el._titleDragged < 400) { e.stopPropagation(); el._titleDragged = 0; return; }
         const ttl = e.target.closest('.g-gtitle, .gtitle'); const xt = e.target.closest('.g-xtitle'); const yt = e.target.closest('.g-ytitle');
         if (ttl) { e.stopPropagation(); openLabelEditor({ kind: 'title' }); return; }
         const ykt = e.target.closest('.g-y2title, .g-y3title, .g-y4title'); if (ykt) { e.stopPropagation(); const k = +/g-y(\d)title/.exec(ykt.getAttribute('class'))[1]; openLabelEditor({ kind: 'yAx', k }); return; }
         if (xt || yt) { e.stopPropagation(); const k = xt ? 'xTitle' : 'yTitle'; const ax = el.layout && el.layout[xt ? 'xaxis' : 'yaxis']; openLabelEditor({ kind: k, auto: ax && ax.title ? stripB(String(ax.title.text || '')) : '' }); return; }
+        const moved = el._downAt && Math.hypot(e.clientX - el._downAt[0], e.clientY - el._downAt[1]) > 4; if (e.target.closest('g.legend') && !e.target.closest('.traces')) { e.stopPropagation(); if (!moved) openLabelEditor({ kind: 'legend' }); return; }
+        { const xk = t.type !== 'column' && e.target.closest('.xtick'); const c = xk && catAt34(t, xk); if (c) { e.stopPropagation(); openLabelEditor(c); return; } }
         const axisHit = e.target.closest('.ytick, .yaxislayer-above') || ((t.type !== 'column' || t.graph.type === 'ecdf') && e.target.closest('.xtick, .xaxislayer-above'));
         if (axisHit) { e.stopPropagation(); const yk = e.target.closest('.ytick') ? 1 : 1; openAxisStyle(yk); return; }
         if (e.target.closest('.gridlayer, .minor-gridlayer, .gridlayer path')) { e.stopPropagation(); openAxisStyle(1, true); return; }
@@ -6038,13 +6061,12 @@ function leBindPlot(el) {
         const tick = e.target.closest('.xtick'); if (tick && t.type === 'column' && t.graph.type !== 'ecdf') { const ticks = [...el.querySelectorAll('.xtick')]; const i = ticks.indexOf(tick); const tv = el.layout && el.layout.xaxis && el.layout.xaxis.tickvals; const g0 = tv && tv[i] != null ? Math.round(tv[i]) : i; const gds = state.lastPlot && state.lastPlot.inv && state.lastPlot.inv.x ? Math.round(state.lastPlot.inv.x(g0)) : g0; const map = state.lastPlot && state.lastPlot.dsMap; const ds = map && map[gds] != null ? map[gds] : gds; if (t.datasets[ds]) openLabelEditor({ kind: 'ds', ds }); return; }
     }, true); }
     if (el._lePl) return; el._lePl = true;
-    el.on('plotly_click', ev => { if (!state.editLabels) return; const pt = ev && ev.points && ev.points[0]; const ds = pt && pt.data && pt.data.meta ? pt.data.meta.ds : null; if (pt && pt.data && pt.data.meta && pt.data.meta.big) { el._leTrace = Date.now(); const nm = (pt.data.meta.names || [])[pt.pointNumber]; if (nm != null && active()) volToggleLabel(active(), nm); return; } if (ds == null) return; el._leTrace = Date.now();
+    el.on('plotly_click', ev => { if (!state.editLabels || lePicked()) return; const pt = ev && ev.points && ev.points[0]; const ds = pt && pt.data && pt.data.meta ? pt.data.meta.ds : null; if (pt && pt.data && pt.data.meta && pt.data.meta.big) { el._leTrace = Date.now(); const nm = (pt.data.meta.names || [])[pt.pointNumber]; if (nm != null && active()) volToggleLabel(active(), nm); return; } if (ds == null) return; el._leTrace = Date.now();
         const isPt = pt.data.type === 'bar' || (pt.data.type === 'scatter' && String(pt.data.mode || '').includes('markers')); openDsStyle(ds, isPt && pt.x != null && pt.y != null ? [ptKey33(pt)] : null); });
     el.on('plotly_selected', ev => { if (!state.editLabels || !ev || !ev.points || !ev.points.length) return; const by = {}; ev.points.forEach(p => { const ds = p.data && p.data.meta ? p.data.meta.ds : null; if (ds == null || p.x == null || p.y == null) return; (by[ds] = by[ds] || []).push(ptKey33(p)); });
         const dss = Object.keys(by); if (!dss.length) return; el._leTrace = Date.now(); const ds = +dss[0]; const keys = dss.length === 1 ? by[ds] : null; DSS.multi = dss.length > 1 ? by : null; openDsStyle(ds, keys || by[ds], dss.length > 1 ? by : null); setTimeout(() => { try { Plotly.restyle(el, { selectedpoints: [null] }); } catch (e) { } }, 0); });
-    el.on('plotly_clickannotation', ev => { if (!state.editLabels || !state.lastPlot) return; const info = state.lastPlot.annIndex[ev.index]; if (!info) return; const t = active();
-        if (info.lbl != null) openLabelEditor({ kind: 'label', i: info.lbl }); else if (info.call != null) openLabelEditor({ kind: 'call', i: info.call }); else if (info.ref != null) openLabelEditor({ kind: 'ref', i: info.ref }); else if (info.bk) openLabelEditor({ kind: 'bracket', key: info.bk, auto: stripB(String(ev.annotation && ev.annotation.text || '')) }); });
-    el.on('plotly_legendclick', ev => { if (!state.editLabels) return; const tr = ev.data && ev.data[ev.curveNumber]; if (tr && tr.meta && tr.meta.big) { switchTab('graph'); $('volBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; } let ds = tr && tr.meta && tr.meta.ds != null ? tr.meta.ds : null; if (ds == null) { const m = tr && /^d(\d+)$/.exec(tr.legendgroup || ''); const gds = m ? +m[1] : ev.curveNumber; const map = state.lastPlot && state.lastPlot.dsMap; ds = map && map[gds] != null ? map[gds] : gds; } if (active() && active().datasets[ds]) openLabelEditor({ kind: 'ds', ds }); return false; });
+    el.on('plotly_clickannotation', ev => { if (!state.editLabels || !state.lastPlot || lePicked()) return; const tg = annTarget(state.lastPlot.annIndex[ev.index]); if (tg) leOpenPicked(tg); });
+    el.on('plotly_legendclick', ev => { if (!state.editLabels) return; const tr = ev.data && ev.data[ev.curveNumber]; { const k = /^key(\d+)$/.exec((tr && tr.legendgroup) || ''); const q = k && ((state.lastPlot || {}).keyInfo || [])[+k[1]]; if (q) { openLabelEditor(q); return false; } } if (tr && tr.meta && tr.meta.vk) { openLabelEditor({ kind: 'volg', k: tr.meta.vk }); return false; } if (tr && tr.meta && tr.meta.big) { switchTab('graph'); $('volBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; } let ds = tr && tr.meta && tr.meta.ds != null ? tr.meta.ds : null; if (ds == null) { const m = tr && /^d(\d+)$/.exec(tr.legendgroup || ''); const gds = m ? +m[1] : ev.curveNumber; const map = state.lastPlot && state.lastPlot.dsMap; ds = map && map[gds] != null ? map[gds] : gds; } if (active() && active().datasets[ds]) openLabelEditor({ kind: 'ds', ds }); return false; });
     el.on('plotly_legenddoubleclick', () => state.editLabels ? false : undefined);
 }
 function initLabelEditor() {
@@ -6054,7 +6076,7 @@ function initLabelEditor() {
     bar.querySelectorAll('[data-ins]').forEach(b => b.addEventListener('click', () => leInsert(b.dataset.ins)));
     $('leSymbol').addEventListener('change', e => { if (e.target.value) leInsert(e.target.value); e.target.value = ''; });
     $('leClearBtn').addEventListener('click', leClear); $('leSubSupBtn').addEventListener('click', leSubSup);
-    leInput().addEventListener('input', lePreview);
+    leInput().addEventListener('input', () => { lePreview(); leLive(); });
     leInput().addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); leApply(); return; }
         if (leTabJump(e)) return;
@@ -6062,8 +6084,8 @@ function initLabelEditor() {
         if (['b', 'i', 'u'].includes(k) && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); leWrap(k); }
         else if (e.code === 'Equal' || k === '=' || k === '+') { e.preventDefault(); e.stopPropagation(); leWrap(e.shiftKey || k === '+' ? 'sup' : 'sub'); }
     });
-    ['leSize', 'leColor', 'leColorOn'].forEach(id => $(id).addEventListener('input', lePreview));
-    $('leColor').addEventListener('input', () => { $('leColorOn').checked = true; lePreview(); });
+    ['leSize', 'leColor', 'leColorOn'].forEach(id => $(id).addEventListener('input', () => { if (id === 'leColor') $('leColorOn').checked = true; lePreview(); leLive(); }));
+    ['lePosX', 'lePosY'].forEach(id => $(id).addEventListener('input', () => { LE.posOn = true; leLive(); })); $('leSize').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); leApply(); } });
     $('leApply').addEventListener('click', leApply); $('leReset').addEventListener('click', leReset); $('leDelete').addEventListener('click', leDelete);
     document.querySelectorAll('[data-rich]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.rich; const t = active(); if (!t) return;
         if (k === 'label') { const txt = $('lblText').value.trim(); pushUndo(t); t.annot.labels.push({ text: txt || 'Label', x: 0.5, y: 0.95, auto: true }); $('lblText').value = ''; renderCustomLists(t); renderGraph(t, state.result); scheduleSave(); openLabelEditor({ kind: 'label', i: t.annot.labels.length - 1 }); return; }
@@ -6512,7 +6534,7 @@ function setupYAxes(t, g, data, layout, plotW) {
         const ax = JSON.parse(JSON.stringify(base)); delete ax.range; delete ax.minor; delete ax.dtick; delete ax.tickmode; ax.autorange = true; ax.overlaying = 'y'; ax.side = side; ax.showgrid = false; ax.zeroline = false; ax.mirror = false;
         const li = left.indexOf(k), ri = right.indexOf(k);
         if (side === 'left') { ax.anchor = 'free'; ax.position = Math.max(0, dl - oL[li]); } else if (ri === 0) ax.anchor = 'x'; else { ax.anchor = 'free'; ax.position = Math.min(1, 1 - dr + oR[ri]); }
-        ax.title = Object.assign({}, ax.title, { text: boldIf(g, s.title ? plotText(s.title) : autoYTitle(t, k)) }); const ls = lblStyle(g, 'y' + k); if (ls.size) ax.title.font.size = ls.size; if (ls.color) ax.title.font.color = ls.color;
+        ax.title = Object.assign({}, ax.title, { text: boldIf(g, s.title ? plotText(s.title) : autoYTitle(t, k)) }); const ls = lblStyle(g, 'y' + k); if (ls.size) ax.title.font.size = ls.size; if (ls.color) ax.title.font.color = ls.color; if (ls.font) ax.title.font.family = ls.font;
         ax.type = s.log ? 'log' : 'linear'; if (s.log) delete ax.rangemode;
         const mn = parseNum(s.min), mx = parseNum(s.max);
         if (Stats.isNum(mn) || Stats.isNum(mx)) { const L = v => s.log ? Math.log10(v) : v; const fin = vals[k].filter(v => !s.log || v > 0); const lo = fin.length ? Math.min(...fin) : 0, hi = fin.length ? Math.max(...fin) : 1;
@@ -6662,7 +6684,7 @@ function svgToSlide(pptx, slide, svgText, place) { // place: { x, y, k } offset 
         const visible = el => { for (let e = el; e && e !== root; e = e.parentNode) { if (e.tagName === 'defs' || e.tagName === 'clipPath') return false; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false; } return true; };
         const opac = el => { let o = 1; for (let e = el; e && e !== root; e = e.parentNode) { const v = parseFloat(getComputedStyle(e).opacity); if (Number.isFinite(v)) o *= v; } return o; };
         const style = el => { const cs = getComputedStyle(el); const o = opac(el); const f = svgColor(cs.fill), s = svgColor(cs.stroke); const fo = parseFloat(cs.fillOpacity), so = parseFloat(cs.strokeOpacity); const sw = parseFloat(cs.strokeWidth);
-            const dash = cs.strokeDasharray && cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[ ,]+/).map(parseFloat).filter(v => v > 0) : null;
+            const dash = cs.strokeDasharray && cs.strokeDasharray !== 'none' && parseFloat(cs.strokeDasharray) !== 0 /* 0 first: a solid callout line, cut under its arrow tip */ ? cs.strokeDasharray.split(/[ ,]+/).map(parseFloat).filter(v => v > 0) : null;
             return { fill: f && (Number.isFinite(fo) ? fo : 1) * f.alpha * o > 0.003 ? { color: f.hex, transparency: Math.round(100 - 100 * (Number.isFinite(fo) ? fo : 1) * f.alpha * o) } : null,
                 line: s && sw > 0 && (Number.isFinite(so) ? so : 1) * s.alpha * o > 0.003 ? { color: s.hex, transparency: Math.round(100 - 100 * (Number.isFinite(so) ? so : 1) * s.alpha * o), width: PT(sw * Math.sqrt(Math.abs(el.getCTM ? (el.getCTM().a * el.getCTM().d) : 1))), dashType: dash && dash.length ? (dash[0] <= sw * 1.5 ? 'sysDot' : dash[0] > 6 * sw ? 'lgDash' : 'dash') : 'solid' } : null }; };
         const tx = (m, p) => [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f];
@@ -6698,7 +6720,7 @@ function svgToSlide(pptx, slide, svgText, place) { // place: { x, y, k } offset 
             if (!visible(el) || !(el.textContent || '').replace(/\u200b/g, '').trim()) return; const m = el.getCTM(); if (!m) return; let bb; try { bb = el.getBBox(); } catch (e) { return; } if (!(bb.width > 0)) return;
             const cs = getComputedStyle(el); const fpx = parseFloat(cs.fontSize) || 12; const sc = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1; const col = svgColor(cs.fill) || { hex: '000000', alpha: 1 };
             const rot = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI); const c = tx(m, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
-            const runs = []; const base = { fontFace: (cs.fontFamily || 'Arial').split(',')[0].replace(/['"]/g, '').trim() || 'Arial', fontSize: Math.max(4, Math.round(fpx * sc * k * 72 * 10) / 10), color: col.hex, bold: +cs.fontWeight >= 600 || cs.fontWeight === 'bold', italic: cs.fontStyle === 'italic' };
+            const runs = []; const base = { fontFace: (cs.fontFamily || 'Arial').split(',')[0].replace(/['"]/g, '').trim() || 'Arial', fontSize: Math.max(4, Math.round(fpx * sc * k * 72 * 10) / 10), color: col.hex, bold: +cs.fontWeight >= 600 || cs.fontWeight === 'bold', italic: cs.fontStyle === 'italic' }; const see = Math.round(100 - 100 * col.alpha * opac(el)); if (see > 0) base.transparency = see;
             const walk = (node, inh) => { node.childNodes.forEach(ch => {
                 if (ch.nodeType === 3) { const s = ch.textContent.replace(/\u200b/g, ''); if (s) runs.push({ text: s, options: Object.assign({}, inh) }); return; }
                 if (ch.nodeType !== 1) return; const s2 = getComputedStyle(ch); const o = Object.assign({}, inh); const sty = ch.getAttribute('style') || ''; const dy = parseFloat(ch.getAttribute('dy'));
@@ -6941,7 +6963,7 @@ function initTitleDrag() {
         if (sn.dx || sn.dy) pendingSnap = { kind: t.kind, index: t.index, dx: sn.dx / zoomOf($('plot')), dy: sn.dy / zoomOf($('plot')), t: Date.now() };
     }, true);
     window.addEventListener('pointercancel', () => { const t = dragTrack; dragTrack = null; clearGuides(); if (t && t.kind === 'title') setTitleShift(t.el, t.sx, t.sy); }, true);
-    bind('resetPosBtn', 'click', resetLabelPositions); bind('lePosReset', 'click', () => { $('lePosX').value = 0; $('lePosY').value = 0; });
+    bind('resetPosBtn', 'click', resetLabelPositions); bind('lePosReset', 'click', () => { $('lePosX').value = 0; $('lePosY').value = 0; LE.posOn = true; leLive(); });
     bind('yAxesBtn', 'click', () => { const t = active(); if (!t) return; if (!['column', 'grouped', 'xy'].includes(t.type)) { toast('Extra Y axes are available for Column, Grouped and XY tables.', 'warn'); return; } switchTab('graph'); const b = $('yAxesBox'); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(initTitleDrag, 0));
@@ -6949,7 +6971,7 @@ if (document.readyState !== 'loading') setTimeout(initTitleDrag, 0);
 /* position boxes in the label editor (titles only) */
 const LE_TITLE_KEY = tg => ({ title: 'title', xTitle: 'x', yTitle: 'y' })[tg.kind] || (tg.kind === 'yAx' ? 'y' + tg.k : null);
 function lePosSync(t, tg) { const k = LE_TITLE_KEY(tg); $('lePosRow').style.display = k ? '' : 'none'; if (!k) return; const o = titleOffsetPx($('plot'), k, t.graph.titlePos); $('lePosX').value = Math.round(o.dx); $('lePosY').value = Math.round(o.dy); LE.pos0 = [Math.round(o.dx), Math.round(o.dy)]; }
-function lePosApply(t, tg) { const k = LE_TITLE_KEY(tg); if (!k || !$('plot')._fullLayout) return; const x = parseFloat($('lePosX').value) || 0, y = parseFloat($('lePosY').value) || 0; if (!LE.pos0 || (x === LE.pos0[0] && y === LE.pos0[1])) return; storeTitleShift(t, k, x, y); }
+function lePosApply(t, tg) { const k = LE_TITLE_KEY(tg); if (!k || !$('plot')._fullLayout) return; const x = parseFloat($('lePosX').value) || 0, y = parseFloat($('lePosY').value) || 0; storeTitleShift(t, k, x, y); }
 
 /* ---------- Y axes: how many, and which data set goes where ---------- */
 function autoYTitle(t, k) { const on = t.datasets.map((d, i) => i).filter(i => !t.datasets[i].hidden && dsAxis(t, i) === k); return on.length === 1 ? gLabel(t, on[0]) : 'Y' + k; } // an axis with one data set is named after it
@@ -7123,10 +7145,10 @@ function bigTraces(t, g, lw) {
     const nz = (k, d) => { const v = uMin(k); return Stats.isNum(v) ? v : d; }; RX = [nz('xMin', RX[0]), nz('xMax', RX[1])]; RY = [nz('yMin', RY[0]), nz('yMax', RY[1])];
     const S = bigPlotSize(t); const W = Math.max(150, S.w - (g.legend === 'none' || g.legend === 'top' || g.legend === 'inside' ? 100 : 250)), Hh = Math.max(120, S.h - 100); const PX = p => (p.x - RX[0]) / (RX[1] - RX[0]) * W, PY = p => (RY[1] - p.y) / (RY[1] - RY[0]) * Hh;
     const size = +g.pointSize || 6; const sym = g.pointShape && g.pointShape !== 'auto' ? g.pointShape : 'circle';
-    const grp = [[0, 'Not significant', V.cNs, 0.6, size * 0.75], [-1, 'Down', V.cDown, 0.85, size], [1, 'Up', V.cUp, 0.85, size]]; const data = [];
+    const grp = [[0, V.nNs || VOLG34.Ns, V.cNs, 0.6, size * 0.75], [-1, V.nDown || VOLG34.Down, V.cDown, 0.85, size], [1, V.nUp || VOLG34.Up, V.cUp, 0.85, size]]; const data = [];
     grp.forEach(([cls, nm, col, al, sz]) => { let P = pts.filter(p => p.h.cls === cls); const total = P.length;
         if (P.length > 3000) { const seen = new Set(); const st = cls === 0 ? 1.4 : 0.7; P = P.filter(p => { const k = Math.round(PX(p) / st) + ',' + Math.round(PY(p) / st); if (seen.has(k)) return false; seen.add(k); return true; }); } // markers that would sit on the same pixel are drawn once
-        data.push({ type: 'scatter', mode: 'markers', name: `${nm} (${total.toLocaleString('en-US')})`, x: P.map(p => p.x), y: P.map(p => p.y), customdata: P.map(p => [esc(p.h.name), p.h.p == null ? '–' : FP(p.h.p), p.h.q == null ? '–' : FP(p.h.q), F(p.h.fc)]), meta: { big: 1, names: P.map(p => p.h.name) }, marker: { color: rgba(toHex(col), al), size: sz, symbol: sym, line: { width: /open/.test(sym) ? 1 : 0, color: col } }, hovertemplate: '<b>%{customdata[0]}</b><br>log₂ FC %{customdata[3]}<br>P %{customdata[1]}<br>adj. P %{customdata[2]}<extra></extra>' }); });
+        data.push({ type: 'scatter', mode: 'markers', name: `${nm} (${total.toLocaleString('en-US')})`, x: P.map(p => p.x), y: P.map(p => p.y), customdata: P.map(p => [esc(p.h.name), p.h.p == null ? '–' : FP(p.h.p), p.h.q == null ? '–' : FP(p.h.q), F(p.h.fc)]), meta: { big: 1, vk: cls ? cls > 0 ? 'Up' : 'Down' : 'Ns', names: P.map(p => p.h.name) }, marker: { color: rgba(toHex(col), al), size: sz, symbol: sym, line: { width: /open/.test(sym) ? 1 : 0, color: col } }, hovertemplate: '<b>%{customdata[0]}</b><br>log₂ FC %{customdata[3]}<br>P %{customdata[1]}<br>adj. P %{customdata[2]}<extra></extra>' }); });
     return { data, x: xT, y: yT, finish: L => {
         L.xaxis.range = RX; L.xaxis.autorange = false; L.yaxis.range = RY; L.yaxis.autorange = false; L.yaxis.rangemode = 'normal'; if (L.legend) { L.legend.traceorder = 'reversed'; L.legend.itemsizing = 'constant'; }
         const cut = (o) => L.shapes.push(Object.assign({ type: 'line', layer: 'below', line: { color: '#8a939c', width: Math.max(0.8, lw * 0.7), dash: 'dash' } }, o));
@@ -7483,19 +7505,19 @@ function addRefs(E, G) {
     list.forEach((r, i) => {
         if (r.hidden) return; const yk = r.axis > 1 && L['yaxis' + r.axis] ? 'y' + r.axis : 'y'; const color = r.color || (/band/.test(r.kind) ? '#8a939c' : '#444444'); const line = { color, width: +r.width > 0 ? +r.width : Math.max(0.5, lw0 * 0.75), dash: r.dash || 'dash' }; const alpha = r.alpha != null && r.alpha !== '' && Number.isFinite(+r.alpha) ? +r.alpha : 0.18; const layer = r.layer === 'above' ? 'above' : 'below'; const dom = L.xaxis.domain || [0, 1];
         const bad = m => G.warn.push(`${nm(i)}: ${m}`); let la = null; const isLogX = L.xaxis.type === 'log', isLogY = L[axName(yk)].type === 'log'; const fromAx = (R, v) => R.log ? Math.pow(10, v) : v;
-        if (r.kind === 'h') { const y = val(r.a); if (!Number.isFinite(y)) return bad('type the Y value of the line.'); if (isLogY && y <= 0) return bad('the value must be above zero on a log axis.'); L.shapes.push({ type: 'line', layer, line, xref: 'paper', x0: dom[0], x1: dom[1], yref: yk, y0: y, y1: y }); la = { h: 1, yref: yk, y: annVal(G, yk, y) }; }
-        else if (r.kind === 'v') { const x = xPos(G, r.a); if (!Number.isFinite(x)) return bad(G.cat ? `there is no category “${r.a ?? ''}”. Use a name or a position (1 = first, 1.5 = between the first two).` : 'type the X value of the line.'); if (isLogX && x <= 0) return bad('the value must be above zero on a log axis.'); L.shapes.push({ type: 'line', layer, line, yref: 'paper', y0: 0, y1: 1, xref: 'x', x0: x, x1: x }); la = { v: 1, x: annVal(G, 'x', x) }; }
+        if (r.kind === 'h') { const y = val(r.a); if (!Number.isFinite(y)) return bad('type the Y value of the line.'); if (isLogY && y <= 0) return bad('the value must be above zero on a log axis.'); L.shapes.push({ type: 'line', layer, line, xref: 'paper', x0: dom[0], x1: dom[1], yref: yk, y0: y, y1: y }); tagShape(G, { ref: i }); la = { h: 1, yref: yk, y: annVal(G, yk, y) }; }
+        else if (r.kind === 'v') { const x = xPos(G, r.a); if (!Number.isFinite(x)) return bad(G.cat ? `there is no category “${r.a ?? ''}”. Use a name or a position (1 = first, 1.5 = between the first two).` : 'type the X value of the line.'); if (isLogX && x <= 0) return bad('the value must be above zero on a log axis.'); L.shapes.push({ type: 'line', layer, line, yref: 'paper', y0: 0, y1: 1, xref: 'x', x0: x, x1: x }); tagShape(G, { ref: i }); la = { v: 1, x: annVal(G, 'x', x) }; }
         else if (r.kind === 'hband' || r.kind === 'vband') { const X = r.kind === 'vband'; const k = X ? 'x' : yk; const R = R0[k]; let a = X ? (r.a == null || r.a === '' ? null : xPos(G, r.a)) : val(r.a), b = X ? (r.b == null || r.b === '' ? null : xPos(G, r.b)) : val(r.b); if (a == null && b == null) return bad('type where the band starts or ends.'); if (Number.isNaN(a) || Number.isNaN(b)) return bad('the start or end of the band was not understood.'); if (X && G.cat) { if (a != null && Number.isInteger(a)) a -= 0.5; if (b != null && Number.isInteger(b)) b += 0.5; } a = a ?? fromAx(R, R.lo); b = b ?? fromAx(R, R.hi); if (R.log && (a <= 0 || b <= 0)) return bad('band limits must be above zero on a log axis.'); if (a > b) [a, b] = [b, a];
-            L.shapes.push(Object.assign({ type: 'rect', layer, line: { width: r.edge ? line.width : 0, color, dash: line.dash }, fillcolor: rgba(toHex(color), alpha) }, X ? { xref: 'x', x0: a, x1: b, yref: 'paper', y0: 0, y1: 1 } : { yref: yk, y0: a, y1: b, xref: 'paper', x0: dom[0], x1: dom[1] })); const mid = (annVal(G, k, a) + annVal(G, k, b)) / 2; la = X ? { v: 1, x: mid, band: 1 } : { h: 1, yref: yk, y: annVal(G, k, b), band: 1, y1: annVal(G, k, a) }; }
+            L.shapes.push(Object.assign({ type: 'rect', layer, line: { width: r.edge ? line.width : 0, color, dash: line.dash }, fillcolor: rgba(toHex(color), alpha) }, X ? { xref: 'x', x0: a, x1: b, yref: 'paper', y0: 0, y1: 1 } : { yref: yk, y0: a, y1: b, xref: 'paper', x0: dom[0], x1: dom[1] })); tagShape(G, { ref: i, band: 1 }); const mid = (annVal(G, k, a) + annVal(G, k, b)) / 2; la = X ? { v: 1, x: mid, band: 1 } : { h: 1, yref: yk, y: annVal(G, k, b), band: 1, y1: annVal(G, k, a) }; }
         else if (r.kind === 'diag' || r.kind === 'dband') {
             if (G.cat) return bad('a diagonal needs a numeric X axis.'); const m = r.slope == null || r.slope === '' ? 1 : num33(r.slope), c = r.icept == null || r.icept === '' ? 0 : num33(r.icept); if (!Number.isFinite(m) || !Number.isFinite(c)) return bad('the slope and intercept must be numbers.'); const Rx = R0.x, Ry = R0[yk]; const n = isLogX || isLogY || r.kind === 'dband' || hasBreaks(E) ? 160 : 1; const xs = []; for (let j = 0; j <= n; j++) xs.push(fromAx(Rx, Rx.lo + (Rx.hi - Rx.lo) * j / n)); const f = x => m * x + c; const gate = y => isLogY && y <= 0 ? null : y;
             if (r.kind === 'diag') { G.under.push({ type: 'scatter', mode: 'lines', x: xs, y: xs.map(x => gate(f(x))), yaxis: yk === 'y' ? undefined : yk, line, showlegend: false, hoverinfo: 'skip', _ref: i, cliponaxis: true }); }
             else { const tol = num33(r.tol); if (!(tol > 0)) return bad('type how wide the band is, e.g. 10 for ±10%.'); const pct = r.tolMode !== 'abs'; const up = x => pct ? f(x) + Math.abs(f(x)) * tol / 100 : f(x) + tol, dn = x => pct ? f(x) - Math.abs(f(x)) * tol / 100 : f(x) - tol; const floor = isLogY ? Math.pow(10, Ry.lo - 2) : null; const cl = y => floor != null ? Math.max(floor, y) : y; G.under.push({ type: 'scatter', mode: 'lines', x: xs.concat(xs.slice().reverse()), y: xs.map(x => cl(up(x))).concat(xs.slice().reverse().map(x => cl(dn(x)))), yaxis: yk === 'y' ? undefined : yk, fill: 'toself', fillcolor: rgba(toHex(color), alpha), line: { width: r.edge ? line.width : 0, color, dash: line.dash }, showlegend: false, hoverinfo: 'skip', _ref: i }); }
             const at = { start: 0.12, middle: 0.5, end: 0.88 }[r.lpos || 'end'] ?? 0.88; let best = null; for (let j = 0; j <= 200; j++) { const u = Rx.lo + (Rx.hi - Rx.lo) * j / 200; const y = f(fromAx(Rx, u)); const v = Ry.log ? (y > 0 ? Math.log10(y) : NaN) : y; if (v >= Ry.lo && v <= Ry.hi) (best = best || []).push([u, v]); } if (best) { const q = best[Math.round(at * (best.length - 1))]; la = { d: 1, x: q[0], y: q[1], yref: yk, path: best.filter((_, j) => j % 8 === 0) }; } else bad('the diagonal does not cross the visible part of the graph.');
         } else return bad(`the type “${r.kind}” is not known. Use h, v, diag, hband, vband or dband.`);
-        if (r.legend && r.label) G.keys.push(/band/.test(r.kind) ? { text: r.label, kind: 'box', color, alpha } : { text: r.label, kind: 'line', color, dash: line.dash, width: line.width });
+        if (r.legend && r.label) G.keys.push(/band/.test(r.kind) ? { text: r.label, kind: 'box', color, alpha, _ri: i } : { text: r.label, kind: 'line', _ri: i, color, dash: line.dash, width: line.width });
         else if (r.legend) bad('give it a name so that it can appear in the legend.');
-        if (r.label && la && r.showLabel !== false) { const size = +r.size > 0 ? +r.size : Math.max(5, fs - 2); const p = r.lpos || 'end'; const below = r.lside === 'below'; const A = { text: plotText(r.label), showarrow: false, font: { size, family: E.graph.font, color: r.lcolor || (/band/.test(r.kind) ? '#444444' : color) }, _ref: i };
+        if (r.label && la && r.showLabel !== false) { const size = +r.size > 0 ? +r.size : Math.max(5, fs - 2); const p = r.lpos || 'end'; const below = r.lside === 'below'; const A = { text: plotText(r.label), showarrow: false, font: { size, family: r.font || E.graph.font, color: r.lcolor || (/band/.test(r.kind) ? '#444444' : color) }, _ref: i };
             if (la.h) Object.assign(A, { xref: 'paper', x: p === 'start' ? dom[0] : p === 'middle' ? (dom[0] + dom[1]) / 2 : dom[1], xanchor: p === 'start' ? 'left' : p === 'middle' ? 'center' : 'right', xshift: p === 'start' ? 3 : p === 'middle' ? 0 : -3, yref: la.yref, y: la.y, yanchor: la.band ? (below ? 'bottom' : 'top') : below ? 'top' : 'bottom', yshift: below ? -1 : 1 }, la.band && below ? { y: la.y1, yshift: 1 } : la.band ? { yshift: -1 } : {});
             else if (la.v) Object.assign(A, { yref: 'paper', y: p === 'start' ? 0 : p === 'middle' ? 0.5 : 1, yanchor: p === 'start' ? 'bottom' : p === 'middle' ? 'middle' : 'top', xref: 'x', x: la.x, xanchor: la.band ? 'center' : below ? 'right' : 'left', xshift: la.band ? 0 : below ? -3 : 3 });
             else Object.assign(A, { xref: 'x', yref: la.yref, x: la.x, y: la.y, xanchor: below ? 'left' : 'right', yanchor: below ? 'top' : 'bottom', xshift: below ? 3 : -3 });
@@ -7511,11 +7533,11 @@ function addCallouts(E, G) {
     (E.annot.callouts || []).forEach((c, i) => { if (!isObj(c)) return; const yk = c.axis > 1 && L['yaxis' + c.axis] ? 'y' + c.axis : 'y'; const x = xPos(G, c.x), y = num33(c.y); const bad = m => G.warn.push(`Callout “${plainText(c.text || i + 1)}”: ${m}`);
         if (!Number.isFinite(x)) return bad(G.cat ? `there is no category “${c.x ?? ''}”.` : 'type the X value it points at.'); if (!Number.isFinite(y)) return bad('type the Y value it points at.'); if ((L.xaxis.type === 'log' && x <= 0) || (L[axName(yk)].type === 'log' && y <= 0)) return bad('the point must be above zero on a log axis.');
         needOn(G, yk, y, 0.03); if (!G.cat) needOn(G, 'x', x, 0.03); const pin = finiteNum(c.ax) && finiteNum(c.ay); const color = c.color || '#000000';
-        const A = { xref: 'x', yref: yk, x: annVal(G, 'x', x), y: annVal(G, yk, y), text: plotText(c.text || ''), showarrow: true, arrowhead: c.head === 'none' ? 0 : c.head === 'dot' ? 6 : 2, arrowsize: 0.9, arrowwidth: +c.width > 0 ? +c.width : Math.max(0.6, (+E.graph.lineWidth || 1.5) * 0.7), arrowcolor: color, standoff: Math.max(2, (+E.graph.pointSize || 7) * 0.65), ax: pin ? c.ax : 28, ay: pin ? c.ay : -28, borderpad: 1, font: { size: +c.size > 0 ? +c.size : Math.max(5, fs - 2), family: E.graph.font, color }, _call: i };
+        const A = { xref: 'x', yref: yk, x: annVal(G, 'x', x), y: annVal(G, yk, y), text: plotText(c.text || ''), showarrow: true, arrowhead: HEAD_NO[c.head] ?? 2, arrowsize: Math.max(0.3, 0.9 * (+c.headSize > 0 ? +c.headSize : 1)), arrowwidth: +c.width > 0 ? +c.width : Math.max(0.6, (+E.graph.lineWidth || 1.5) * 0.7), arrowcolor: c.line || color, standoff: Math.max(2, (+E.graph.pointSize || 7) * 0.65), ax: pin ? c.ax : 28, ay: pin ? c.ay : -28, borderpad: 1, font: { size: +c.size > 0 ? +c.size : Math.max(5, fs - 2), family: E.graph.font, color }, _call: i }; styleAnn(G, A, c);
         L.annotations.push(A); if (!pin) G.mov.push({ a: A, type: 'call' }); });
 }
 function addLabels33(E, G) { // text labels: on the page (0 to 1 across the plot) or at data values
-    const L = G.layout; (E.annot.labels || []).forEach((l, i) => { const A = { showarrow: false, text: plotText(l.text), font: { size: l.size || (+E.graph.fontSize || 14), family: E.graph.font, color: l.color || '#000' }, captureevents: true, _lbl: i }; if (+l.angle) A.textangle = +l.angle; ['left', 'center', 'right'].includes(l.anchor) && (A.xanchor = l.anchor); ['top', 'middle', 'bottom'].includes(l.vanchor) && (A.yanchor = l.vanchor);
+    const L = G.layout; (E.annot.labels || []).forEach((l, i) => { const A = { showarrow: false, text: plotText(l.text), font: { size: l.size || (+E.graph.fontSize || 14), family: E.graph.font, color: l.color || '#000' }, captureevents: true, _lbl: i }; styleAnn(G, A, l); ['left', 'center', 'right'].includes(l.anchor) && (A.xanchor = l.anchor); ['top', 'middle', 'bottom'].includes(l.vanchor) && (A.yanchor = l.vanchor);
         if (l.ref === 'data') { const yk = l.axis > 1 && L['yaxis' + l.axis] ? 'y' + l.axis : 'y'; const x = xPos(G, l.x), y = num33(l.y); if (!Number.isFinite(x) || !Number.isFinite(y) || (L.xaxis.type === 'log' && x <= 0) || (L[axName(yk)].type === 'log' && y <= 0)) { G.warn.push(`Label “${plainText(l.text)}”: its position (${l.x}, ${l.y}) does not exist on this graph.`); return; } Object.assign(A, { xref: 'x', yref: yk, x: annVal(G, 'x', x), y: annVal(G, yk, y) }); needOn(G, yk, y, 0.03); if (!G.cat) needOn(G, 'x', x, 0.03); }
         else Object.assign(A, { xref: 'paper', yref: 'paper', x: l.x ?? 0.5, y: l.y ?? 0.95 });
         L.annotations.push(A); if (l.auto) G.mov.push({ a: A, type: 'label' }); });
@@ -7528,7 +7550,7 @@ function legend33(E, G) {
     if (E.type === 'column' && mode !== 'none' && g.type !== 'ecdf') { const seen = new Set(); G.data.forEach(tr => { const m = /^d(\d+)$/.exec(tr.legendgroup || ''); if (!m || seen.has(m[1]) || !tr.name || (tr.marker && tr.marker.symbol === 'line-ew')) return; seen.add(m[1]); tr.showlegend = !(g.legend === 'auto' && items.length); }); }
     G.data.forEach(tr => { const ds = tr.meta && tr.meta.ds; if (lg.only || (ds != null && S[ds] && S[ds].leg === false)) tr.showlegend = false; });
     const lw = +g.lineWidth || 1.5;
-    items.forEach((q, i) => { const c = q.color || '#000000'; const kd = q.kind || 'line'; const line = { color: c, width: +q.width > 0 ? +q.width : lw * 1.2, dash: q.dash || 'solid' }; const sym = q.symbol || 'circle'; const open = /open/.test(sym); const tr = { type: 'scatter', x: [null], y: [null], name: plotText(q.text), showlegend: true, legendgroup: 'key' + i, hoverinfo: 'skip' };
+    G.keyInfo = items.map(q => q._ri != null ? { kind: 'ref', i: q._ri } : { kind: 'legi', i: lg.items.indexOf(q) }); items.forEach((q, i) => { const c = q.color || '#000000'; const kd = q.kind || 'line'; const line = { color: c, width: +q.width > 0 ? +q.width : lw * 1.2, dash: q.dash || 'solid' }; const sym = q.symbol || 'circle'; const open = /open/.test(sym); const tr = { type: 'scatter', x: [null], y: [null], name: plotText(q.text), showlegend: true, legendgroup: 'key' + i, hoverinfo: 'skip' };
         if (kd === 'box') Object.assign(tr, { mode: 'markers', marker: { symbol: 'square', size: Math.max(8, (+g.fontSize || 14) * 0.85), color: rgba(toHex(c), q.alpha ?? 1), line: { color: q.edge || c, width: q.edge ? lw : 0 } } }); else { tr.mode = kd === 'marker' ? 'markers' : kd === 'both' ? 'lines+markers' : 'lines'; if (kd !== 'marker') tr.line = line; if (kd !== 'line') tr.marker = { symbol: sym, size: +q.size > 0 ? +q.size : +g.pointSize || 7, color: c, line: { color: open ? c : '#000', width: open ? Math.max(1, lw) : Math.max(0.4, lw * 0.5) } }; } G.data.push(tr); });
     L.showlegend = mode !== 'none'; if (mode === 'none') return; const leg = L.legend; const place = { inside: [0.02, 0.98, 'left', 'top'], tr: [0.98, 0.98, 'right', 'top'], bl: [0.02, 0.02, 'left', 'bottom'], br: [0.98, 0.02, 'right', 'bottom'] }[mode];
     if (!g.legendXY) { if (place) Object.assign(leg, { x: place[0], y: place[1], xanchor: place[2], yanchor: place[3] });
@@ -7554,10 +7576,10 @@ function addDrawings(E, G) {
         const line = { color: d.color || '#000000', width: +d.width > 0 ? +d.width : lw0, dash: d.dash || 'solid' }; const base = { xref: P.xr, yref: P.yr, line, layer: d.layer === 'below' ? 'below' : 'above', opacity: d.opacity != null && d.opacity !== '' ? +d.opacity : 1 };
         if (P.xr === 'x' && !G.cat) { needOn(G, 'x', P.x0, 0.02); needOn(G, 'x', P.x1, 0.02); } if (P.yr !== 'paper') { needOn(G, P.yr, P.y0, 0.02); needOn(G, P.yr, P.y1, 0.02); }
         if (isArrow(d)) { // the head keeps its shape at every size, so arrows are drawn in pixels from the tip; sizes are filled in once the plot has been measured
-            const n = L.shapes.length; const px = { xsizemode: 'pixel', ysizemode: 'pixel', xanchor: P.x1, yanchor: P.y1 }; L.shapes.push(Object.assign({ type: 'path', path: 'M 0,0 L 0,0' }, base, px), Object.assign({ type: 'path', path: 'M 0,0 L 0,0 L 0,0 Z' }, base, px, { fillcolor: line.color, line: { width: 0, color: line.color } })); G.arrows.push({ s: n, tail: [P.x0, P.y0], tip: [P.x1, P.y1], xr: P.xr, yr: P.yr, w: line.width, two: d.kind === 'darrow' ? 1 : 0, head: +d.head > 0 ? +d.head : 1 }); return; }
+            const n = L.shapes.length; const px = { xsizemode: 'pixel', ysizemode: 'pixel', xanchor: P.x1, yanchor: P.y1 }; L.shapes.push(Object.assign({ type: 'path', path: 'M 0,0 L 0,0' }, base, px), Object.assign({ type: 'path', path: 'M 0,0 L 0,0 L 0,0 Z' }, base, px, { fillcolor: line.color, line: { width: 0, color: line.color } })); G.tags.set(L.shapes[n], { dr: i }); G.tags.set(L.shapes[n + 1], { dr: i }); G.arrows.push({ s: n, tail: [P.x0, P.y0], tip: [P.x1, P.y1], xr: P.xr, yr: P.yr, w: line.width, two: d.kind === 'darrow' ? 1 : 0, head: +d.head > 0 ? +d.head : 1 }); return; }
         const fill = d.fill ? rgba(toHex(d.fill), d.alpha != null && d.alpha !== '' ? +d.alpha : 0.2) : 'rgba(0,0,0,0)';
-        if (d.kind === 'round') { const n = L.shapes.length; L.shapes.push(Object.assign({ type: 'path', path: 'M 0,0 L 0,0 Z', fillcolor: fill }, base, { xsizemode: 'pixel', ysizemode: 'pixel', xanchor: P.x0, yanchor: P.y0 })); G.arrows.push({ s: n, tail: [P.x1, P.y1], tip: [P.x0, P.y0], xr: P.xr, yr: P.yr, round: 1 }); return; }
-        L.shapes.push(Object.assign({ type: d.kind === 'ellipse' ? 'circle' : d.kind === 'line' ? 'line' : 'rect', x0: P.x0, y0: P.y0, x1: P.x1, y1: P.y1 }, d.kind === 'line' ? {} : { fillcolor: fill }, base)); });
+        if (d.kind === 'round') { const n = L.shapes.length; L.shapes.push(Object.assign({ type: 'path', path: 'M 0,0 L 0,0 Z', fillcolor: fill }, base, { xsizemode: 'pixel', ysizemode: 'pixel', xanchor: P.x0, yanchor: P.y0 })); tagShape(G, { dr: i }); G.arrows.push({ s: n, tail: [P.x1, P.y1], tip: [P.x0, P.y0], xr: P.xr, yr: P.yr, round: 1 }); return; }
+        L.shapes.push(Object.assign({ type: d.kind === 'ellipse' ? 'circle' : d.kind === 'line' ? 'line' : 'rect', x0: P.x0, y0: P.y0, x1: P.x1, y1: P.y1 }, d.kind === 'line' ? {} : { fillcolor: fill }, base)); tagShape(G, { dr: i }); });
 }
 function refPx(fl, ref, v, isY) { // figure coordinate -> pixels from the left / top of the picture (shapes use data values, annotations log10)
     const S = fl._size; if (ref === 'paper') return isY ? S.t + (1 - v) * S.h : S.l + v * S.w; const ax = fl[axName(ref)]; if (!ax) return NaN; return ax._offset + ax.l2p(v);
@@ -7588,7 +7610,7 @@ function obstaclesOf(gd, skip) {
 function settle(gd, layout) { // returns true when something in layout was changed
     const M = layout.meta || {}; const fl = gd._fullLayout; if (!fl || !fl._size) return false; let ch = false; const set = (o, k, v) => { if (typeof v === 'number') v = Math.round(v * 10) / 10; if (o[k] !== v) { o[k] = v; ch = true; } };
     (M.arrows || []).forEach(a => arrowPaths(fl, a).forEach((p, j) => { if (/NaN/.test(p)) return; if (layout.shapes[a.s + j]) set(layout.shapes[a.s + j], 'path', p); }));
-    const mov = (M.mov || []).filter(m => layout.annotations[m.i]); if (!mov.length) return ch; const O = obstaclesOf(gd, new Set(mov.map(m => m.i))); const S = O.S;
+    const mov = (M.mov || []).filter(m => layout.annotations[m.i]); const at = {}; if (!mov.length) { settleBoxes(gd, layout, at, set); return ch; } const O = obstaclesOf(gd, new Set(mov.map(m => m.i))); const S = O.S;
     const cost = (b, tight) => { let c = 0; const out = Math.max(0, S.l - b[0]) + Math.max(0, b[2] - S.l - S.w) + Math.max(0, S.t - b[1]) + Math.max(0, b[3] - S.t - S.h); c += out * 4; O.box.forEach(q => { const ox = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), oy = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if (ox > 0 && oy > 0) c += q[4] * (12 + Math.sqrt(ox * oy)); }); let k = 0; for (const p of O.pts) { const r = tight ? 0 : p[2]; if (p[0] > b[0] - r && p[0] < b[2] + r && p[1] > b[1] - r && p[1] < b[3] + r) k++; } return c + k * 3; };
     mov.forEach(m => { const an = layout.annotations[m.i]; const el = gd.querySelector(`g.annotation[data-index="${m.i}"]`); const t = el && (el.querySelector('.annotation-text-g') || el); if (!t) return; const r = O.rect(t); const w = r[2] - r[0], h = r[3] - r[1]; if (!(w > 0)) return; let best = null; const tryBox = (cx, cy, extra, apply, bonus) => { const b = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]; const c = cost(b) + extra + (bonus || 0); if (!best || c < best.c - 1e-6) best = { c, b, apply }; return best.c < 0.4; };
         if (m.type === 'call') { const px = refPx(fl, an.xref, an.x, false), py = refPx(fl, an.yref, an.y, true); if (!Number.isFinite(px) || !Number.isFinite(py)) return; const inward = px > S.l + S.w * 0.65 ? -1 : 1;
@@ -7597,10 +7619,10 @@ function settle(gd, layout) { // returns true when something in layout was chang
             else { const flip = 2 * (line - ccx); [0, flip].forEach((fx, s) => [0, 0.08, 0.16, 0.25, 0.35, 0.5, 0.65, 0.8, -0.08, -0.16, -0.25, -0.35, -0.5, -0.65, -0.8].forEach(f => { const cy = ccy + f * S.h; if (cy - h / 2 < S.t || cy + h / 2 > S.t + S.h) return; tryBox(ccx + fx, cy, Math.abs(f) * 2 + s * 1.2, () => { set(an, 'xshift', xs0 + fx); set(an, 'yshift', ys0 - (cy - ccy)); }); })); } }
         else if (m.type === 'refd') { const f = (u, v) => [refPx(fl, 'x', u, false), refPx(fl, an.yref, v, true)]; const bx = refPx(fl, 'x', an.x, false), by = refPx(fl, an.yref, an.y, true), xs0 = an.xshift || 0, ys0 = an.yshift || 0; const ccx = (r[0] + r[2]) / 2, ccy = (r[1] + r[3]) / 2; const path = (m.path || []).map(q => f(q[0], q[1])); path.forEach((q, j) => { const nx = path[Math.min(path.length - 1, j + 1)], pv = path[Math.max(0, j - 1)]; const sl = Math.atan2(nx[1] - pv[1], nx[0] - pv[0]); [1, -1].forEach(sd => { const nX = Math.sin(sl) * sd, nY = -Math.cos(sl) * sd; const off = Math.abs(nX) * w / 2 + Math.abs(nY) * h / 2 + 4; const cx = q[0] + nX * off, cy = q[1] + nY * off; tryBox(cx, cy, Math.hypot(q[0] - bx, q[1] - by) * 0.01, () => { set(an, 'xshift', xs0 + cx - ccx); set(an, 'yshift', ys0 - (cy - ccy)); }); }); }); }
         else { const ccx = (r[0] + r[2]) / 2, ccy = (r[1] + r[3]) / 2, xs0 = an.xshift || 0, ys0 = an.yshift || 0; let done = tryBox(ccx, ccy, 0, () => { }); if (!done) for (const R of [8, 16, 26, 38, 54, 74, 100, 130, 170]) { for (let a = 0; a < 16; a++) { const u = a / 16 * 2 * Math.PI; const cx = ccx + Math.cos(u) * R * 1.3, cy = ccy - Math.sin(u) * R; tryBox(cx, cy, R * 0.06, () => { set(an, 'xshift', xs0 + cx - ccx); set(an, 'yshift', ys0 - (cy - ccy)); }); } if (best && best.c < R * 0.06 + 0.5) break; } }
-        if (best) { best.apply(); O.box.push([...best.b, 3]); } });
-    delete layout.meta.mov; return ch;
+        if (best) { best.apply(); O.box.push([...best.b, 3]); at[m.i] = [(best.b[0] + best.b[2]) / 2, (best.b[1] + best.b[3]) / 2]; } });
+    settleBoxes(gd, layout, at, set); delete layout.meta.mov; return ch;
 }
-const needsSettle = L => !!(L && L.meta && ((L.meta.mov || []).length || (L.meta.arrows || []).length));
+const needsSettle = L => !!(L && L.meta && ((L.meta.mov || []).length || (L.meta.arrows || []).length || (L.meta.boxes || []).length));
 async function settleFig(fig, w, h) { // the same placement for a figure that is not on screen (exports, panels)
     if (!needsSettle(fig.layout)) return fig; const d = document.createElement('div'); d.style.cssText = `position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px`; document.body.appendChild(d);
     try { const c = JSON.parse(JSON.stringify(fig)); c.layout.width = w; c.layout.height = h; c.layout.autosize = false; await Plotly.newPlot(d, c.data, c.layout, { staticPlot: true, displayModeBar: false }); stackSubSup(d); settle(d, fig.layout); } catch (e) { console.warn('Label placement skipped', e); } finally { try { Plotly.purge(d); } catch (e) { } d.remove(); }
@@ -7632,15 +7654,16 @@ function printLook(E, G) { // tight margins, short ticks and exact text sizes
 const SYNC_G = ['type', 'autoBar', 'xCat', 'vol'];
 function graphFigure(t, R) {
     const E0 = effTable(t); const V = printView(E0); const E = V.E; const G = buildGraph(E, R); if (E !== E0) SYNC_G.forEach(k => { if (k === 'vol' ? E0.graph.vol == null && E.graph.vol : E.graph[k] !== undefined) E0.graph[k] = E.graph[k]; });
-    Object.assign(G, { E, print: V.P, warn: G.warn || [], need: {}, inv: {}, fwd: {}, mov: [], arrows: [], under: [], keys: [] }); if (!E.annot.show || G.big) G.noBk = G.noBk || false;
+    Object.assign(G, { E, print: V.P, warn: G.warn || [], need: {}, inv: {}, fwd: {}, mov: [], arrows: [], boxes: [], under: [], keys: [], tags: new Map() }); if (!E.annot.show || G.big) G.noBk = G.noBk || false;
     G.data.forEach(tr => { if (Array.isArray(tr.x) === false && tr.x == null) tr.x = []; const e = tr.error_y; if (e && Array.isArray(e.array) && tr.type !== 'bar') { const none = e.array.map((v, i) => !v && !(e.arrayminus && e.arrayminus[i])); if (none.some(Boolean)) { e.array = e.array.map((v, i) => none[i] ? 'none' : v); if (e.arrayminus) e.arrayminus = e.arrayminus.map((v, i) => none[i] ? 'none' : v); } } }); // a single value has no error bar
     if (G.cat) reorderCats(E, G); if (!G.big) barValues(E, G); if (!G.noBk) addBrackets(E, R, G); addRefs(E, G); addLabels33(E, G); addCallouts(E, G); addDrawings(E, G); legend33(E, G);
     G.data = G.under.filter(tr => tr.fill).concat(G.under.filter(tr => !tr.fill), G.data); AX_KEYS.forEach(k => { if (G.layout[axName(k)]) axis33(E, G, k); }); if (G.cat && G.layout.xaxis.tickmode === 'array') wrapCats(E, G);
-    printLook(E, G); const idx = new Map(G.layout.annotations.map((a, i) => [a, i])); const meta = G.layout.meta = Object.assign({}, G.layout.meta); if (E.annot.avoid !== false) { const mov = G.mov.map(m => { const o = Object.assign({}, m, { i: idx.get(m.a) }); delete o.a; return o; }).filter(m => m.i != null); if (mov.length) meta.mov = mov; } if (G.arrows.length) meta.arrows = G.arrows;
-    G.layout.annotations.forEach(a => { delete a._val; }); G.data.forEach(tr => { delete tr._ref; }); return G;
+    const boxes = G.boxes.map(b => { G.layout.shapes.push(b.shape); G.tags.set(b.shape, b.a._lbl != null ? { lbl: b.a._lbl } : { call: b.a._call }); return Object.assign({}, b, { s: G.layout.shapes.length - 1 }); });
+    printLook(E, G); const idx = new Map(G.layout.annotations.map((a, i) => [a, i])); const meta = G.layout.meta = Object.assign({}, G.layout.meta); if (E.annot.avoid !== false) { const mov = G.mov.map(m => { const o = Object.assign({}, m, { i: idx.get(m.a) }); delete o.a; return o; }).filter(m => m.i != null); if (mov.length) meta.mov = mov; } if (G.arrows.length) meta.arrows = G.arrows; if (boxes.length) meta.boxes = boxes.map(b => ({ s: b.s, i: idx.get(b.a), kind: b.kind }));
+    G.shapeInfo = G.layout.shapes.map(q => G.tags.get(q) || null); G.traceRef = G.data.map(tr => tr._ref ?? null); G.layout.annotations.forEach(a => { if (a._val) a._vb = 1; delete a._val; }); G.data.forEach(tr => { delete tr._ref; }); return G;
 }
-const ANN_TAGS = ['_bx', '_bk', '_lbl', '_bkLog', '_vl', '_call', '_ref', 'captureevents'];
-const annInfo = a => a._bk ? { bk: a._bk, ylog: !!a._bkLog } : a._lbl != null ? { lbl: a._lbl } : a._vl != null ? { vl: a._vl } : a._call != null ? { call: a._call } : a._ref != null ? { ref: a._ref } : null;
+const ANN_TAGS = ['_bx', '_bk', '_lbl', '_bkLog', '_vl', '_call', '_ref', '_vb', 'captureevents'];
+const annInfo = a => a._bk ? { bk: a._bk, ylog: !!a._bkLog } : a._lbl != null ? { lbl: a._lbl } : a._vl != null ? { vl: a._vl } : a._call != null ? { call: a._call } : a._ref != null ? { ref: a._ref } : a._vb ? { val: 1 } : null;
 
 /* a dragged label, arrow or bracket reports positions as drawn; turn them back into table values (axis breaks, category order) */
 function unmapRelayout(ev) {
@@ -7694,9 +7717,10 @@ function ecdfTraces(t, groups, lw, name) { // cumulative distribution of each co
 const V_NUM = 'number', V_STR = 'text', V_BOOL = 'true or false', V_ANY = 'any', V_NS = 'number or text';
 const vEnum = (...a) => ({ e: a }), vArr = o => ({ a: o }), vObj = o => ({ o }), vMap = o => ({ m: o });
 const V_TICKS = V_ANY, V_COLOR = 'colour';
-const V_REF = { kind: vEnum(...REF_KINDS.map(k => k[0])), a: V_NS, b: V_NS, axis: V_NUM, slope: V_NS, icept: V_NS, tol: V_NS, tolMode: vEnum('pct', 'abs'), label: V_STR, showLabel: V_BOOL, lpos: vEnum('start', 'middle', 'end'), lside: vEnum('above', 'below'), color: V_COLOR, lcolor: V_COLOR, width: V_NS, dash: vEnum(...DASHES.map(d => d[0])), alpha: V_NS, edge: V_BOOL, legend: V_BOOL, layer: vEnum('below', 'above'), size: V_NS, dx: V_NUM, dy: V_NUM, hidden: V_BOOL };
-const V_CALL = { text: V_STR, x: V_NS, y: V_NS, axis: V_NUM, ax: V_NUM, ay: V_NUM, head: vEnum('arrow', 'none', 'dot'), color: V_COLOR, size: V_NS, width: V_NS };
-const V_LABEL = { text: V_STR, x: V_NS, y: V_NS, ref: vEnum('paper', 'data'), axis: V_NUM, size: V_NS, color: V_COLOR, auto: V_BOOL, anchor: vEnum('left', 'center', 'right'), vanchor: vEnum('top', 'middle', 'bottom'), angle: V_NS };
+const V_REF = { kind: vEnum(...REF_KINDS.map(k => k[0])), a: V_NS, b: V_NS, axis: V_NUM, slope: V_NS, icept: V_NS, tol: V_NS, tolMode: vEnum('pct', 'abs'), label: V_STR, showLabel: V_BOOL, lpos: vEnum('start', 'middle', 'end'), lside: vEnum('above', 'below'), color: V_COLOR, lcolor: V_COLOR, width: V_NS, dash: vEnum(...DASHES.map(d => d[0])), alpha: V_NS, edge: V_BOOL, legend: V_BOOL, layer: vEnum('below', 'above'), size: V_NS, font: V_STR, dx: V_NUM, dy: V_NUM, hidden: V_BOOL };
+const V_TXTBOX = { font: V_STR, opacity: V_NS, angle: V_NS, box: vEnum('', 'rect', 'round', 'ellipse'), bg: V_COLOR, edge: V_COLOR, edgeW: V_NS, pad: V_NS };
+const V_CALL = Object.assign({ text: V_STR, x: V_NS, y: V_NS, axis: V_NUM, ax: V_NUM, ay: V_NUM, head: vEnum('arrow', 'wide', 'swept', 'open', 'dot', 'square', 'none'), headSize: V_NS, line: V_COLOR, color: V_COLOR, size: V_NS, width: V_NS }, V_TXTBOX);
+const V_LABEL = Object.assign({ text: V_STR, x: V_NS, y: V_NS, ref: vEnum('paper', 'data'), axis: V_NUM, size: V_NS, color: V_COLOR, auto: V_BOOL, anchor: vEnum('left', 'center', 'right'), vanchor: vEnum('top', 'middle', 'bottom') }, V_TXTBOX);
 const V_DRAW = { kind: vEnum('arrow', 'darrow', 'line', 'rect', 'round', 'ellipse'), x0: V_NS, y0: V_NS, x1: V_NS, y1: V_NS, ref: vEnum('paper', 'data'), axis: V_NUM, color: V_COLOR, width: V_NS, dash: vEnum(...DASHES.map(d => d[0])), fill: V_COLOR, alpha: V_NS, opacity: V_NS, layer: vEnum('below', 'above'), head: V_NS, hidden: V_BOOL };
 const V_LEGI = { text: V_STR, kind: vEnum('line', 'marker', 'both', 'box'), color: V_COLOR, dash: vEnum(...DASHES.map(d => d[0])), width: V_NS, symbol: V_STR, size: V_NS, alpha: V_NS, edge: V_COLOR };
 const V_AX = { ticks: V_TICKS, minor: V_ANY, fmt: vEnum(...NUM_FORMATS.map(f => f[0])), dec: V_NS, pre: V_STR, suf: V_STR, mult: V_NS, base: vEnum('', '10', '2', 'e'), brk: V_ANY, brkPct: V_NS };
@@ -7705,7 +7729,7 @@ const V_LG = { cols: V_NS, size: V_NS, title: V_STR, box: V_BOOL, fill: V_BOOL, 
 const V_PRINT = { on: V_BOOL, w: V_NS, h: V_NS, unit: vEnum('mm', 'cm', 'in'), pt: V_NS, tickPt: V_NS, dpi: V_NS, was: V_ANY };
 const V_DSS = { lw: V_NUM, size: V_NUM, symbol: V_STR, dash: vEnum(...DASHES.map(d => d[0])), alpha: V_NUM, mode: vEnum(...DS_MODES.map(d => d[0])), leg: V_BOOL };
 const V_GRAPH = { type: V_STR, gv: V_NUM, whisker: vEnum('tukey', 'minmax'), center: vEnum('mean', 'median'), err: vEnum('sd', 'sem', 'ci', 'range', 'iqr', 'none'), errTouched: V_BOOL, points: V_BOOL, connect: V_BOOL, showFit: V_BOOL, censorTicks: V_BOOL, percent: V_BOOL, palette: vEnum(...Object.keys(PALETTES)), colors: V_ANY, pointSize: V_NS, lineWidth: V_NS, barWidth: V_NS, fillAlpha: V_NS, pointShape: V_STR, title: V_STR, xTitle: V_STR, yTitle: V_STR, yMin: V_NS, yMax: V_NS, xMin: V_NS, xMax: V_NS, yLog: V_BOOL, xLog: V_BOOL, grid: V_BOOL, frame: V_BOOL, tickAngle: V_NS, legend: vEnum(...LEG_POS.map(l => l[0])), font: V_STR, fontSize: V_NS, boldAxes: V_BOOL, legendXY: V_ANY, lblStyle: V_ANY, dsStyle: vMap(V_DSS), ptStyle: V_ANY, titlePos: V_ANY, yAxes: vMap({ side: vEnum('left', 'right'), title: V_STR, min: V_NS, max: V_NS, log: V_BOOL, tick: V_NS, keep: V_ANY }), nY: V_NUM, vol: V_ANY, long: V_BOOL, width: V_NS, height: V_NS, xTick: V_NS, yTick: V_NS, xDtick: V_NS, yDtick: V_NS, xGrid: V_BOOL, yGrid: V_BOOL, xMinor: V_BOOL, yMinor: V_BOOL, minorTicks: V_BOOL, gridW: V_NS, gridColor: V_COLOR, majorDash: V_STR, minorColor: V_COLOR, minorW: V_NS, minorDash: V_STR, minorN: V_NS, xCat: V_BOOL, autoBar: V_BOOL, axisTint: V_BOOL, _was: V_ANY, ax: vObj({ x: vObj(V_AX), y: vObj(V_AX), y2: vObj(V_AX), y3: vObj(V_AX), y4: vObj(V_AX) }), print: vObj(V_PRINT), order: vEnum(...CAT_ORDERS.map(c => c[0])), orderList: V_ANY, dup: vEnum('', 'merge', 'keep'), gaps: vEnum('', 'join', 'gap'), lineOrder: vEnum('', 'x', 'row'), wrap: V_BOOL, valLbl: vObj(V_VALLBL), lg: vObj(V_LG) };
-const V_ANNOT = { show: V_BOOL, hideNS: V_BOOL, nsV2: V_BOOL, style: vEnum('stars', 'p', 'both'), fontSize: V_NS, lineWidth: V_NS, hidden: V_ANY, custom: V_ANY, labels: vArr(V_LABEL), bracketY: V_ANY, textPos: V_ANY, textOverride: V_ANY, refs: vArr(V_REF), callouts: vArr(V_CALL), draw: vArr(V_DRAW), avoid: V_BOOL };
+const V_ANNOT = { show: V_BOOL, hideNS: V_BOOL, nsV2: V_BOOL, style: vEnum('stars', 'p', 'both'), fontSize: V_NS, lineWidth: V_NS, hidden: V_ANY, custom: V_ANY, labels: vArr(V_LABEL), bracketY: V_ANY, textPos: V_ANY, textOverride: V_ANY, bkStyle: V_ANY, refs: vArr(V_REF), callouts: vArr(V_CALL), draw: vArr(V_DRAW), avoid: V_BOOL };
 
 function editDist(a, b) { a = a.toLowerCase(); b = b.toLowerCase(); const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const q = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } } return d[b.length]; }
 function didYouMean(s, list) { let b = null; list.forEach(k => { if (!k) return; const d = editDist(String(s), k); if (d <= Math.max(1, Math.floor(k.length / 3)) && (!b || d < b[0])) b = [d, k]; }); return b ? ` Did you mean “${b[1]}”?` : ''; }
@@ -7777,7 +7801,7 @@ function specTable(p, P, issues) { // one graph -> one ADA table
     if (typeof p.legend === 'string') p = Object.assign({}, p, { legend: { place: p.legend } }); if (p.legend === false) g.legend = 'none'; else if (isObj(p.legend)) { checkObj(p.legend, S_LEGEND, P + 'legend', issues); const q = p.legend; if (q.place && S_LEGEND.place.e.includes(q.place)) g.legend = q.place; if (q.x != null && q.y != null) { g.legendXY = { x: q.x, y: q.y }; if (g.legend === 'auto') g.legend = 'right'; } g.lg = {}; [['columns', 'cols'], ['title', 'title'], ['box', 'box'], ['fill', 'fill'], ['reverse', 'reverse'], ['only', 'only'], ['size', 'size'], ['items', 'items']].forEach(([a, b]) => { if (q[a] != null) g.lg[b] = q[a]; }); }
     if (p.values === true) g.valLbl = { on: true }; else if (isObj(p.values)) { checkObj(p.values, V_VALLBL, P + 'values', issues); g.valLbl = Object.assign({ on: true }, p.values); }
     t.annot.refs = arr33(p.lines).filter(isObj).flatMap((r, i) => { const o = { kind: r.type || 'h', label: r.label, lpos: r.place, lside: r.side, color: r.color && isColor(r.color) ? hexOf(r.color) : undefined, width: r.width, dash: r.dash, alpha: r.opacity, legend: r.legend, showLabel: r.legend ? false : undefined, axis: r.axis, layer: r.layer, slope: r.slope, icept: r.intercept, size: r.size }; if (r.type == null) err(`lines[${i}].type`, 'is missing. Use h, v, diag, hband, vband or dband.'); if (/band/.test(o.kind)) { o.a = r.from; o.b = r.to; if (o.kind === 'dband') { o.tol = r.percent ?? r.plusminus; o.tolMode = r.percent != null ? 'pct' : 'abs'; if (o.tol == null) err(`lines[${i}]`, 'needs “percent” or “plusminus”.'); } } else if (o.kind !== 'diag') { if (r.at == null) err(`lines[${i}].at`, 'is missing: the value where the line is drawn.'); return arr33(r.at).map((a, j) => Object.assign({}, o, { a, legend: j ? false : o.legend, label: j ? undefined : o.label })); } return [o]; }).map(o => { Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; });
-    const col = o => { const q = Object.assign({}, o); ['color', 'fill', 'edge'].forEach(k => { if (q[k] && isColor(q[k])) q[k] = hexOf(q[k]); }); return q; }; t.annot.labels = arr33(p.labels).filter(isObj).map(q => Object.assign({ ref: 'data' }, col(q))); t.annot.callouts = arr33(p.callouts).filter(isObj).map(col); t.annot.draw = arr33(p.draw).filter(isObj).map(q => Object.assign({ kind: 'line' }, col(q))); if (g.lg && g.lg.items) g.lg.items = arr33(g.lg.items).filter(isObj).map(col); if (p.avoidOverlap === false) t.annot.avoid = false;
+    const col = o => { const q = Object.assign({}, o); ['color', 'fill', 'edge', 'bg', 'line'].forEach(k => { if (q[k] && isColor(q[k])) q[k] = hexOf(q[k]); }); return q; }; t.annot.labels = arr33(p.labels).filter(isObj).map(q => Object.assign({ ref: 'data' }, col(q))); t.annot.callouts = arr33(p.callouts).filter(isObj).map(col); t.annot.draw = arr33(p.draw).filter(isObj).map(q => Object.assign({ kind: 'line' }, col(q))); if (g.lg && g.lg.items) g.lg.items = arr33(g.lg.items).filter(isObj).map(col); if (p.avoidOverlap === false) t.annot.avoid = false;
     if (P || g.print) { const pt = o => { if (o && +o.size > 0) o.size = +(o.size * PX_PT).toFixed(3); }; [...t.annot.refs, ...t.annot.labels, ...t.annot.callouts, g.lg, g.valLbl].forEach(pt); } // text sizes are points in print size, like the font group
     t.analysis.off = !(p.analysis || p.brackets); t.annot.show = !!p.brackets; if (isObj(p.settings)) { checkObj(p.settings, V_GRAPH, P + 'settings', issues); Object.assign(g, p.settings); } return t;
 }
@@ -7803,7 +7827,7 @@ const infoTip = s => s ? ` <span class="info" data-tip="${esc(s)}">i</span>` : '
 function fld(t, p, label, o = {}) { // one labelled control
     const v = getPath(t, p); const cur = v == null ? (o.def ?? '') : v; const kind = o.kind || 'text';
     if (kind === 'check') return `<label class="check-line"><input type="checkbox" data-p="${p}" ${cur === true || (o.def === true && v !== false) ? 'checked' : ''}> ${label}${infoTip(o.tip)}</label>`;
-    const c = kind === 'select' ? `<select data-p="${p}"${o.num ? ' data-num="1"' : ''}>${o.opts.map(([a, b]) => `<option value="${esc(a)}" ${String(cur) === String(a) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>` : kind === 'color' ? `<input type="color" data-p="${p}" value="${toHex(cur || '#000000')}" style="width:100%;height:32px;padding:2px">` : kind === 'area' ? `<textarea data-p="${p}" rows="2" placeholder="${esc(o.ph || '')}" spellcheck="false">${esc(cur)}</textarea>` : `<input type="text" data-p="${p}"${kind === 'num' ? ' data-num="1" inputmode="decimal"' : ''} value="${esc(cur)}" placeholder="${esc(o.ph || '')}">`;
+    const c = kind === 'step' ? `<input type="number" data-p="${p}" data-num="1" min="${o.min ?? ''}" max="${o.max ?? ''}" step="${o.step ?? 'any'}" value="${esc(cur)}" placeholder="${esc(o.ph || '')}">` : kind === 'select' ? `<select data-p="${p}"${o.num ? ' data-num="1"' : ''}>${o.opts.map(([a, b]) => `<option value="${esc(a)}" ${String(cur) === String(a) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>` : kind === 'color' ? `<input type="color" data-p="${p}" value="${toHex(cur || '#000000')}" style="width:100%;height:32px;padding:2px">` : kind === 'area' ? `<textarea data-p="${p}" rows="2" placeholder="${esc(o.ph || '')}" spellcheck="false">${esc(cur)}</textarea>` : `<input type="text" data-p="${p}"${kind === 'num' ? ' data-num="1" inputmode="decimal"' : ''} value="${esc(cur)}" placeholder="${esc(o.ph || '')}">`;
     return `<div class="field"${o.wide ? ' style="grid-column:1/-1"' : ''}><label>${label}${infoTip(o.tip)}</label>${c}</div>`;
 }
 const box33 = (id, title, tip, body, on) => `<details class="grid-box b33" data-b33="${id}" ${(UI33.open[id] ?? on) ? 'open' : ''}><summary class="gb-head">${title}${infoTip(tip)}</summary>${body}</details>`;
@@ -7835,25 +7859,23 @@ function printBox(t) {
     return `<div class="grid-box">${h}</div>`;
 }
 function refBox(t) {
-    const L = t.annot.refs || []; const n = multiYOn(t) ? nAxes(t) : 1; const w = t.annot.refs && L.length; const one = (r, i) => { const P = `annot.refs.${i}.`; const band = /band/.test(r.kind), diag = r.kind === 'diag' || r.kind === 'dband'; let h = `<div class="grid-2">${fld(t, P + 'kind', 'Type', { kind: 'select', opts: REF_KINDS, wide: 1 })}`;
-        if (r.kind === 'h') h += fld(t, P + 'a', 'At Y ='); if (r.kind === 'v') h += fld(t, P + 'a', 'At X =', { tip: 'A number. On an axis with names: a name, or a position (1 = first, 1.5 = between the first two).' }); if (r.kind === 'hband' || r.kind === 'vband') h += fld(t, P + 'a', 'From', { ph: 'edge' }) + fld(t, P + 'b', 'To', { ph: 'edge' }); if (diag) h += fld(t, P + 'slope', 'Slope', { ph: '1' }) + fld(t, P + 'icept', 'Intercept b', { ph: '0' }); if (r.kind === 'dband') h += fld(t, P + 'tol', 'Width ±', { ph: '10' }) + fld(t, P + 'tolMode', 'in', { kind: 'select', opts: [['pct', '% of the line'], ['abs', 'units of Y']] });
-        h += fld(t, P + 'label', 'Name') + fld(t, P + 'color', 'Colour', { kind: 'color', def: band ? '#8a939c' : '#444444' }) + (band ? fld(t, P + 'alpha', 'Opacity', { ph: '0.18' }) : fld(t, P + 'dash', 'Line style', { kind: 'select', opts: DASHES, def: 'dash' }) + fld(t, P + 'width', 'Line width (px)', { ph: 'auto' })) + fld(t, P + 'lpos', 'Name is at the', { kind: 'select', opts: [['start', 'start'], ['middle', 'middle'], ['end', 'end']], def: 'end' }) + (n > 1 && r.kind !== 'v' && r.kind !== 'vband' ? fld(t, P + 'axis', 'Axis', { kind: 'select', num: 1, def: 1, opts: Array.from({ length: n }, (_, k) => [k + 1, 'Y' + (k + 1)]) }) : '') + '</div>';
-        return `<div class="it33">${h}<div class="gb-row" style="grid-template-columns:1fr 1fr">${fld(t, P + 'showLabel', 'Write the name', { kind: 'check', def: true })}${fld(t, P + 'legend', 'In the legend', { kind: 'check' })}</div><button type="button" class="button-danger btn-sm" data-del33="annot.refs.${i}">✕ Remove</button></div>`; };
+    const L = t.annot.refs || []; const one = (r, i) => item34(t, 'ref', i, plainText(richShorthand(r.label || (REF_KINDS.find(k => k[0] === r.kind) || [0, ''])[1])), `<div class="grid-2">${refFields34(t, i)}</div>` + refChecks34(t, i));
     return box33('ref', 'Reference lines and bands', 'Lines at a value (thresholds, limits), an identity line (y = x) and shaded regions. They follow the axes, also with log scales and breaks.', L.map(one).join('') + `<div class="btn-row33">${[['h', '─ Horizontal'], ['v', '│ Vertical'], ['diag', '╱ Identity'], ['hband', '▤ Band']].map(([k, l]) => `<button type="button" class="button-ghost btn-sm" data-add33="ref:${k}">${l}</button>`).join('')}</div>`, true);
 }
 function callBox(t) {
-    const L = t.annot.callouts || []; const one = (c, i) => { const P = `annot.callouts.${i}.`; return `<div class="it33">${fld(t, P + 'text', 'Text')}<div class="grid-2">${fld(t, P + 'x', 'Points at X')}${fld(t, P + 'y', 'and Y')}${fld(t, P + 'head', 'Tip', { kind: 'select', opts: [['arrow', 'Arrow'], ['dot', 'Dot'], ['none', 'Plain line']] })}${fld(t, P + 'color', 'Colour', { kind: 'color' })}</div><button type="button" class="button-danger btn-sm" data-del33="annot.callouts.${i}">✕ Remove</button>${finiteNum(c.ax) ? ` <button type="button" class="button-ghost btn-sm" data-free33="annot.callouts.${i}">↺ Place automatically</button>` : ''}</div>`; };
+    const L = t.annot.callouts || []; const one = (c, i) => item34(t, 'call', i, plainText(richShorthand(c.text)), fld(t, `annot.callouts.${i}.text`, 'Text') + `<div class="grid-2">${callFields34(t, i)}</div>`, finiteNum(c.ax) ? `<button type="button" class="button-ghost btn-sm" data-free33="annot.callouts.${i}">↺ Place automatically</button>` : '');
     return box33('call', 'Callouts', 'A text with an arrow that points at a data point and stays on it when the graph changes.', L.map(one).join('') + `<button type="button" class="${UI33.tool === 'callout' ? '' : 'button-ghost'} btn-sm" data-add33="callout">➤ ${UI33.tool === 'callout' ? 'Now click a point on the graph…' : 'Add a callout to a point'}</button>` + fld(t, 'annot.avoid', 'Keep new labels clear of the data and of each other', { kind: 'check', def: true, tip: 'Callouts, names of reference lines and new text labels look for a free place. A label that you drag stays where you put it.' }), true);
 }
 function drawBox(t) {
-    const L = t.annot.draw || []; const sel = L[UI33.sel]; const S = sel || UI33.style; const tool = UI33.tool; const c = (k, label, kind, o = {}) => `<div class="field"><label>${label}</label>${kind === 'select' ? `<select data-dr="${k}">${o.opts.map(([a, b]) => `<option value="${a}" ${String(S[k] ?? o.def) === a ? 'selected' : ''}>${b}</option>`).join('')}</select>` : kind === 'color' ? `<input type="color" data-dr="${k}" value="${toHex(S[k] || '#000000')}" style="width:100%;height:32px;padding:2px">` : `<input type="number" data-dr="${k}" value="${S[k] ?? o.def}" min="${o.min}" max="${o.max}" step="${o.step}">`}</div>`; const boxy = !sel || ['rect', 'round', 'ellipse'].includes(sel.kind);
+    const L = t.annot.draw || []; const sel = L[UI33.sel]; const S = sel || UI33.style; const tool = UI33.tool; const c = (k, label, kind, o = {}) => `<div class="field"><label>${label}</label>${kind === 'select' ? `<select data-dr="${k}">${o.opts.map(([a, b]) => `<option value="${a}" ${String(S[k] ?? o.def) === a ? 'selected' : ''}>${b}</option>`).join('')}</select>` : kind === 'color' ? `<input type="color" data-dr="${k}" value="${toHex(S[k] || '#000000')}" style="width:100%;height:32px;padding:2px">` : `<input type="number" data-dr="${k}" value="${S[k] ?? o.def ?? ''}" placeholder="${o.ph || ''}" min="${o.min}" max="${o.max}" step="${o.step}">`}</div>`; const boxy = !sel || ['rect', 'round', 'ellipse'].includes(sel.kind);
     let h = `<div class="draw-tools" role="group" aria-label="Drawing tools"><button type="button" class="${tool === 'select' ? '' : 'button-ghost'} btn-sm" data-tool33="select" ${L.length ? '' : 'disabled'}>↖ Select</button>${DRAW_KINDS.map(([k, l]) => `<button type="button" class="${tool === k ? '' : 'button-ghost'} btn-sm" data-tool33="${k}" aria-pressed="${tool === k}">${l}</button>`).join('')}</div>`;
     h += `<div class="muted" style="font-size:12px;margin:4px 0 6px" aria-live="polite">${tool === 'select' ? (sel ? 'Drag to move it, drag a handle to resize it, press Delete to remove it.' : 'Click a drawing on the graph to change it.') : tool === 'text' ? 'Click where the text goes.' : tool && tool !== 'callout' ? 'Drag on the graph to draw. Hold Shift for a straight line or a square. Esc stops.' : 'Choose a shape, then drag on the graph.'}</div>`;
-    h += `<div class="gb-head">${sel ? 'Selected drawing' : 'Style of the next drawing'}</div><div class="grid-2">${c('color', 'Line colour', 'color')}${c('width', 'Line width (px)', 'num', { def: 1.5, min: 0.25, max: 12, step: 0.25 })}${c('dash', 'Line style', 'select', { opts: DASHES, def: 'solid' })}${c('layer', 'Drawn', 'select', { opts: [['above', 'In front of the data'], ['below', 'Behind the data']], def: 'above' })}</div>`;
+    h += `<div class="gb-head">${sel ? 'Selected drawing' : 'Style of the next drawing'}</div><div class="grid-2">${c('color', 'Line colour', 'color')}${c('width', 'Line width (px)', 'num', { def: 1.5, min: 0.25, max: 12, step: 0.25 })}${c('dash', 'Line style', 'select', { opts: DASHES, def: 'solid' })}${c('layer', 'Drawn', 'select', { opts: [['above', 'In front of the data'], ['below', 'Behind the data']], def: 'above' })}${sel ? c('kind', 'Shape', 'select', { opts: DRAW_KINDS.filter(k => k[0] !== 'text') }) : ''}${!sel || isArrow(sel) ? c('head', 'Arrow size (×)', 'num', { def: 1, min: 0.3, max: 8, step: 0.1 }) : ''}${c('opacity', 'Opacity (0 to 1)', 'num', { def: 1, min: 0, max: 1, step: 0.05 })}</div>`;
     if (boxy) h += `<label class="check-line"><input type="checkbox" data-dr="fillOn" ${S.fill ? 'checked' : ''}> Fill boxes and ellipses</label>` + (S.fill ? `<div class="grid-2">${c('fill', 'Fill colour', 'color')}${c('alpha', 'Fill opacity', 'num', { def: 0.2, min: 0, max: 1, step: 0.05 })}</div>` : '');
-    if (L.length) h += `<div class="draw-list">${L.map((d, i) => `<div class="label-item"><button type="button" class="button-ghost btn-sm ${i === UI33.sel ? 'on' : ''}" data-pick33="${i}" style="text-align:left">${(DRAW_KINDS.find(k => k[0] === d.kind) || [0, d.kind])[1]} ${i + 1}</button><button type="button" class="button-danger btn-sm" data-del33="annot.draw.${i}" title="Remove">✕</button></div>`).join('')}</div>`; return box33('draw', 'Draw on the graph', 'Arrows, lines, boxes, ellipses and text. They are saved with the project, scale with the graph and appear in every export.', h, true);
+    if (!sel) h += `<div class="gb-head" style="margin-top:6px">Style of the next text or callout</div><div class="grid-2">${c('size', 'Text size (px)', 'num', { ph: 'auto', min: 4, max: 96, step: 1 })}${c('font', 'Font', 'select', { opts: FONTS34, def: '' })}${c('box', 'Shape around the text', 'select', { opts: BOXES34, def: '' })}${c('tcolor', 'Text colour', 'color')}</div>`;
+    if (L.length) h += `<div class="draw-list">${L.map((d, i) => `<div class="label-item l34"><button type="button" class="button-ghost btn-sm ${i === UI33.sel ? 'on' : ''}" data-pick33="${i}" style="text-align:left">${(DRAW_KINDS.find(k => k[0] === d.kind) || [0, d.kind])[1]} ${i + 1}</button><button type="button" class="button-ghost btn-sm" data-edit33="draw:${i}" title="Edit" aria-label="Edit">✏️</button><button type="button" class="button-danger btn-sm" data-del33="annot.draw.${i}" title="Remove">✕</button></div>`).join('')}</div>`; return box33('draw', 'Draw on the graph', 'Arrows, lines, boxes, ellipses and text. They are saved with the project, scale with the graph and appear in every export.', h, true);
 }
-const HOSTS33 = [['ax33', t => axisBox(t)], ['cat33', t => catBox(t) + lineBox(t)], ['val33', t => valBox(t)], ['leg33', t => legBox(t)], ['print33', t => printBox(t)], ['draw33', t => drawBox(t)], ['ref33', t => refBox(t)], ['call33', t => callBox(t)]];
+const HOSTS33 = [['ax33', t => axisBox(t)], ['cat33', t => catBox(t) + lineBox(t)], ['val33', t => valBox(t)], ['leg33', t => legBox(t)], ['print33', t => printBox(t)], ['draw33', t => drawBox(t)], ['ref33', t => refBox(t)], ['call33', t => callBox(t)], ['lbl33', t => labelBox34(t)]];
 function renderBoxes33(force) {
     const t = active(); if (!t) return; if (UI33.tid !== t.id) { UI33.tid = t.id; UI33.sel = -1; if (UI33.tool) setTool33(null, true); } const ae = document.activeElement;
     HOSTS33.forEach(([id, f]) => { const h = $(id); if (!h) return; if (!force && h.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !/checkbox/.test(ae.type)) return; const p = h.contains(ae) && ae.dataset && ae.dataset.p; const html = f(t); if (h._html === html) return; h._html = html; h.innerHTML = html; if (p) { const e = h.querySelector(`[data-p="${p}"]`); if (e) e.focus({ preventScroll: true }); } });
@@ -7863,11 +7885,12 @@ function on33(e) { // one listener for every 3.3 field
     const el = e.target; if (!el.closest) return; const t = active(); if (!t) return; const typed = el.type === 'text' || el.type === 'color' || el.type === 'number' || el.tagName === 'TEXTAREA'; if ((e.type === 'input') !== typed) return; const host = el.closest('.h33'); if (!host) return;
     if (el.dataset.print33) { pushUndo(t); togglePrint(t, el.checked); syncPanels(); renderBoxes33(true); redraw33(); return; }
     if (el.dataset.legds != null) { pushUndoSoft(t); const p = `graph.dsStyle.${el.dataset.legds}.leg`; setPath(t, p, el.checked ? undefined : false); host._html = null; redraw33(); return; }
-    if (el.dataset.dr) { drawStyle33(t, el); return; } const p = el.dataset.p; if (!p) return; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.dataset.num && v !== '') { const n = num33(v); if (!Number.isFinite(n)) return; v = n; }
-    pushUndoSoft(t); setPath(t, p, v); host._html = null; if (el.tagName === 'SELECT' || el.type === 'checkbox') renderBoxes33(true); redraw33(typed ? 260 : 0);
+    if (el.dataset.dr) { drawStyle33(t, el); return; } if (!el.dataset.p && !el.dataset.pon) return;
+    { const was = snap(t); if (!writeField34(t, el)) return; const now = Date.now(); if (!(state._softAt && now - state._softAt < 900 && state._softId === t.id)) pushUndo(t, was); state._softAt = now; state._softId = t.id; } host._html = null; if (el.tagName === 'SELECT' || el.type === 'checkbox') renderBoxes33(true); redraw33(typed ? 260 : 0);
 }
 function click33(e) {
     const b = e.target.closest && e.target.closest('button'); const t = active(); if (!b || !t || !b.closest('.h33')) return; const d = b.dataset;
+    if (d.edit33) { const [k, ...q] = d.edit33.split(':'); openLabelEditor(k === 'bracket' ? { kind: k, key: q.join(':'), auto: bkAuto(q.join(':')) } : { kind: k, i: +q[0] }); return; }
     if (d.axsel) { UI33.ax = d.axsel; renderBoxes33(true); return; }
     if (d.del33) { pushUndo(t); const K = d.del33.split('.'); const i = +K.pop(); const a = getPath(t, K.join('.')); if (Array.isArray(a)) a.splice(i, 1); if (d.del33.startsWith('annot.draw')) UI33.sel = -1; renderBoxes33(true); redraw33(); return; }
     if (d.free33) { pushUndo(t); const c = getPath(t, d.free33); delete c.ax; delete c.ay; renderBoxes33(true); redraw33(); return; }
@@ -7884,24 +7907,25 @@ function togglePrint(t, on) { // switch between screen size (px) and print size;
 /* ---------- drawing with the mouse, on the graph and on picture panels ---------- */
 class DrawSurface {
     constructor(o) { this.o = o; this.sel = -1; this.tool = null; const s = this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'draw-layer'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-label', 'Drawing area'); o.host.appendChild(s); s.addEventListener('pointerdown', e => this.down(e)); s.addEventListener('pointermove', e => this.move(e)); s.addEventListener('pointerup', e => this.up(e)); s.addEventListener('pointercancel', () => { this.drag = null; this.paint(); }); s.addEventListener('keydown', e => this.key(e)); s.addEventListener('dblclick', e => { const L = this.o.items(); const d = L[this.sel]; if (d && d.kind === 'text' && this.o.editText) this.o.editText(this.sel); }); }
+    get picks() { return this.tool === 'select' || this.tool === 'edit'; } // 'edit': drawings can be moved while Edit labels is on, everything else stays clickable
     at(e) { const r = this.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
     ends(d) { return [this.o.toPx(d, d.x0, d.y0), d.x1 == null ? this.o.toPx(d, d.x0, d.y0) : this.o.toPx(d, d.x1, d.y1)]; }
     hit(p) { const L = this.o.items(); if (L[this.sel]) { const E = this.handles(L[this.sel]); const i = E.findIndex(h => Math.hypot(h[0] - p[0], h[1] - p[1]) < 9); if (i >= 0) return { i: this.sel, h: i }; } for (let i = L.length - 1; i >= 0; i--) { const [a, b] = this.ends(L[i]); if (![...a, ...b].every(Number.isFinite)) continue; const k = L[i].kind; const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]); if (k === 'text') { const w = Math.max(24, textW(L[i].text || '', this.o.textPx ? this.o.textPx(L[i]) : 14)) / 2 + 6; if (Math.abs(p[0] - a[0]) < w && Math.abs(p[1] - a[1]) < 14) return { i, h: -1 }; continue; }
         if (isArrow(L[i]) || k === 'line') { const l2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1; const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l2)); if (Math.hypot(p[0] - a[0] - u * (b[0] - a[0]), p[1] - a[1] - u * (b[1] - a[1])) < 8) return { i, h: -1 }; continue; }
-        const T = 7; const inside = p[0] > x0 - T && p[0] < x1 + T && p[1] > y0 - T && p[1] < y1 + T; const deep = p[0] > x0 + T && p[0] < x1 - T && p[1] > y0 + T && p[1] < y1 - T; if (inside && (!deep || L[i].fill || i === this.sel)) return { i, h: -1 }; } return null; }
+        const T = 7; let inside = p[0] > x0 - T && p[0] < x1 + T && p[1] > y0 - T && p[1] < y1 + T, deep = p[0] > x0 + T && p[0] < x1 - T && p[1] > y0 + T && p[1] < y1 - T; if (inside && k === 'ellipse') { const q = m => { const rx = (x1 - x0) / 2 + m, ry = (y1 - y0) / 2 + m; return rx > 0 && ry > 0 && ((p[0] - (x0 + x1) / 2) / rx) ** 2 + ((p[1] - (y0 + y1) / 2) / ry) ** 2 <= 1; }; inside = q(T); deep = q(-T); } if (inside && (!deep || L[i].fill || (i === this.sel && this.tool !== 'edit'))) return { i, h: -1, deep }; } return null; }
     handles(d) { const [a, b] = this.ends(d); if (d.kind === 'text') return []; return d.kind === 'line' || isArrow(d) ? [a, b] : [a, b, [a[0], b[1]], [b[0], a[1]]]; }
     snapTo(a, p, kind) { const dx = p[0] - a[0], dy = p[1] - a[1]; if (['rect', 'round', 'ellipse'].includes(kind)) { const m = Math.max(Math.abs(dx), Math.abs(dy)); return [a[0] + Math.sign(dx || 1) * m, a[1] + Math.sign(dy || 1) * m]; } const an = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4, l = Math.abs(dx * Math.cos(an) + dy * Math.sin(an)); return [a[0] + Math.cos(an) * l, a[1] + Math.sin(an) * l]; }
     down(e) { if (e.button || !this.tool) return; e.preventDefault(); e.stopPropagation(); this.svg.focus({ preventScroll: true }); const p = this.at(e); if (this.tool === 'text') { this.o.addText(this.o.fromPx(null, p[0], p[1])); return; } if (this.tool === 'callout') { this.o.addCallout && this.o.addCallout(p); return; } try { this.svg.setPointerCapture(e.pointerId); } catch (err) { }
-        if (this.tool === 'select') { const h = this.hit(p); this.sel = h ? h.i : -1; this.o.selected(this.sel); if (h) { const d = this.o.items()[h.i]; const E = this.ends(d); this.drag = { mode: h.h >= 0 ? 'size' : 'move', h: h.h, p0: p, a: E[0], b: E[1], d, moved: false }; } this.paint(); return; }
+        if (this.picks) { const h = this.hit(p); this.sel = h ? h.i : -1; this.o.selected(this.sel); if (h) { const d = this.o.items()[h.i]; const E = this.ends(d); this.drag = { mode: h.h >= 0 ? 'size' : 'move', h: h.h, p0: p, a: E[0], b: E[1], d, moved: false }; } this.paint(); return; }
         this.drag = { mode: 'new', p0: p, a: p, b: p, kind: this.tool, moved: false }; }
-    move(e) { const D = this.drag; const p0 = this.at(e); if (!D) { if (this.tool === 'select') { const h = this.hit(p0); this.svg.style.cursor = h ? (h.h >= 0 ? 'nwse-resize' : 'move') : 'default'; } return; } let p = p0; if (Math.hypot(p[0] - D.p0[0], p[1] - D.p0[1]) > 3) D.moved = true; const kind = D.kind || D.d.kind;
+    move(e) { const D = this.drag; const p0 = this.at(e); if (!D) { if (this.picks) { const h = this.hit(p0); this.svg.style.cursor = h ? (h.h >= 0 ? 'nwse-resize' : 'move') : 'default'; } return; } let p = p0; if (Math.hypot(p[0] - D.p0[0], p[1] - D.p0[1]) > 3) D.moved = true; const kind = D.kind || D.d.kind;
         if (D.mode === 'new') { if (e.shiftKey) p = this.snapTo(D.a, p, kind); D.b = p; } else if (D.mode === 'move') { const dx = p[0] - D.p0[0], dy = p[1] - D.p0[1]; D.A = [D.a[0] + dx, D.a[1] + dy]; D.B = [D.b[0] + dx, D.b[1] + dy]; } else { D.A = D.a.slice(); D.B = D.b.slice(); if (D.h === 0) D.A = e.shiftKey ? this.snapTo(D.b, p, kind) : p; else if (D.h === 1) D.B = e.shiftKey ? this.snapTo(D.a, p, kind) : p; else if (D.h === 2) { D.A[0] = p[0]; D.B[1] = p[1]; } else { D.B[0] = p[0]; D.A[1] = p[1]; } } this.paint(); }
     put(d, a, b) { const A = this.o.fromPx(d, a[0], a[1]), B = this.o.fromPx(d, b[0], b[1]); d.x0 = A[0]; d.y0 = A[1]; if (d.kind !== 'text') { d.x1 = B[0]; d.y1 = B[1]; } }
-    up() { const D = this.drag; this.drag = null; if (!D) return; if (!D.moved) { this.paint(); return; } this.o.before(); if (D.mode === 'new') { const d = Object.assign({ kind: D.kind }, this.o.style(D.kind)); this.put(d, D.a, D.b); this.o.items(true).push(d); this.sel = this.o.items().length - 1; this.o.done(this.sel); } else { const d = this.o.items()[this.sel]; if (!d) return; this.put(d, D.A, D.B); this.o.changed(); } this.paint(); }
+    up() { const D = this.drag; this.drag = null; if (!D) return; if (!D.moved) { this.paint(); if (this.tool === 'edit' && this.sel >= 0 && this.o.edit) this.o.edit(this.sel); return; } this.o.before(); if (D.mode === 'new') { const d = Object.assign({ kind: D.kind }, this.o.style(D.kind)); this.put(d, D.a, D.b); this.o.items(true).push(d); this.sel = this.o.items().length - 1; this.o.done(this.sel); } else { const d = this.o.items()[this.sel]; if (!d) return; this.put(d, D.A, D.B); this.o.changed(); } this.paint(); }
     key(e) { const L = this.o.items(); const d = L[this.sel]; if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); this.o.stop(); return; } if (!d) return; if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); this.o.before(); L.splice(this.sel, 1); this.sel = -1; this.o.selected(-1); this.o.changed(); this.paint(); return; }
         const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); e.stopPropagation(); const s = e.shiftKey ? 10 : 1; const [a, b] = this.ends(d); this.o.before(true); this.put(d, [a[0] + m[0] * s, a[1] + m[1] * s], [b[0] + m[0] * s, b[1] + m[1] * s]); this.o.changed(); this.paint(); }
     shape(a, b, k, cls, st) { const N = 'http://www.w3.org/2000/svg'; const el = document.createElementNS(N, k === 'ellipse' ? 'ellipse' : k === 'rect' || k === 'round' ? 'rect' : 'path'); const q = o => Object.keys(o).forEach(n => el.setAttribute(n, o[n])); if (k === 'ellipse') q({ cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, rx: Math.abs(a[0] - b[0]) / 2, ry: Math.abs(a[1] - b[1]) / 2 }); else if (k === 'rect' || k === 'round') q({ x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), rx: k === 'round' ? 10 : 0 }); else { const an = Math.atan2(b[1] - a[1], b[0] - a[0]); let p = `M${a}L${b}`; if (k === 'arrow' || k === 'darrow') { const h = (P, w) => `M${P[0] - 11 * Math.cos(w - 0.4)},${P[1] - 11 * Math.sin(w - 0.4)}L${P}L${P[0] - 11 * Math.cos(w + 0.4)},${P[1] - 11 * Math.sin(w + 0.4)}`; p += h(b, an); if (k === 'darrow') p += h(a, an + Math.PI); } q({ d: p }); } q({ class: cls, fill: 'none' }); if (st) q({ stroke: st.color || '#000', 'stroke-width': st.width || 1.5 }); this.svg.appendChild(el); }
-    paint() { const s = this.svg; s.innerHTML = ''; s.classList.toggle('on', !!this.tool); s.style.cursor = this.tool === 'select' ? 'default' : this.tool ? 'crosshair' : ''; if (!this.tool) return; if (this.o.paintAll) this.o.paintAll(this); const D = this.drag; if (D && D.mode === 'new') { this.shape(D.a, D.b, D.kind, 'dr-new', this.o.style(D.kind)); return; } const d = this.o.items()[this.sel]; if (!d || this.tool !== 'select') return; let [a, b] = this.ends(d); if (D && D.A) { a = D.A; b = D.B; } if (![...a, ...b].every(Number.isFinite)) return; if (d.kind !== 'text') this.shape(a, b, d.kind, 'dr-sel'); else { const w = Math.max(24, textW(d.text || '', this.o.textPx ? this.o.textPx(d) : 14)) / 2 + 4; this.shape([a[0] - w, a[1] - 11], [a[0] + w, a[1] + 11], 'rect', 'dr-sel'); } const H = d.kind === 'text' ? [] : d.kind === 'line' || isArrow(d) ? [a, b] : [a, b, [a[0], b[1]], [b[0], a[1]]]; H.forEach(h => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', h[0]); c.setAttribute('cy', h[1]); c.setAttribute('r', 5); c.setAttribute('class', 'dr-h'); s.appendChild(c); }); }
+    paint() { const s = this.svg; s.innerHTML = ''; s.classList.toggle('on', !!this.tool && this.tool !== 'edit'); s.style.cursor = this.picks ? 'default' : this.tool ? 'crosshair' : ''; if (!this.tool) return; if (this.o.paintAll) this.o.paintAll(this); const D = this.drag; if (D && D.mode === 'new') { this.shape(D.a, D.b, D.kind, 'dr-new', this.o.style(D.kind)); return; } const d = this.o.items()[this.sel]; if (!d || !this.picks) return; let [a, b] = this.ends(d); if (D && D.A) { a = D.A; b = D.B; } if (![...a, ...b].every(Number.isFinite)) return; if (d.kind !== 'text') this.shape(a, b, d.kind, 'dr-sel'); else { const w = Math.max(24, textW(d.text || '', this.o.textPx ? this.o.textPx(d) : 14)) / 2 + 4; this.shape([a[0] - w, a[1] - 11], [a[0] + w, a[1] + 11], 'rect', 'dr-sel'); } const H = d.kind === 'text' ? [] : d.kind === 'line' || isArrow(d) ? [a, b] : [a, b, [a[0], b[1]], [b[0], a[1]]]; H.forEach(h => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', h[0]); c.setAttribute('cy', h[1]); c.setAttribute('r', 5); c.setAttribute('class', 'dr-h'); s.appendChild(c); }); }
 }
 let plotSurface = null;
 const r5 = v => Math.round(v * 1e5) / 1e5;
@@ -7911,21 +7935,22 @@ function surface33() {
         items: make => { const t = T(); if (!t) return []; if (!Array.isArray(t.annot.draw)) { if (!make) return []; t.annot.draw = []; } return t.annot.draw; },
         toPx: (d, x, y) => { const fl = FL(), z = Z(); if (!fl) return [NaN, NaN]; if (d.ref !== 'data') return [refPx(fl, 'paper', +x, false) * z, refPx(fl, 'paper', +y, true) * z]; const lp = state.lastPlot || {}; const yk = d.axis > 1 ? 'y' + d.axis : 'y'; const f = (k, v) => lp.fwd && lp.fwd[k] ? lp.fwd[k](v) : v; return [shapePx(fl, 'x', f('x', xPos({ cat: lp.cat }, x)), false) * z, shapePx(fl, yk, f(yk, num33(y)), true) * z]; },
         fromPx: (d, x, y) => { const fl = FL(), S = fl._size, z = Z(); x /= z; y /= z; if (!d || d.ref !== 'data') return [r5((x - S.l) / S.w), r5(1 - (y - S.t) / S.h)]; const lp = state.lastPlot || {}; const yk = d.axis > 1 ? 'y' + d.axis : 'y'; const g = (k, px) => { const ax = fl[axName(k)]; let v = ax.p2l(px - ax._offset); if (ax.type === 'log') v = Math.pow(10, v); if (lp.inv && lp.inv[k]) v = lp.inv[k](v); return +v.toPrecision(6); }; return [g('x', x) + (lp.cat ? 1 : 0), g(yk, y)]; },
-        style: k => { const s = Object.assign({}, UI33.style); if (!['rect', 'round', 'ellipse'].includes(k)) { delete s.fill; delete s.alpha; } else if (!s.fill) { delete s.fill; delete s.alpha; } return s; },
-        before: soft => soft ? pushUndoSoft(T()) : pushUndo(T()), changed: () => { renderBoxes33(true); redraw33(); }, done: i => { UI33.sel = i; setTool33('select'); redraw33(); }, selected: i => { if (UI33.sel !== i) { UI33.sel = i; renderBoxes33(true); } }, stop: () => setTool33(null),
-        addText: ([x, y]) => { const t = T(); pushUndo(t); t.annot.labels.push({ text: 'Text', x, y }); setTool33(null); renderCustomLists(t); scheduleSave(); renderGraph(t, state.result); openLabelEditor({ kind: 'label', i: t.annot.labels.length - 1 }); },
+        style: k => { const s = Object.assign({}, UI33.style); ['size', 'font', 'box', 'tcolor'].forEach(q => delete s[q]); if (!/arrow/.test(k)) delete s.head; if (!['rect', 'round', 'ellipse'].includes(k)) { delete s.fill; delete s.alpha; } else if (!s.fill) { delete s.fill; delete s.alpha; } return s; },
+        before: soft => soft ? pushUndoSoft(T()) : pushUndo(T()), changed: () => { renderBoxes33(true); redraw33(); }, done: i => { UI33.sel = i; setTool33('select'); redraw33(); }, selected: i => { if (UI33.sel !== i) { UI33.sel = i; renderBoxes33(true); } }, stop: () => { if (state.editLabels && !UI33.tool) { UI33.sel = -1; plotSurface.sel = -1; plotSurface.paint(); renderBoxes33(true); } else setTool33(null); }, edit: i => leOpenPicked({ kind: 'draw', i }),
+        addText: ([x, y]) => { const t = T(); pushUndo(t); t.annot.labels.push(Object.assign({ text: 'Text', x, y }, nextText34())); setTool33(null); renderCustomLists(t); scheduleSave(); renderGraph(t, state.result); openLabelEditor({ kind: 'label', i: t.annot.labels.length - 1 }); },
         addCallout: p => calloutAt(p) });
     return plotSurface;
 }
 function calloutAt(p) { // the data point nearest to the click
     const t = active(), el = $('plot'), fl = el._fullLayout, z = zoomOf(el); if (!t || !fl) return; const X = p[0] / z, Y = p[1] / z; let best = null;
     (el._fullData || []).forEach(tr => { if (!tr.x || !tr.y || tr.fill === 'toself' || tr.type === 'violin' || !['scatter', 'bar'].includes(tr.type) || (tr.hoverinfo === 'skip' && String(tr.mode) === 'lines')) return; const yk = tr.yaxis || 'y'; const xa = fl.xaxis, ya = fl[axName(yk)]; for (let i = 0; i < tr.x.length; i++) { if (tr.y[i] == null) continue; const y = +tr.y[i] + (tr.type === 'bar' ? (Array.isArray(tr.base) ? +tr.base[i] || 0 : +tr.base || 0) : 0); const d = Math.hypot(xa._offset + xa.d2p(tr.x[i]) - X, ya._offset + ya.d2p(y) - Y); if (Number.isFinite(d) && (!best || d < best.d)) best = { d, x: +tr.x[i], y, yk }; } });
-    if (!best || best.d > 40) { toast('Click closer to a data point.', 'warn'); return; } const lp = state.lastPlot || {}; const f = (k, v) => lp.inv && lp.inv[k] ? lp.inv[k](v) : v; pushUndo(t); const c = { text: 'Label', x: lp.cat ? +(best.x + 1).toPrecision(6) : +f('x', best.x).toPrecision(8), y: +f(best.yk, best.y).toPrecision(8) }; if (best.yk !== 'y') c.axis = +best.yk.slice(1);
+    if (!best || best.d > 40) { toast('Click closer to a data point.', 'warn'); return; } const lp = state.lastPlot || {}; const f = (k, v) => lp.inv && lp.inv[k] ? lp.inv[k](v) : v; pushUndo(t); const c = { text: 'Label', x: lp.cat ? +(best.x + 1).toPrecision(6) : +f('x', best.x).toPrecision(8), y: +f(best.yk, best.y).toPrecision(8) }; if (best.yk !== 'y') c.axis = +best.yk.slice(1); Object.assign(c, nextText34()); if (+UI33.style.head > 0 && +UI33.style.head !== 1) c.headSize = +UI33.style.head;
     t.annot.callouts = (t.annot.callouts || []).concat([c]); setTool33(null); renderBoxes33(true); scheduleSave(); renderGraph(t, state.result); openLabelEditor({ kind: 'call', i: t.annot.callouts.length - 1 });
 }
-function setTool33(k, quiet) { UI33.tool = k; if (k !== 'select') UI33.sel = -1; if (k && (state.view === 'data' || state.view === 'results')) setView('split'); if (k && state.editLabels) { state.editLabels = false; syncPanels(); renderGraph(active(), state.result); } if (plotSurface || k) { const s = surface33(); s.tool = k; s.sel = UI33.sel; s.paint(); if (k) s.svg.focus({ preventScroll: true }); } if (!quiet) renderBoxes33(true); }
+const nextText34 = () => { const S = UI33.style, o = {}; if (+S.size > 0) o.size = +S.size; if (S.font) o.font = S.font; if (S.box) o.box = S.box; if (S.tcolor && S.tcolor !== '#000000') o.color = S.tcolor; return o; };
+function setTool33(k, quiet) { UI33.tool = k; if (k !== 'select') UI33.sel = -1; if (k && (state.view === 'data' || state.view === 'results')) setView('split'); if (k && state.editLabels) { state.editLabels = false; syncPanels(); renderGraph(active(), state.result); } if (plotSurface || k) { const s = surface33(); s.tool = k || (state.editLabels ? 'edit' : null); s.sel = UI33.sel; s.paint(); if (k) s.svg.focus({ preventScroll: true }); } if (!quiet) renderBoxes33(true); }
 function drawStyle33(t, el) {
-    const k = el.dataset.dr; const d = (t.annot.draw || [])[UI33.sel]; const S = d || UI33.style; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.type === 'number') { v = parseFloat(v); if (!Number.isFinite(v)) return; } if (d) pushUndoSoft(t);
+    const k = el.dataset.dr; const d = (t.annot.draw || [])[UI33.sel]; const S = d || UI33.style; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.type === 'number') { v = parseFloat(v); if (!Number.isFinite(v)) { if (k !== 'size') return; v = ''; } } if (d) pushUndoSoft(t);
     if (k === 'fillOn') { if (v) { S.fill = S.fill || (S.color && S.color !== '#000000' ? S.color : '#ffd54f'); if (S.alpha == null) S.alpha = 0.2; } else if (d) delete S.fill; else S.fill = ''; } else S[k] = v; el.closest('.h33')._html = null; if (el.type === 'checkbox' || el.tagName === 'SELECT') renderBoxes33(true); if (d) redraw33(120);
 }
 /* Plotly measures a drag in screen pixels. A graph in print size is enlarged on screen, so its drags are scaled back to the graph's own pixels. */
@@ -7940,7 +7965,7 @@ function resizePlot() { // after the space for the graph has changed
     const el = $('plot'), t = active(); if (!el.data || !t) return; if (printOf(t)) { renderGraph(t, state.result); return; }
     const again = needsSettle(el.layout); Promise.resolve(Plotly.Plots.resize(el)).then(() => { if (again && active() === t) renderGraph(t, state.result); }).catch(() => { });
 }
-function placeSurface() { const h = $('drawHost'), el = $('plot'); if (!h || !el) return; const z = zoomOf(el); h.style.left = el.offsetLeft + 'px'; h.style.top = el.offsetTop + 'px'; h.style.width = el.offsetWidth * z + 'px'; h.style.height = el.offsetHeight * z + 'px'; if (plotSurface) { plotSurface.sel = UI33.sel; plotSurface.paint(); } }
+function placeSurface() { const h = $('drawHost'), el = $('plot'); if (!h || !el) return; const z = zoomOf(el); h.style.left = el.offsetLeft + 'px'; h.style.top = el.offsetTop + 'px'; h.style.width = el.offsetWidth * z + 'px'; h.style.height = el.offsetHeight * z + 'px'; if (state.editLabels) surface33(); if (plotSurface) { plotSurface.tool = UI33.tool || (state.editLabels ? 'edit' : null); plotSurface.sel = UI33.sel; plotSurface.paint(); } leAfterDraw(); }
 
 /* ---------- messages about settings that could not be used ---------- */
 function showNotes(list) { const el = $('plotNotes'); if (!el) return; const L = (state.fileIssues || []).map(q => `${q.path ? q.path + ': ' : ''}${q.message}`).concat(list || []); state.notes = L; el.style.display = L.length ? '' : 'none'; const was = el.querySelector('details'); const open = was && was.open; el.innerHTML = L.length ? `<details ${open ? 'open' : ''}><summary>⚠ ${L.length} ${L.length === 1 ? 'setting needs' : 'settings need'} attention</summary><ul>${L.slice(0, 40).map(s => `<li>${esc(s)}</li>`).join('')}</ul>${(state.fileIssues || []).length ? '<button type="button" class="button-ghost btn-sm" id="notesClear">Hide the messages about the file</button>' : ''}</details>` : ''; const c = $('notesClear'); if (c) c.onclick = () => { state.fileIssues = null; showNotes(list); }; }
@@ -8082,13 +8107,13 @@ function pmScale() { const F = figState(); const i = F.slots.indexOf('img:' + PM
 function pmPaint() {
     const im = pmImg(); if (!im) return; const F = figState(); const st = $('pmStage'); const S = picSize(im); const maxW = Math.max(240, $('pmMain').clientWidth - 8), maxH = Math.max(200, window.innerHeight * 0.66); const k = Math.min(maxW / S.w, maxH / S.h); const w = Math.round(S.w * k), h = Math.round(S.h * k); PM.w = w; PM.h = h; const z = PM.z = w / pmScale(); st.style.width = w + 'px'; st.style.height = h + 'px'; $('pmPic').innerHTML = svgWrap(picSvg(im, w, h, { def: picDef(F), scale: z }), w, h);
     if (!markSurface) markSurface = new DrawSurface({ host: st, items: make => { const m = pmImg(); if (!m) return []; if (!Array.isArray(m.marks)) { if (!make) return []; m.marks = []; } return m.marks; }, toPx: (d, x, y) => [+x * PM.w, (1 - +y) * PM.h], fromPx: (d, x, y) => [r5(x / PM.w), r5(1 - y / PM.h)], textPx: d => (+d.size > 0 ? +d.size : picDef(figState()).size) * PM.z,
-        style: kind => { const s = Object.assign({}, PM.style); ['width', 'size', 'fill'].forEach(q => { if (s[q] === '') delete s[q]; }); if (!s.fill || !['rect', 'round', 'ellipse'].includes(kind)) { delete s.fill; delete s.alpha; } if (kind !== 'text') delete s.size; if (s.dash === 'solid') delete s.dash; return s; }, before: soft => { if (!(soft && PM._soft && Date.now() - PM._soft < 900)) pmSnap(); PM._soft = Date.now(); }, changed: () => { pmChanged(); pmPaint(); }, done: i => { PM.sel = i; PM.tool = 'select'; pmChanged(); pmPaint(); }, selected: i => { if (PM.sel !== i) { PM.sel = i; pmPanel(); } }, stop: () => { if (PM.tool === 'select' && PM.sel < 0) return; PM.tool = 'select'; PM.sel = -1; pmPaint(); },
+        style: kind => { const s = Object.assign({}, PM.style); ['width', 'size', 'fill'].forEach(q => { if (s[q] === '') delete s[q]; }); if (!s.fill || !['rect', 'round', 'ellipse'].includes(kind)) { delete s.fill; delete s.alpha; } if (kind !== 'text') delete s.size; if (!/arrow/.test(kind) || !(+s.head > 0)) delete s.head; if (s.dash === 'solid') delete s.dash; return s; }, before: soft => { if (!(soft && PM._soft && Date.now() - PM._soft < 900)) pmSnap(); PM._soft = Date.now(); }, changed: () => { pmChanged(); pmPaint(); }, done: i => { PM.sel = i; PM.tool = 'select'; pmChanged(); pmPaint(); }, selected: i => { if (PM.sel !== i) { PM.sel = i; pmPanel(); } }, stop: () => { if (PM.tool === 'select' && PM.sel < 0) return; PM.tool = 'select'; PM.sel = -1; pmPaint(); },
         addText: ([x, y]) => { pmSnap(); const m = pmImg(); m.marks = m.marks || []; const s = markSurface.o.style('text'); delete s.dash; delete s.width; m.marks.push(Object.assign({ kind: 'text', text: 'Text', x0: x, y0: y }, s)); PM.sel = m.marks.length - 1; PM.tool = 'select'; pmChanged(); pmPaint(); const e = $('pmText'); if (e) { e.focus(); e.select(); } }, editText: () => { const e = $('pmText'); if (e) { e.focus(); e.select(); } } });
     markSurface.tool = PM.tool; markSurface.sel = PM.sel; markSurface.paint(); pmPanel();
 }
 function pmPanel() {
     const im = pmImg(); if (!im) return; const L = im.marks || []; const d = L[PM.sel]; const S = d || PM.style; const def = picDef(figState()); const e = edgeOf(im); const f = (k, l, h) => `<div class="field"><label>${l}</label>${h}</div>`; const boxy = !d || ['rect', 'round', 'ellipse'].includes(d.kind), txt = d && d.kind === 'text';
-    const html = `<div class="draw-tools"><button type="button" class="${PM.tool === 'select' ? '' : 'button-ghost'} btn-sm" data-pmtool="select">↖ Select</button>${DRAW_KINDS.map(([k, l]) => `<button type="button" class="${PM.tool === k ? '' : 'button-ghost'} btn-sm" data-pmtool="${k}">${l}</button>`).join('')}</div><div class="gb-head" style="margin-top:8px">${d ? 'Selected drawing' : 'Style of the next drawing'}</div>${txt ? f('text', 'Text', `<input type="text" id="pmText" data-pm="text" value="${esc(d.text || '')}">`) : ''}<div class="grid-2">${f('color', 'Colour', `<input type="color" data-pm="color" value="${toHex(S.color || '#000000')}" style="width:100%;height:32px;padding:2px">`)}${!d || txt ? f('size', `Text size (${figDims(figState()).mm ? 'pt' : 'px'})`, `<input type="number" data-pm="size" min="1" step="0.5" value="${S.size ? +(S.size / (figDims(figState()).mm ? PX_PT : 1)).toFixed(2) : ''}" placeholder="${+(def.size / (figDims(figState()).mm ? PX_PT : 1)).toFixed(1)}">`) : ''}${txt ? '' : f('width', 'Line width (px)', `<input type="number" data-pm="width" min="0.25" step="0.25" value="${S.width ?? ''}" placeholder="${def.width}">`) + f('dash', 'Line style', `<select data-pm="dash">${DASHES.map(([a, b]) => `<option value="${a}" ${(S.dash || 'solid') === a ? 'selected' : ''}>${b}</option>`).join('')}</select>`)}</div>${boxy ? `<label class="check-line"><input type="checkbox" data-pm="fillOn" ${S.fill ? 'checked' : ''}> Fill boxes and ellipses</label>${S.fill ? `<div class="grid-2">${f('fill', 'Fill colour', `<input type="color" data-pm="fill" value="${toHex(S.fill)}" style="width:100%;height:32px;padding:2px">`)}${f('alpha', 'Fill opacity', `<input type="number" data-pm="alpha" min="0" max="1" step="0.05" value="${S.alpha ?? 0.2}">`)}</div>` : ''}` : ''}${d ? '<button type="button" class="button-danger btn-sm" data-pmdel="1">✕ Remove this drawing</button>' : ''}
+    const html = `<div class="draw-tools"><button type="button" class="${PM.tool === 'select' ? '' : 'button-ghost'} btn-sm" data-pmtool="select">↖ Select</button>${DRAW_KINDS.map(([k, l]) => `<button type="button" class="${PM.tool === k ? '' : 'button-ghost'} btn-sm" data-pmtool="${k}">${l}</button>`).join('')}</div><div class="gb-head" style="margin-top:8px">${d ? 'Selected drawing' : 'Style of the next drawing'}</div>${txt ? f('text', 'Text', `<input type="text" id="pmText" data-pm="text" value="${esc(d.text || '')}">`) : ''}<div class="grid-2">${f('color', 'Colour', `<input type="color" data-pm="color" value="${toHex(S.color || '#000000')}" style="width:100%;height:32px;padding:2px">`)}${!d || txt ? f('size', `Text size (${figDims(figState()).mm ? 'pt' : 'px'})`, `<input type="number" data-pm="size" min="1" step="0.5" value="${S.size ? +(S.size / (figDims(figState()).mm ? PX_PT : 1)).toFixed(2) : ''}" placeholder="${+(def.size / (figDims(figState()).mm ? PX_PT : 1)).toFixed(1)}">`) : ''}${d && !txt ? f('kind', 'Shape', `<select data-pm="kind">${DRAW_KINDS.filter(k => k[0] !== 'text').map(([a, b]) => `<option value="${a}" ${d.kind === a ? 'selected' : ''}>${b}</option>`).join('')}</select>`) : ''}${!d || isArrow(d) ? f('head', 'Arrow size (×)', `<input type="number" data-pm="head" min="0.3" max="8" step="0.1" value="${S.head ?? ''}" placeholder="1">`) : ''}${txt ? '' : f('width', 'Line width (px)', `<input type="number" data-pm="width" min="0.25" step="0.25" value="${S.width ?? ''}" placeholder="${def.width}">`) + f('dash', 'Line style', `<select data-pm="dash">${DASHES.map(([a, b]) => `<option value="${a}" ${(S.dash || 'solid') === a ? 'selected' : ''}>${b}</option>`).join('')}</select>`)}</div>${boxy ? `<label class="check-line"><input type="checkbox" data-pm="fillOn" ${S.fill ? 'checked' : ''}> Fill boxes and ellipses</label>${S.fill ? `<div class="grid-2">${f('fill', 'Fill colour', `<input type="color" data-pm="fill" value="${toHex(S.fill)}" style="width:100%;height:32px;padding:2px">`)}${f('alpha', 'Fill opacity', `<input type="number" data-pm="alpha" min="0" max="1" step="0.05" value="${S.alpha ?? 0.2}">`)}</div>` : ''}` : ''}${d ? '<button type="button" class="button-danger btn-sm" data-pmdel="1">✕ Remove this drawing</button>' : ''}
         <div class="gb-head" style="margin-top:10px">Crop the edges (%)${infoTip('Cuts a part off each side of the picture. A negative number adds white space instead, which leaves room for labels next to a gel. The original picture is kept.')}</div><div class="grid-2">${[['l', 'Left'], ['r', 'Right'], ['t', 'Top'], ['b', 'Bottom']].map(([k, l]) => f('e' + k, l, `<input type="number" data-pmedge="${k}" min="-100" max="90" step="1" value="${+(e[k] * 100).toFixed(1)}">`)).join('')}</div><div class="button-grid-2"><button type="button" class="button-ghost btn-sm" data-pmundo="1" ${PM.undo.length ? '' : 'disabled'}>↶ Undo</button><button type="button" class="button-ghost btn-sm" data-pmredo="1" ${PM.redo.length ? '' : 'disabled'}>↷ Redo</button></div><div class="muted" style="font-size:12px;margin-top:6px">${PM.tool === 'select' ? 'Click a drawing to change or move it. Delete removes it.' : PM.tool === 'text' ? 'Click where the text goes.' : 'Drag on the picture to draw. Hold Shift for a straight line or a square.'}</div>`;
     const host = $('pmSide'); const ae = document.activeElement; if (host.contains(ae) && /^(text|number|color)$/.test(ae.type) && host._sel === PM.sel) return; host._sel = PM.sel; host.innerHTML = html;
 }
@@ -8138,6 +8163,180 @@ function figSync33(F) {
 }
 function openData33(p, name) { // a project, a session or a figure specification from a file
     const r = readFile33(p); state.fileIssues = r.issues.length ? r.issues : null; loadProject(r.project); const n = r.issues.filter(q => q.level === 'error').length; if (n) toast(`${name || 'The file'}: ${n} ${n === 1 ? 'setting' : 'settings'} could not be used. The yellow box under the graph lists ${n === 1 ? 'it' : 'them'}.`, 'warn', 7000); if (isSpec(p) && Array.isArray(p.panels)) openFigure();
+}
+
+/* =====================================================================
+   Editing everything on the graph (3.4)
+   With Edit labels on, every element can be pointed at, clicked and changed:
+   text labels, callouts and their arrows, drawings, brackets, reference lines,
+   bands, values on bars, category names and the legend. The editor works on
+   the real graph, so changes show at once; Cancel puts everything back.
+   ===================================================================== */
+const FONTS34 = [['', 'As the graph'], ['Arial', 'Arial'], ['Helvetica', 'Helvetica'], ['Times New Roman', 'Times New Roman'], ['Calibri', 'Calibri'], ['Verdana', 'Verdana'], ['Georgia', 'Georgia'], ['Courier New', 'Courier New']];
+const BOXES34 = [['', 'None'], ['rect', '▭ Rectangle'], ['round', '▢ Rounded box'], ['ellipse', '◯ Ellipse']];
+const HEADS34 = [['arrow', '➤ Arrow'], ['wide', '▶ Wide arrow'], ['swept', '➢ Swept arrow'], ['open', '❯ Open arrow'], ['dot', '● Circle'], ['square', '■ Square'], ['none', '─ Plain line']];
+const HEAD_NO = { arrow: 2, wide: 1, swept: 3, open: 4, dot: 6, square: 7, none: 0 };
+const posNum = (v, d) => v != null && v !== '' && Number.isFinite(+v) && +v >= 0 ? +v : d;
+
+/* ---------- drawing: font, angle, opacity and the shape around a text ---------- */
+function styleAnn(G, A, o) {
+    if (o.font) A.font.family = o.font; if (+o.angle) A.textangle = +o.angle; if (o.opacity != null && o.opacity !== '' && Number.isFinite(+o.opacity)) A.opacity = Math.max(0, Math.min(1, +o.opacity));
+    if (!['rect', 'round', 'ellipse'].includes(o.box)) return; const pad = posNum(o.pad, 4), bw = posNum(o.edgeW, 1), edge = o.edge || A.font.color, bg = o.bg || 'rgba(0,0,0,0)';
+    if (o.box === 'rect') { Object.assign(A, { borderpad: pad, bgcolor: bg, bordercolor: edge, borderwidth: bw }); return; }
+    A.borderpad = o.box === 'ellipse' ? Math.round(pad + A.font.size * 0.6) : pad; G.boxes.push({ a: A, kind: o.box, shape: { type: 'path', path: 'M 0,0 L 0,0 Z', xref: 'paper', yref: 'paper', xsizemode: 'pixel', ysizemode: 'pixel', xanchor: 0, yanchor: 0, layer: 'above', line: { color: edge, width: bw }, fillcolor: bg, opacity: A.opacity == null ? 1 : A.opacity } });
+}
+function boxPath(kind, cx, cy, w, h, deg) { // outline around a measured text; y counts upwards
+    const a = -deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), n = v => +v.toFixed(2); const P = (x, y) => `${n(cx + x * c - y * s)},${n(cy + x * s + y * c)}`; const x = w / 2, y = h / 2;
+    if (kind === 'ellipse') { const k = 0.5523; return `M ${P(x, 0)} C ${P(x, y * k)} ${P(x * k, y)} ${P(0, y)} C ${P(-x * k, y)} ${P(-x, y * k)} ${P(-x, 0)} C ${P(-x, -y * k)} ${P(-x * k, -y)} ${P(0, -y)} C ${P(x * k, -y)} ${P(x, -y * k)} ${P(x, 0)} Z`; }
+    const q = Math.min(10, x / 2, y * 0.6); return `M ${P(-x + q, -y)} L ${P(x - q, -y)} Q ${P(x, -y)} ${P(x, -y + q)} L ${P(x, y - q)} Q ${P(x, y)} ${P(x - q, y)} L ${P(-x + q, y)} Q ${P(-x, y)} ${P(-x, y - q)} L ${P(-x, -y + q)} Q ${P(-x, -y)} ${P(-x + q, -y)} Z`;
+}
+function settleBoxes(gd, layout, at, set) { // at = new centres of labels that were moved to a free place
+    const M = layout.meta || {}, S = gd._fullLayout._size; const g0 = gd.getBoundingClientRect(), z = zoomOf(gd);
+    (M.boxes || []).forEach(b => { const an = layout.annotations[b.i], sh = layout.shapes[b.s]; const el = gd.querySelector(`g.annotation[data-index="${b.i}"]`); const g = el && el.querySelector('.annotation-text-g'), bg = g && g.querySelector('rect.bg'); if (!an || !sh || !bg) return; const w = +bg.getAttribute('width'), h = +bg.getAttribute('height'); if (!(w > 0 && h > 0)) return; let c = at[b.i]; if (!c) { const r = g.getBoundingClientRect(); c = [((r.left + r.right) / 2 - g0.left) / z, ((r.top + r.bottom) / 2 - g0.top) / z]; } set(sh, 'path', boxPath(b.kind, c[0] - S.l, S.t + S.h - c[1], w, h, +an.textangle || 0)); });
+}
+
+/* ---------- fields, shared by the Annotate tab and the editor ---------- */
+const btn34 = (kind, i) => `<button type="button" class="button-ghost btn-sm" data-edit33="${kind}:${esc(String(i))}">✏️ Edit…</button>`;
+const swatch34 = (t, p, label, def) => { const v = getPath(t, p); return `<div class="field"><label class="opt34"><input type="checkbox" data-pon="${p}" data-def="${def}" ${v ? 'checked' : ''}> ${label}</label><input type="color" data-p="${p}" value="${toHex(v || def)}" ${v ? '' : 'disabled'} aria-label="${label}" style="width:100%;height:32px;padding:2px"></div>`; };
+function boxFields34(t, P) {
+    const o = getPath(t, P.slice(0, -1)) || {}; let h = fld(t, P + 'box', 'Shape around the text', { kind: 'select', opts: BOXES34 });
+    if (o.box) h += swatch34(t, P + 'bg', 'Fill', '#ffffff') + swatch34(t, P + 'edge', 'Own outline colour', toHex(o.color || '#000000')) + fld(t, P + 'edgeW', 'Outline width (px)', { kind: 'step', def: 1, min: 0, max: 12, step: 0.25 }) + fld(t, P + 'pad', 'Space inside (px)', { kind: 'step', def: 4, min: 0, max: 60, step: 1 });
+    return h;
+}
+const text34 = (t, P, col, def) => fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: `auto (${def})`, min: 4, max: 96, step: 1 }) + fld(t, P + col, 'Text colour', { kind: 'color' });
+const smallDef = t => Math.max(5, (+t.graph.fontSize || 14) - 2);
+function callFields34(t, i, own) { // own = the editor, which has its own boxes for text, size and colour
+    const P = `annot.callouts.${i}.`; const c = (t.annot.callouts || [])[i] || {}; let h = own ? '' : text34(t, P, 'color', smallDef(t));
+    h += fld(t, P + 'font', 'Font', { kind: 'select', opts: FONTS34 }) + boxFields34(t, P) + fld(t, P + 'head', 'Arrow tip', { kind: 'select', opts: HEADS34, def: 'arrow' }); if (c.head !== 'none') h += fld(t, P + 'headSize', 'Arrow size (×)', { kind: 'step', def: 1, min: 0.3, max: 8, step: 0.1, tip: '1 is the normal size, 2 is twice as large.' });
+    h += fld(t, P + 'width', 'Line width (px)', { kind: 'step', ph: 'auto', min: 0.25, max: 12, step: 0.25 }) + swatch34(t, P + 'line', 'Own arrow colour', toHex(c.color || '#000000')) + fld(t, P + 'x', 'Points at X') + fld(t, P + 'y', 'and Y'); if (own) h += fld(t, P + 'angle', 'Turn the text (°)', { kind: 'step', def: 0, min: -180, max: 180, step: 5 }) + fld(t, P + 'opacity', 'Opacity (0 to 1)', { kind: 'step', def: 1, min: 0, max: 1, step: 0.05 }); return h;
+}
+function labelFields34(t, i, own) {
+    const P = `annot.labels.${i}.`; let h = own ? '' : text34(t, P, 'color', +t.graph.fontSize || 14); h += fld(t, P + 'font', 'Font', { kind: 'select', opts: FONTS34 }) + boxFields34(t, P) + fld(t, P + 'angle', 'Turn the text (°)', { kind: 'step', def: 0, min: -180, max: 180, step: 5 }); if (own) h += fld(t, P + 'opacity', 'Opacity (0 to 1)', { kind: 'step', def: 1, min: 0, max: 1, step: 0.05 }) + fld(t, P + 'x', 'Position X', { tip: (t.annot.labels[i] || {}).ref === 'data' ? 'In values of the X axis.' : '0 is the left edge of the plot, 1 the right edge.' }) + fld(t, P + 'y', 'Position Y', { tip: (t.annot.labels[i] || {}).ref === 'data' ? 'In values of the Y axis.' : '0 is the bottom of the plot, 1 the top.' }); return h;
+}
+function refFields34(t, i, own) {
+    const r = t.annot.refs[i]; const n = multiYOn(t) ? nAxes(t) : 1; const P = `annot.refs.${i}.`; const band = /band/.test(r.kind), diag = r.kind === 'diag' || r.kind === 'dband'; let h = fld(t, P + 'kind', 'Type', { kind: 'select', opts: REF_KINDS, wide: 1 });
+    if (r.kind === 'h') h += fld(t, P + 'a', 'At Y ='); if (r.kind === 'v') h += fld(t, P + 'a', 'At X =', { tip: 'A number. On an axis with names: a name, or a position (1 = first, 1.5 = between the first two).' }); if (r.kind === 'hband' || r.kind === 'vband') h += fld(t, P + 'a', 'From', { ph: 'edge' }) + fld(t, P + 'b', 'To', { ph: 'edge' }); if (diag) h += fld(t, P + 'slope', 'Slope', { ph: '1' }) + fld(t, P + 'icept', 'Intercept b', { ph: '0' }); if (r.kind === 'dband') h += fld(t, P + 'tol', 'Width ±', { ph: '10' }) + fld(t, P + 'tolMode', 'in', { kind: 'select', opts: [['pct', '% of the line'], ['abs', 'units of Y']] });
+    h += (own ? '' : fld(t, P + 'label', 'Name')) + fld(t, P + 'color', band ? 'Band colour' : 'Line colour', { kind: 'color', def: band ? '#8a939c' : '#444444' }) + (band ? fld(t, P + 'alpha', 'Opacity', { ph: '0.18' }) : fld(t, P + 'dash', 'Line style', { kind: 'select', opts: DASHES, def: 'dash' }) + fld(t, P + 'width', 'Line width (px)', { kind: 'step', ph: 'auto', min: 0.25, max: 12, step: 0.25 })) + fld(t, P + 'lpos', 'Name is at the', { kind: 'select', opts: [['start', 'start'], ['middle', 'middle'], ['end', 'end']], def: 'end' });
+    if (!own) h += fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: `auto (${smallDef(t)})`, min: 4, max: 96, step: 1 }) + swatch34(t, P + 'lcolor', 'Own text colour', '#000000'); h += fld(t, P + 'font', 'Font', { kind: 'select', opts: FONTS34 }) + (n > 1 && r.kind !== 'v' && r.kind !== 'vband' ? fld(t, P + 'axis', 'Axis', { kind: 'select', num: 1, def: 1, opts: Array.from({ length: n }, (_, k) => [k + 1, 'Y' + (k + 1)]) }) : '');
+    return h;
+}
+const refChecks34 = (t, i) => `<div class="gb-row" style="grid-template-columns:1fr 1fr">${fld(t, `annot.refs.${i}.showLabel`, 'Write the name', { kind: 'check', def: true })}${fld(t, `annot.refs.${i}.legend`, 'In the legend', { kind: 'check' })}</div>`;
+function drawFields34(t, i) {
+    const P = `annot.draw.${i}.`; const d = t.annot.draw[i] || {}; const boxy = ['rect', 'round', 'ellipse'].includes(d.kind); let h = fld(t, P + 'kind', 'Shape', { kind: 'select', opts: DRAW_KINDS.filter(k => k[0] !== 'text') }) + fld(t, P + 'color', boxy ? 'Outline colour' : 'Line colour', { kind: 'color' }) + fld(t, P + 'width', 'Line width (px)', { kind: 'step', ph: 'auto', min: 0.25, max: 24, step: 0.25 }) + fld(t, P + 'dash', 'Line style', { kind: 'select', opts: DASHES });
+    if (isArrow(d)) h += fld(t, P + 'head', 'Arrow size (×)', { kind: 'step', def: 1, min: 0.3, max: 8, step: 0.1, tip: '1 is the normal size, 2 is twice as large.' }); if (boxy) h += swatch34(t, P + 'fill', 'Fill', '#ffd54f') + (d.fill ? fld(t, P + 'alpha', 'Fill opacity (0 to 1)', { kind: 'step', def: 0.2, min: 0, max: 1, step: 0.05 }) : '');
+    return h + fld(t, P + 'opacity', 'Opacity (0 to 1)', { kind: 'step', def: 1, min: 0, max: 1, step: 0.05 }) + fld(t, P + 'layer', 'Drawn', { kind: 'select', opts: [['above', 'In front of the data'], ['below', 'Behind the data']] });
+}
+function bkEnds34(t) { // the groups a bracket of your own can join
+    if (nRows(t) > 300) return []; if (t.type === 'grouped' || t.type === 'xy') { const o = []; groupedCells(t).labels.forEach((l, r) => t.datasets.forEach((d, ds) => o.push([`${r}:${ds}`, `${l} – ${dsName(t, ds)}`]))); return o; } return t.datasets.map((d, i) => [String(i), dsName(t, i)]);
+}
+const customOf = key => { const m = /^u(\d+)$/.exec(key || ''); return m ? +m[1] : -1; };
+function dropCustom(t, i) { // the brackets after it move up one place, with their styles and positions
+    const a = t.annot; a.custom.splice(i, 1); ['bkStyle', 'bracketY', 'textPos', 'textOverride', 'hidden'].forEach(k => { if (!isObj(a[k])) return; const n = {}; Object.keys(a[k]).forEach(q => { const j = customOf(q); if (j < 0) n[q] = a[k][q]; else if (j !== i) n['u' + (j > i ? j - 1 : j)] = a[k][q]; }); a[k] = n; });
+}
+function moreFields34(t, tg) { // everything except the text itself, its size and its colour
+    const grid = h => `<div class="grid-2">${h}</div>`; const names = () => `<div class="gb-head">All names on this graph</div>` + grid(fld(t, 'graph.xTick', 'Text size on the X axis (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }) + fld(t, 'graph.lg.size', 'Text size in the legend (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) }) + fld(t, 'graph.tickAngle', 'Turn the names (°)', { kind: 'step', def: 0, min: -90, max: 90, step: 15 }));
+    switch (tg.kind) {
+        case 'title': case 'xTitle': case 'yTitle': case 'yAx': return grid(fld(t, `graph.lblStyle.${LE_TITLE_KEY(tg)}.font`, 'Font', { kind: 'select', opts: FONTS34 }));
+        case 'call': return grid(callFields34(t, tg.i, true));
+        case 'label': return grid(labelFields34(t, tg.i, true));
+        case 'ref': return t.annot.refs[tg.i] ? grid(refFields34(t, tg.i, true)) + refChecks34(t, tg.i) : '';
+        case 'draw': return grid(drawFields34(t, tg.i));
+        case 'bracket': { const P = `annot.bkStyle.${tg.key}.`, i = customOf(tg.key); const E = i >= 0 ? bkEnds34(t) : []; return grid((E.length ? fld(t, `annot.custom.${i}.a`, 'From', { kind: 'select', opts: E }) + fld(t, `annot.custom.${i}.b`, 'To', { kind: 'select', opts: E }) : '') + fld(t, P + 'font', 'Font', { kind: 'select', opts: FONTS34 }) + fld(t, P + 'lw', 'Line width (px)', { kind: 'step', ph: `auto (${t.annot.lineWidth})`, min: 0.25, max: 12, step: 0.25 })) + '<div class="gb-head">All brackets on this graph</div>' + grid(fld(t, 'annot.fontSize', 'Text size', { kind: 'step', min: 6, max: 40, step: 1 }) + fld(t, 'annot.lineWidth', 'Line width', { kind: 'step', min: 0.5, max: 6, step: 0.1 })); }
+        case 'ds': case 'cat': return names();
+        case 'val': { const P = 'graph.valLbl.'; return grid(fld(t, P + 'pos', 'Where', { kind: 'select', opts: [['end', 'Inside, at the top'], ['mid', 'Inside, in the middle'], ['base', 'Inside, at the base'], ['above', 'Above the bar']] }) + fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: `auto (${smallDef(t)})`, min: 4, max: 48, step: 1 }) + swatch34(t, P + 'color', 'Own colour', '#000000') + fld(t, P + 'fmt', 'Number format', { kind: 'select', opts: NUM_FORMATS }) + fld(t, P + 'dec', 'Decimals', { ph: 'auto' }) + fld(t, P + 'suf', 'Text after', { ph: 'e.g. %' })) + fld(t, P + 'turn', 'Turn the text when a bar is narrow', { kind: 'check' }); }
+        case 'vl': return grid(fld(t, 'graph.vol.lblSize', 'Text size of all names (px)', { kind: 'step', min: 4, max: 48, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) }));
+        case 'volg': return grid(fld(t, 'graph.vol.c' + tg.k, 'Colour of the points', { kind: 'color' }) + fld(t, 'graph.pointShape', 'Point shape', { kind: 'select', opts: SYMS33 }) + fld(t, 'graph.pointSize', 'Point size (px)', { kind: 'step', min: 1, max: 40, step: 1 }) + fld(t, 'graph.lg.size', 'Legend text size (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }));
+        case 'legend': { const P = 'graph.lg.'; return grid(fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }) + fld(t, P + 'cols', 'Columns', { kind: 'step', ph: 'auto', min: 1, max: 12, step: 1 }) + fld(t, P + 'gap', 'Space between entries (px)', { kind: 'step', ph: 'auto', min: 0, max: 60, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) })) + `<div class="gb-row" style="grid-template-columns:1fr 1fr 1fr">${fld(t, P + 'box', 'Border', { kind: 'check' })}${fld(t, P + 'fill', 'White fill', { kind: 'check' })}${fld(t, P + 'reverse', 'Reverse', { kind: 'check' })}</div>`; }
+        case 'legi': { const P = `graph.lg.items.${tg.i}.`; const q = getPath(t, P.slice(0, -1)) || {}; return grid(fld(t, P + 'kind', 'Key', { kind: 'select', opts: [['line', 'Line'], ['marker', 'Point'], ['both', 'Line and point'], ['box', 'Filled box']] }) + fld(t, P + 'color', 'Colour', { kind: 'color' }) + (q.kind === 'marker' || q.kind === 'both' ? fld(t, P + 'symbol', 'Shape', { kind: 'select', opts: SYMS33 }) + fld(t, P + 'size', 'Point size (px)', { kind: 'step', ph: 'auto', min: 1, max: 40, step: 1 }) : '') + (q.kind === 'marker' || q.kind === 'box' ? '' : fld(t, P + 'dash', 'Line style', { kind: 'select', opts: DASHES }) + fld(t, P + 'width', 'Line width (px)', { kind: 'step', ph: 'auto', min: 0.25, max: 12, step: 0.25 }))); }
+    }
+    return '';
+}
+function writeField34(t, el) { // one field -> the table; false when the value cannot be used yet
+    if (el.dataset.pon) { setPath(t, el.dataset.pon, el.checked ? el.dataset.def : undefined); return true; } const p = el.dataset.p; if (!p) return false; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.dataset.num && v !== '') { const n = num33(v); if (!Number.isFinite(n)) return false; v = n; if (el.type === 'number') { if (el.min !== '' && n < +el.min) return false; if (el.max !== '' && n > +el.max) v = +el.max; } } setPath(t, p, v); return true;
+}
+const ITEM_LISTS = { call: 'callouts', label: 'labels', ref: 'refs', draw: 'draw' };
+function labelBox34(t) {
+    const L = t.annot.labels || []; return box33('lbl', 'Text labels', 'Text anywhere on the graph. Drag it with ✏️ Edit labels, or type its position in the editor.', L.map((l, i) => item34(t, 'label', i, plainText(richShorthand(l.text)), fld(t, `annot.labels.${i}.text`, 'Text') + `<div class="grid-2">${labelFields34(t, i)}</div>`)).join('') || '<div class="muted" style="font-size:12px">No text labels yet. Type one below, or use the T Text tool above.</div>', true);
+}
+const item34 = (t, kind, i, name, body, extra) => { const id = `${kind}-${i}`; return `<details class="it33 b34" data-b33="${id}" ${(UI33.open[id] ?? (t.annot[ITEM_LISTS[kind]].length < 3)) ? 'open' : ''}><summary>${i + 1} · ${esc(name.trim() || 'no text')}</summary>${body}<div class="btns34">${btn34(kind, i)}${extra || ''}<button type="button" class="button-danger btn-sm" data-del33="annot.${ITEM_LISTS[kind]}.${i}">✕ Remove</button></div></details>`; };
+
+/* ---------- the editor: live on the graph ---------- */
+const VOLG34 = { Ns: 'Not significant', Down: 'Down', Up: 'Up' };
+const leShort = s => { s = plainText(richShorthand(s || '')).trim(); return s.length > 26 ? s.slice(0, 25) + '…' : s; };
+function leName(t, tg) {
+    const a = t.annot; switch (tg.kind) { case 'draw': { const d = (a.draw || [])[tg.i] || {}; return ((DRAW_KINDS.find(k => k[0] === d.kind) || [0, 'Drawing'])[1]).replace(/^\S+ /, ''); } case 'call': return `Callout “${leShort(((a.callouts || [])[tg.i] || {}).text)}”`; case 'label': return `Text “${leShort(((a.labels || [])[tg.i] || {}).text)}”`; case 'ref': { const r = (a.refs || [])[tg.i] || {}; return (REF_KINDS.find(k => k[0] === r.kind) || [0, 'Reference line'])[1].replace(/ \(.*/, '') + (r.label ? ` “${leShort(r.label)}”` : ''); } case 'bracket': return 'Bracket'; case 'val': return 'Values on bars'; case 'vl': return `Name “${leShort(tg.name)}”`; case 'legend': return 'Legend'; case 'legi': return 'Legend entry'; case 'cat': return 'Category name'; } return '';
+}
+function leMoreRender(t, tg) { const h = moreFields34(t, tg); $('leMore').innerHTML = h; $('leMore').style.display = h ? '' : 'none'; }
+function leLive() { // show the change on the graph while the editor is open
+    const t = active(); if (!t || !LE.snap || LE.tid !== t.id) return; leWrite(t, LE.target, false); clearTimeout(LE._t); LE._t = setTimeout(() => { if (LE.snap && active() === t) renderGraph(t, state.result); }, 70);
+}
+function leWrite(t, tg, final) { // text, size and colour from the editor -> the table
+    const g = t.graph, a = t.annot; const txt = leInput().value.trim(); const sz = parseFloat($('leSize').value); const col = $('leColorOn').checked ? $('leColor').value : ''; const style = {}; if (Stats.isNum(sz) && sz > 0) style.size = Math.max(4, Math.min(96, sz)); if (col) style.color = col; if (LE.posOn) lePosApply(t, tg);
+    const put = (o, ck = 'color') => { delete o.size; delete o[ck]; if (style.size) o.size = style.size; if (style.color) o[ck] = style.color; return o; }; const own = k => { g.lblStyle = Object.assign({}, g.lblStyle, { [k]: put(Object.assign({}, lblStyle(g, k))) }); };
+    if (tg.kind === 'title') { g.title = txt; own('title'); }
+    else if (tg.kind === 'xTitle' || tg.kind === 'yTitle') { g[tg.kind] = txt === (tg.auto || '') && !LE.own ? '' : txt; own(tg.kind === 'xTitle' ? 'x' : 'y'); }
+    else if (tg.kind === 'yAx') { g.yAxes = g.yAxes || {}; g.yAxes[tg.k] = Object.assign({}, g.yAxes[tg.k], { title: txt === autoYTitle(t, tg.k) ? '' : txt }); own('y' + tg.k); }
+    else if (tg.kind === 'ds') { const d = t.datasets[tg.ds]; if (d && txt) { const plain = plainText(txt).trim() || d.name; d.name = plain; if (txt !== plain) d.gname = txt; else delete d.gname; } }
+    else if (tg.kind === 'cat') { if (txt) { const L = t.type === 'xy' ? t.x : t.rowTitles; (LE.rows || []).forEach(r => { L[r] = txt; }); if (g.order === 'custom' && typeof LE.order === 'string') g.orderList = LE.order.split(/(\s*[;\n]\s*)/).map(s => s.trim() === LE.info.text ? txt : s).join(''); } }
+    else if (tg.kind === 'bracket') { const i = customOf(tg.key); if (i >= 0) { if (a.custom[i]) a.custom[i].text = txt || '*'; } else if (txt && txt !== tg.auto) a.textOverride[tg.key] = txt; else delete a.textOverride[tg.key]; const s = put(Object.assign({}, (a.bkStyle || {})[tg.key])); a.bkStyle = Object.assign({}, a.bkStyle); if (Object.keys(s).length) a.bkStyle[tg.key] = s; else delete a.bkStyle[tg.key]; }
+    else if (tg.kind === 'call') { const l = a.callouts[tg.i]; if (l) { l.text = txt; put(l); } }
+    else if (tg.kind === 'ref') { const l = a.refs[tg.i]; if (l) { l.label = txt; put(l, 'lcolor'); } }
+    else if (tg.kind === 'label') { const l = a.labels[tg.i]; if (l) { if (!txt && final) a.labels.splice(tg.i, 1); else { l.text = txt; put(l); } } }
+    else if (tg.kind === 'volg') { const V = volOpts(t); if (txt && txt !== VOLG34[tg.k]) V['n' + tg.k] = txt; else delete V['n' + tg.k]; }
+    else if (tg.kind === 'legend') setPath(t, 'graph.lg.title', txt || undefined);
+    else if (tg.kind === 'legi') { const q = ((g.lg || {}).items || [])[tg.i]; if (q && txt) q.text = txt; }
+}
+function leCancel() { const t = active(), s = LE.snap; LE.snap = null; clearTimeout(LE._t); if (!t || LE.tid !== t.id || snap(t) === s) return; restoreSnap(t, s); leRefresh(t, false); }
+function leEnd(t) { LE.snap = null; clearTimeout(LE._t); closeModal('lblEditModal'); LE.target = null; }
+function catRows34(t, label) { const L = t.type === 'xy' ? t.x : null; const out = []; for (let r = 0; r < nRows(t); r++) { if (L ? (String(L[r] ?? '').trim() || `Row ${r + 1}`) === label : rowLabel(t, r) === label) out.push(r); } return out; }
+function catAt34(t, tick) { // the category behind a tick label
+    const lp = state.lastPlot || {}, el = $('plot'); const xa = el.layout && el.layout.xaxis; if (!lp.cat || !xa || !xa.tickvals) return null; const ticks = [...el.querySelectorAll('.xtick')].filter(n => n.tagName === tick.tagName); const tv = xa.tickvals[ticks.indexOf(tick)]; if (tv == null) return null; const i = lp.inv && lp.inv.x ? Math.round(lp.inv.x(tv)) : Math.round(tv); if (t.type === 'xy' && !xyIsCat(t)) return null; const T = effTable(t); const label = groupedCells(T).labels[i]; return label != null && catRows34(t, label).length ? { kind: 'cat', label } : null;
+}
+
+/* ---------- pointing at things on the graph ---------- */
+function strokeHit(p, x, y, tol, fill) {
+    if (!p || !p.getScreenCTM || !p.isPointInStroke) return false; const m = p.getScreenCTM(); if (!m) return false; let q; try { q = new DOMPoint(x, y).matrixTransform(m.inverse()); } catch (e) { return false; } if (fill) return p.isPointInFill(q); const z = Math.hypot(m.a, m.b) || 1; const s = p.style, w = s.strokeWidth, d = s.strokeDasharray; const own = parseFloat(getComputedStyle(p).strokeWidth) || 0; s.strokeDasharray = 'none'; s.strokeWidth = Math.max(own, 2 * tol / z) + 'px'; try { return p.isPointInStroke(q); } finally { s.strokeWidth = w; s.strokeDasharray = d; }
+}
+const shapeNodes = i => [...$('plot').querySelectorAll(`.shapelayer path[data-index="${i}"]`)];
+function traceNodes34(i) { return [...$('plot').querySelectorAll('.scatterlayer .trace')].filter(n => { const d = n.__data__; const tr = d && (d[0] && d[0].trace || d.trace); return tr && tr.index === i; }).flatMap(n => [...n.querySelectorAll('path.js-line, path.js-fill')]); }
+function annTarget(info, el) { if (!info) return null; if (info.lbl != null) return { kind: 'label', i: info.lbl }; if (info.call != null) return { kind: 'call', i: info.call }; if (info.ref != null) return { kind: 'ref', i: info.ref }; if (info.vl != null) return { kind: 'vl', name: info.vl }; if (info.val) return { kind: 'val' }; if (info.bk) return { kind: 'bracket', key: info.bk, auto: bkAuto(info.bk) }; return null; }
+function bkAuto(key) { const c = ((state.result && state.result.comparisons) || []).find(q => q.key === key); const t = active(); return c && t ? bracketLabel(c.p, t.annot.style) : ''; }
+function nodesOf34(tg) { // what is drawn for a target
+    const lp = state.lastPlot || {}, el = $('plot'); const same = q => q && (tg.kind === 'draw' && q.dr === tg.i || tg.kind === 'ref' && q.ref === tg.i || tg.kind === 'bracket' && q.bk === tg.key || tg.kind === 'call' && q.call === tg.i || tg.kind === 'label' && q.lbl === tg.i || tg.kind === 'val' && q.val || tg.kind === 'vl' && q.vl === tg.name); const out = [];
+    (lp.shapeInfo || []).forEach((q, i) => { if (same(q)) out.push(...shapeNodes(i)); }); (lp.traceRef || []).forEach((r, i) => { if (r != null && tg.kind === 'ref' && r === tg.i) out.push(...traceNodes34(i)); }); (lp.annIndex || []).forEach((q, i) => { if (same(q)) out.push(...el.querySelectorAll(`g.annotation[data-index="${i}"]`)); });
+    if (tg.kind === 'legend') out.push(...el.querySelectorAll('g.legend')); return out;
+}
+function lePick(x, y, target) { // -> {tg, drag} for the element under the mouse, or null when it is data, a title or an axis
+    const el = $('plot'), t = active(), lp = state.lastPlot; if (!t || !lp || !el._fullLayout || !target || !target.closest || !el.contains(target) || target.closest('.modebar')) return null; const S = surface33(); const p = S.at({ clientX: x, clientY: y }); const L = t.annot.draw || [];
+    const h = S.hit(p); if (h && h.h >= 0) return { tg: { kind: 'draw', i: h.i }, drag: true };
+    const ann = target.closest('g.annotation'); if (ann && target.closest('.annotation-text-g')) { const tg = annTarget(lp.annIndex[+ann.getAttribute('data-index')]); return tg ? { tg } : null; }
+    if (target.closest('g.legend, .gtitle, .g-gtitle, .g-xtitle, .g-ytitle, .g-y2title, .g-y3title, .g-y4title')) return null;
+    const hd = target.closest('.nsewdrag') && (el._hoverdata || [])[0]; const own = hd && hd.data && (hd.data.meta || hd.data.legendgroup); if (own && hd.data.type === 'scatter' && /markers/.test(hd.data.mode || '') && hd.xaxis && hd.yaxis) { const z = zoomOf(el), r = el.getBoundingClientRect(); const d = Math.hypot(r.left + (hd.xaxis._offset + hd.xaxis.d2p(hd.x)) * z - x, r.top + (hd.yaxis._offset + hd.yaxis.d2p(hd.y)) * z - y); if (d < Math.max(5, (+t.graph.pointSize || 7) / 2 * z + 1)) return null; }
+    if (h && (!h.deep || L[h.i].layer !== 'below' || !own)) return { tg: { kind: 'draw', i: h.i }, drag: true };
+    for (let i = 0; i < lp.annIndex.length; i++) { const q = lp.annIndex[i]; if (q && q.call != null) { const a = el.querySelector(`g.annotation[data-index="${i}"] .annotation-arrow-g`); if (a && [...a.querySelectorAll('path')].some(n => strokeHit(n, x, y, 5))) return { tg: { kind: 'call', i: q.call } }; } }
+    const info = lp.shapeInfo || []; const line = k => info.findIndex((q, i) => q && q[k] != null && shapeNodes(i).some(n => strokeHit(n, x, y, 5))); const b = line('bk'); if (b >= 0) return { tg: annTarget(info[b]) }; const r = line('ref'); if (r >= 0) return { tg: { kind: 'ref', i: info[r].ref } };
+    const refs = lp.traceRef || []; for (let i = 0; i < refs.length; i++) if (refs[i] != null && traceNodes34(i).some(n => strokeHit(n, x, y, 5))) return { tg: { kind: 'ref', i: refs[i] } };
+    if (own) return null; const f = info.findIndex((q, i) => q && q.ref != null && q.band && shapeNodes(i).some(n => strokeHit(n, x, y, 0, true))); if (f >= 0) return { tg: { kind: 'ref', i: info[f].ref } };
+    for (let i = 0; i < refs.length; i++) if (refs[i] != null && /band/.test(((t.annot.refs || [])[refs[i]] || {}).kind) && traceNodes34(i).some(n => strokeHit(n, x, y, 0, true))) return { tg: { kind: 'ref', i: refs[i] } };
+    return null;
+}
+function leHot(tg) { const key = tg ? JSON.stringify(tg) : ''; if (key && key === LE.hot && $('plot').querySelector('.le-hot')) return; LE.hot = key; $('plot').querySelectorAll('.le-hot').forEach(n => n.classList.remove('le-hot')); if (tg) nodesOf34(tg).forEach(n => n.classList.add('le-hot')); }
+function leChip(e, h) { const c = $('leChip'); if (!h) { c.style.display = 'none'; return; } const w = $('chartWrap').getBoundingClientRect(); c.textContent = `${leName(active(), h.tg)}: click to edit${h.drag || ['label', 'call', 'vl', 'bracket'].includes(h.tg.kind) ? ', drag to move' : ''}`; c.style.display = 'block'; c.style.left = Math.max(4, Math.min(w.width - c.offsetWidth - 6, e.clientX - w.left + 14)) + 'px'; c.style.top = Math.max(4, Math.min(w.height - c.offsetHeight - 6, e.clientY - w.top + 18)) + 'px'; }
+function leAfterDraw() { LE.hot = ''; leHot(LE.snap && LE.target ? LE.target : null); }
+function initPick34() {
+    const wrap = $('chartWrap'); if (!wrap || wrap._pk) return; wrap._pk = true; let raf = 0, down = null; const off = () => { leHot(LE.snap ? LE.target : null); leChip(null, null); $('plot').classList.remove('le-mv', 'le-pt'); };
+    wrap.addEventListener('pointermove', e => { if (!state.editLabels || e.buttons) { if ($('leChip').style.display !== 'none') off(); return; } if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (!state.editLabels) return off(); const h = lePick(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY)); if (!h) return off(); leHot(h.tg); leChip(e, h); $('plot').classList.toggle('le-mv', !!h.drag); $('plot').classList.add('le-pt'); }); });
+    wrap.addEventListener('pointerleave', off);
+    window.addEventListener('pointerdown', e => { down = null; if (!state.editLabels || e.button || !$('plot').contains(e.target)) return; $('plot')._downAt = [e.clientX, e.clientY]; const h = lePick(e.clientX, e.clientY, e.target); if (!h) return; if (h.drag) { off(); surface33().down(e); $('plot')._picked = Date.now(); return; } down = { x: e.clientX, y: e.clientY, tg: h.tg }; }, true);
+    window.addEventListener('pointerup', e => { const d = down; down = null; if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return; leOpenPicked(d.tg); }, true);
+    const m = $('leMore'); const ch = e => { const el = e.target, t = active(); if (!t || !LE.snap) return; const typed = /^(text|number|color)$/.test(el.type) || el.tagName === 'TEXTAREA'; if ((e.type === 'input') !== typed) return; if (!writeField34(t, el)) return; leLive(); if (!typed) { const p = el.dataset.p || el.dataset.pon; leMoreRender(t, LE.target); const n = m.querySelector(`[data-p="${p}"]:not([disabled]), [data-pon="${p}"]`); if (n) n.focus({ preventScroll: true }); } }; m.addEventListener('input', ch); m.addEventListener('change', ch); m.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); leApply(); } });
+}
+function leOpenPicked(tg) { $('plot')._picked = $('plot')._leTrace = Date.now(); leChip(null, null); setTimeout(() => openLabelEditor(tg), 0); }
+const lePicked = () => Date.now() - ($('plot')._picked || 0) < 450;
+document.addEventListener('DOMContentLoaded', () => setTimeout(initPick34, 0));
+if (document.readyState !== 'loading') setTimeout(initPick34, 0);
+function lePlacePanel(tg) { // the editor moves to the left when it would cover what is being edited
+    const m = $('lblEditModal'), c = m.querySelector('.modal-content'); m.classList.remove('to-left'); const n = nodesOf34(tg); if (!n.length || getComputedStyle(m).justifyContent !== 'flex-end') return; const p = c.getBoundingClientRect(); const R = n.map(e => e.getBoundingClientRect()).filter(r => r.width || r.height); if (!R.length) return; const x0 = Math.min(...R.map(r => r.left)), x1 = Math.max(...R.map(r => r.right)); if (x1 > p.left && (x0 + x1) / 2 > p.left - 60 && x0 > p.width + 40) m.classList.add('to-left');
 }
 </script>
 </body>

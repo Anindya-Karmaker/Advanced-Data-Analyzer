@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.3
+# Advanced Data Analyzer (ADA) v3.4
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -37,10 +37,20 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** now includes the graph | ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped |
 | ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits |
 | ![Drawing tools](screenshots/24-drawing-tools.png) **Drawing tools**, a callout, the identity line and a ±10% band | ![Figure in print size](screenshots/25-print-size-figure.png) **Figure in print size**: panels in line, with a drawing on a gel picture |
-| ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings | |
+| ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings | ![Edit any label](screenshots/27-edit-any-label.png) **✏️ Edit labels**: a callout with its text, font, shape and arrow settings |
+| ![Annotate settings](screenshots/28-annotate-settings.png) **Annotate tab** with the same settings for every label | |
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
+
+### What's new in v3.4
+
+- **✏️ Edit labels reaches everything**: point at any part of the graph and it lights up with its name, click to edit it, drag to move it. This now includes text labels, callouts and their arrows, drawings, bracket lines, reference lines and bands, values on bars, category names and the legend.
+- **Labels and callouts**: text, font, size, colour, angle, opacity, and a shape around the text (rectangle, rounded box or ellipse) with its own fill and outline. Callouts also have a choice of arrow tips, arrow size, line width and arrow colour.
+- **Drawings**: the shape can be changed afterwards, with arrow size, fill and opacity.
+- **Brackets**: each one can have its own text, size, font, colour and line width. Brackets you added yourself can be edited and deleted on the graph.
+- **Live editor**: changes show on the graph while you type. Apply, or a click outside the editor, keeps them; Cancel or Esc puts everything back; Undo takes the whole edit back in one step.
+- **Annotate tab**: the same settings for every label, callout, line and drawing, and a style for the next text you add. The list of comparisons, which was not visible in v3.3, is back, with an edit button for each bracket.
 
 ### What's new in v3.3
 
@@ -189,14 +199,14 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 Please cite the all-versions DOI together with the version number you used. It always leads to the latest release.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.3) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.4) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.3},
+  version      = {3.4},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25439543},
