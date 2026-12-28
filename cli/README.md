@@ -48,7 +48,7 @@ Either a project or figure session saved by the program, or a **spec**: a short 
 
 ```json
 {
-  "ada": 3.4, "type": "xy",
+  "ada": 3.5, "type": "xy",
   "size": { "width": 58, "height": 45, "unit": "mm", "dpi": 600 },
   "font": { "family": "Arial", "size": 7.5, "ticks": 6 },
   "x": { "title": "Tokens", "scale": "log", "ticks": [250, 500, 1000], "labels": ["250", "500", "1k"] },
@@ -69,7 +69,7 @@ Either a project or figure session saved by the program, or a **spec**: a short 
 - **`labels`**: `text`, `x`, `y`, `ref` (`data` or `paper`, where paper runs from 0 to 1), `anchor`, `angle`, `size`, `color`, `font`, `opacity`, and a shape around the text: `box` (`rect`, `round`, `ellipse`) with `bg` (fill), `edge` (outline colour), `edgeW` and `pad`.
 - **`callouts`**: `text`, `x`, `y`, and `ax`, `ay` for the distance of the text from the point in pixels (1/96 inch). The arrow: `head` (`arrow`, `wide`, `swept`, `open`, `dot`, `square`, `none`), `headSize`, `width`, `line` (its colour). The text takes the same settings as `labels`.
 - **`draw`**: `kind` (`arrow`, `darrow`, `line`, `rect`, `round`, `ellipse`), `x0`, `y0`, `x1`, `y1` from 0 to 1, or in axis values with `"ref": "data"`; `color`, `width`, `dash`, `fill`, `alpha` (of the fill), `opacity`, `head` (arrow size), `layer`.
-- **`legend`**: a place (`auto`, `right`, `top`, `bottom`, `inside`, `tr`, `bl`, `br`, `none`), or a group with `place`, `x`, `y`, `columns`, `title`, `box`, `reverse`, `only`, `size`, `items` (your own entries: `text`, `kind` `line`, `marker`, `both` or `box`, `color`, `dash`, `symbol`).
+- **`legend`**: a place (`auto`, `left`, `right`, `top`, `bottom`, `inside`, `tr`, `bl`, `br`, `none`), or a group with `place`, `x`, `y`, `columns`, `title`, `box`, `reverse`, `only`, `size`, `items` (your own entries: `text`, `kind` `line`, `marker`, `both` or `box`, `color`, `dash`, `symbol`).
 - **`values`**: `true`, or a group with `pos` (`end`, `mid`, `base`, `above`), `fmt`, `dec`, `suf`, `size`, `color`.
 - **Whole graph**: `title`, `errorBars` (`sd`, `sem`, `ci`, `range`, `none`), `center`, `points`, `barWidth`, `fillOpacity`, `palette` (`okabe`, `teal`, `classic`, `vivid`, `pastel`, `gray`), `frame`, `gaps`, `lineOrder` (`x` or `row`), `lineWidth`, `pointSize`, `avoidOverlap`, `analysis` and `brackets` (`true` runs the default test and draws its brackets).
 
