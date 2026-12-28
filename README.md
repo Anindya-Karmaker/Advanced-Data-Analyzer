@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.4
+# Advanced Data Analyzer (ADA) v3.5
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -42,6 +42,15 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
+
+### What's new in v3.5
+
+- **Connected points and the fitted curve** can be shown at the same time.
+- **Axes meet at zero**: graphs that start at zero have 0,0 exactly in the corner where the axes meet. A checkbox in the Graph tab, on by default, turns this off.
+- **Legend**: left, right, top, bottom or inside, in the Graph tab and in the legend editor. Choosing a place also works after the legend was edited or moved by hand, and a moved legend stays where you drop it.
+- **X label angle**: type any angle from -90 to 90.
+- **Logarithmic Y axis** applies to all Y axes, and each axis can be switched back to linear in its own settings.
+- **PowerPoint export matches the graph**: filled areas, heatmaps and their colour bars, exact dash lengths, arrows, underlined, struck-through and mixed text, and lines cut at the axis limits. With a print size, the slide has that size.
 
 ### What's new in v3.4
 
@@ -193,20 +202,22 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
 
 - **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
+- **Version 3.4.0:** [10.5281/zenodo.25728582](https://doi.org/10.5281/zenodo.25728582)
+- **Version 3.3.0:** [10.5281/zenodo.25619658](https://doi.org/10.5281/zenodo.25619658)
 - **Version 3.2.0:** [10.5281/zenodo.25577809](https://doi.org/10.5281/zenodo.25577809)
 - **Version 3.1.0:** [10.5281/zenodo.25501531](https://doi.org/10.5281/zenodo.25501531)
 
 Please cite the all-versions DOI together with the version number you used. It always leads to the latest release.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.4) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.5) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.4},
+  version      = {3.5},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25439543},

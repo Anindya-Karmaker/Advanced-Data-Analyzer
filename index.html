@@ -35,7 +35,7 @@
       "url": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/",
       "image": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
       "screenshot": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
-      "softwareVersion": "3.4",
+      "softwareVersion": "3.5",
       "identifier": "https://doi.org/10.5281/zenodo.25439543",
       "codeRepository": "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer",
       "sameAs": ["https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer", "https://doi.org/10.5281/zenodo.25439543"],
@@ -1181,7 +1181,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         .more34 { margin-top: 10px; } .more34 .field { margin: 0; } .more34 .grid-2 { align-items: end; margin-bottom: 8px; } .more34 .gb-head { margin: 10px 0 6px; } .opt34 { display: flex; align-items: center; gap: 5px; } .opt34 input { width: auto; margin: 0; } input[type="color"]:disabled { opacity: .35; }
         #lblEditModal .button-group { position: sticky; bottom: calc(-1 * clamp(16px, 2.4vw, 28px)); background: var(--card, #fff); padding: 10px 0; margin-bottom: -10px; z-index: 2; } #lblEditModal .button-group button { width: auto; flex: 1 1 auto; margin: 0; }
         .b34 > summary { cursor: pointer; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .b34[open] > summary { margin-bottom: 6px; } .b34 .grid-2 { align-items: end; } .btns34 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .btns34 button { width: auto; margin: 0; }
-        .tab-content > * { flex-shrink: 0; }
+        .tab-content > * { flex-shrink: 0; } .na35 { display: none !important; }
         .tab-content .h33 button + button { margin-top: 0; }
         .label-item.l34 { grid-template-columns: minmax(0, 1fr) auto auto; } .bk34 { width: auto; margin: 0; padding: 0 4px; background: none; border: 0; font-size: 12px; line-height: 1.4; box-shadow: none; min-height: 0; }
         .chart-toolbar .tb-btn.active:not(#snapBtn):hover:not(:disabled) { background: var(--accent); color: #fff; filter: brightness(.94); }
@@ -1194,7 +1194,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
     <div class="container">
         <div class="app-header">
             <div class="header">
-                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.4</span></h1>
+                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.5</span></h1>
                 <h2 style="display:none;">Free scientific graphing and statistics in the browser: data tables, t tests, ANOVA, nonlinear regression, survival curves and publication-quality graphs.</h2>
                 <p class="app-subtitle">Free data tables, statistics and publication-ready graphs – right in your browser.</p>
             </div>
@@ -1380,8 +1380,9 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <div class="field" data-types="xy survival volcano grouped column" data-gtypes="ecdf xy xybar xystack xyarea xystep km kmfrac kmdeath volcano ma phist gvolcano gma gpca"><label>X min</label><input type="text" data-g="xMin" placeholder="auto"></div>
                         <div class="field" data-types="xy survival volcano grouped column" data-gtypes="ecdf xy xybar xystack xyarea xystep km kmfrac kmdeath volcano ma phist gvolcano gma gpca"><label>X max</label><input type="text" data-g="xMax" placeholder="auto"></div>
                     </div>
-                    <label class="check-line" data-tip="Use when values span several orders of magnitude (all values must be positive)."><input type="checkbox" data-g="yLog"> Logarithmic Y axis</label>
+                    <label class="check-line" data-tip="Use when values span several orders of magnitude (all values must be positive)."><input type="checkbox" data-g="yLog"> Logarithmic Y axis<span class="all-y"></span></label>
                     <label class="check-line" data-types="xy column" data-gtypes="ecdf xy xyarea xystep"><input type="checkbox" data-g="xLog"> Logarithmic X axis</label>
+                    <label class="check-line" data-tip="When the data start at or near zero, both axes begin exactly at 0, so that 0,0 is the corner where the axes meet. Untick to leave a small gap below zero. A minimum that you type, negative values and log axes are not affected."><input type="checkbox" data-g="start0"> Axes meet at zero (0,0 in the corner)</label>
                     <button class="button-ghost btn-sm" id="resetPosBtn" style="margin:2px 0 8px" data-tip="Puts the title, axis titles, legend and significance labels back to their automatic positions. To move them, turn on ✏️ Edit labels and drag.">↺ Reset label positions</button>
                     <label class="check-line"><input type="checkbox" data-g="frame"> Frame (box around plot)</label>
                     <div class="grid-box">
@@ -1403,8 +1404,8 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <div class="h33" id="cat33"></div>
                     <div class="grid-box" id="yAxesBox" style="margin-top:8px"></div>
                     <div class="grid-2" style="margin-top:6px">
-                        <div class="field"><label>X label angle</label><select data-g="tickAngle"><option value="0">Auto / 0°</option><option value="-30">30°</option><option value="-45">45°</option><option value="-90">90°</option></select></div>
-                        <div class="field"><label>Legend</label><select data-g="legend"><option value="auto">Auto</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="inside">Inside, top left</option><option value="tr">Inside, top right</option><option value="bl">Inside, bottom left</option><option value="br">Inside, bottom right</option><option value="none">Hidden</option></select></div>
+                        <div class="field"><label>X label angle (°) <span class="info" data-tip="Any angle from −90 to 90. Negative numbers turn the text upwards (−45 is the usual slanted label), positive numbers downwards. 0 or empty: automatic.">i</span></label><input type="number" data-g="tickAngle" min="-90" max="90" step="5" placeholder="auto" list="angList"><datalist id="angList"><option value="-30"><option value="-45"><option value="-60"><option value="-90"><option value="30"><option value="45"><option value="90"></datalist></div>
+                        <div class="field"><label>Legend</label><select data-g="legend"></select></div>
                     </div>
                     <div class="h33" id="leg33"></div>
                     <div class="h33" id="val33"></div>
@@ -1595,7 +1596,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <div class="form-group"><label>Tick label size</label><input type="number" data-g="yTick" min="0" max="48" step="1" placeholder="auto"></div>
                     <div class="form-group"><label>Tick spacing <span class="info" data-tip="Distance between tick marks, e.g. 5 → 0, 5, 10… Leave empty for automatic. Not used on log axes.">i</span></label><input type="text" data-g="yDtick" placeholder="auto"></div>
                     <div class="grid-2"><div class="form-group" style="margin:0"><label>Min</label><input type="text" data-g="yMin" placeholder="auto"></div><div class="form-group" style="margin:0"><label>Max</label><input type="text" data-g="yMax" placeholder="auto"></div></div>
-                    <label class="check-line"><input type="checkbox" data-g="yLog"> Log scale</label>
+                    <label class="check-line"><input type="checkbox" data-g="yLog"> Log scale<span class="all-y"></span></label>
                     <label class="check-line"><input type="checkbox" data-g="yGrid"> Horizontal grid lines</label>
                 </div>
             </div>
@@ -1614,9 +1615,10 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                             <div class="field" style="margin:0" data-tip="How many minor intervals between two major ticks (linear axes)."><label>Minor divisions</label><input type="number" data-g="minorN" min="2" max="10" step="1" placeholder="5"></div>
                         </div>
                     </div></div>
+            <label class="check-line" data-tip="When the data start at or near zero, both axes begin exactly at 0, so that 0,0 is the corner where the axes meet. Untick to leave a small gap below zero. A minimum that you type, negative values and log axes are not affected."><input type="checkbox" data-g="start0"> Axes meet at zero (0,0 in the corner)</label>
             <div class="grid-2" style="margin-top:8px">
                 <div class="form-group" style="margin:0"><label>Axis line width</label><input type="number" data-g="lineWidth" min="0.5" max="6" step="0.25"></div>
-                <div class="form-group" style="margin:0"><label>X label angle</label><input type="number" data-g="tickAngle" min="-90" max="90" step="15"></div>
+                <div class="form-group" style="margin:0"><label>X label angle (°)</label><input type="number" data-g="tickAngle" min="-90" max="90" step="5" placeholder="auto"></div>
             </div>
             <div style="display:flex;gap:8px;margin-top:14px"><button class="button-ghost" id="axMore33" type="button">Exact ticks, number format, breaks…</button><button class="button-success" data-close="axisModal">✓ Done</button></div>
         </div>
@@ -1630,7 +1632,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                 <div class="form-group" style="margin:0"><label>Font</label><select data-g="font"><option>Arial</option><option>Helvetica</option><option value="Times New Roman">Times New Roman</option><option>Calibri</option><option>Verdana</option><option value="Courier New">Courier New</option></select></div>
                 <div class="form-group" style="margin:0"><label>Font size</label><input type="number" data-g="fontSize" min="6" max="40" step="1"></div>
                 <div class="form-group" style="margin:0"><label>Colour palette</label><select data-g="palette" id="chartPalette"></select></div>
-                <div class="form-group" style="margin:0"><label>Legend</label><select data-g="legend"><option value="auto">Auto</option><option value="right">Right</option><option value="top">Top</option><option value="inside">Inside (top left)</option><option value="none">Hidden</option></select></div>
+                <div class="form-group" style="margin:0"><label>Legend</label><select data-g="legend"></select></div>
                 <div class="form-group" style="margin:0"><label>Line width</label><input type="number" data-g="lineWidth" min="0.5" max="6" step="0.25"></div>
                 <div class="form-group" style="margin:0"><label>Point size</label><input type="number" data-g="pointSize" min="0" max="30" step="1"></div>
                 <div class="form-group" style="margin:0"><label>Fill opacity</label><input type="number" data-g="fillAlpha" min="0" max="1" step="0.05"></div>
@@ -1909,6 +1911,15 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <li>Style the graph in <b>📊 Graph</b>; brackets with asterisks are added from the multiple comparisons (<b>✳️ Annotate</b>).</li>
                         <li><b>💾 Export</b> the graph (PNG, SVG, JPEG or PowerPoint with editable shapes), the results (CSV) or the whole project.</li>
                     </ol>
+                    <h3 style="margin-top:12px">New in 3.5</h3>
+                    <ul>
+                        <li><b>Connected points and the fitted curve</b> can be shown together.</li>
+                        <li><b>Axes meet at zero</b>: graphs that start at zero have 0,0 exactly in the corner. Untick <b>Axes meet at zero</b> in <b>📊 Graph</b> for a small gap.</li>
+                        <li><b>Legend</b>: left, right, top, bottom or inside, also in its editor (<b>✏️ Edit labels</b>, click the legend). Choosing a place also works after the legend was moved by hand.</li>
+                        <li><b>X label angle</b>: type any angle from −90 to 90.</li>
+                        <li><b>Logarithmic Y axis</b> applies to all Y axes. <b>Log scale</b> in the settings of one axis turns it off for that axis.</li>
+                        <li><b>PowerPoint</b> files match the graph: filled areas, heatmaps, dash lengths, arrows, underlined and mixed text, and lines cut at the axis limits. With a print size, the slide has that size.</li>
+                    </ul>
                     <h3 style="margin-top:12px">New in 3.4</h3>
                     <ul>
                         <li><b>✏️ Edit labels reaches everything</b>: point at any part of the graph and it lights up with its name. Click to edit, drag to move. This now includes callouts and their arrows, drawings, bracket lines, reference lines and bands, values on bars, category names and the legend.</li>
@@ -2048,7 +2059,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         <p><strong>License:</strong> Free for academic and non-profit use. <strong>Commercial usage needs written permission from the developer: Anindya Karmaker</strong> (<a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>). See the LICENSE file in the repository.</p>
         <p><strong>Citation:</strong> If you use Advanced Data Analyzer in your research, presentations, or publications, please cite it.
             DOI: <a href="https://doi.org/10.5281/zenodo.25439543" target="_blank" rel="noopener">10.5281/zenodo.25439543</a> (all versions).<br>
-            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.4 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
+            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.5 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
         <p><strong>Disclaimer:</strong> This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use.
             Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.x.</p>
 
@@ -3000,9 +3011,9 @@ if (typeof module !== 'undefined') module.exports = Stats;
 
 'use strict';
 /* =====================================================================
-   Advanced Data Analyzer v3.4 — app core: model, project, data grid
+   Advanced Data Analyzer v3.5 — app core: model, project, data grid
    ===================================================================== */
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
 const STORE_KEY = 'ada-project-v5';
 const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const $ = id => document.getElementById(id);
@@ -3051,7 +3062,7 @@ function defaultGraph(type) {
         type: { column: 'bar', xy: 'xy', grouped: 'bars', contingency: 'grouped', survival: 'km', volcano: 'volcano' }[type], gv: 2, whisker: 'tukey',
         center: 'mean', err: 'sd', points: true, connect: false, showFit: true, censorTicks: true, percent: false,
         palette: 'okabe', colors: {}, pointSize: 7, lineWidth: 1.5, barWidth: 0.6, fillAlpha: 0.35, pointShape: 'circle',
-        title: '', xTitle: '', yTitle: '', yMin: '', yMax: '', xMin: '', xMax: '', yLog: false, xLog: false, grid: false, frame: false,
+        title: '', xTitle: '', yTitle: '', yMin: '', yMax: '', xMin: '', xMax: '', yLog: false, xLog: false, start0: true, grid: false, frame: false,
         tickAngle: '0', legend: 'auto', font: 'Arial', fontSize: 14, boldAxes: true, legendXY: null
     };
 }
@@ -4506,7 +4517,7 @@ function buildGraph(t, R) {
             t.datasets.forEach((d, ds) => {
                 const color = colorOf(t, ds); const name = dsName(t, ds); const rows = xyRows(t, ds); if (!rows.length) return;
                 const fitHere = g.showFit && FT.fits.some(f => f.ds === ds);
-                const M = dsMode(t, ds, g.connect && !fitHere, !(+g.pointSize === 0 && g.connect)); const seq = M.line ? xySeq(t, ds) : null; const line = { color, width: lw, shape: M.shape }; if (!M.line && !M.pts) return;
+                const M = dsMode(t, ds, g.connect, !(+g.pointSize === 0 && (g.connect || fitHere))); const seq = M.line ? xySeq(t, ds) : null; const line = { color, width: lw, shape: M.shape }; if (!M.line && !M.pts) return;
                 if (t.nrep === 1) {
                     const xs = [], ys = []; rows.forEach(r => r.ys.forEach(y => { xs.push(r.x); ys.push(y); }));
                     if (M.line) data.push({ type: 'scatter', mode: modeStr(M), x: seq.map(q => q.x), y: seq.map(q => q.gap ? null : q.ys[0]), name, line, marker: markerFor(ds, color), legendgroup: 'd' + ds, connectgaps: false });
@@ -4569,7 +4580,7 @@ function buildGraph(t, R) {
     if (barmode) layout.barmode = barmode;
     if (legendMode === 'top') Object.assign(layout.legend, { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.02, yanchor: 'bottom' });
     if (legendMode === 'inside') Object.assign(layout.legend, { x: 0.02, y: 0.98, xanchor: 'left', yanchor: 'top' });
-    if (g.legendXY && legendMode !== 'none') Object.assign(layout.legend, { x: g.legendXY.x, y: g.legendXY.y, xanchor: 'left', yanchor: 'top', orientation: legendMode === 'top' || legendMode === 'bottom' ? 'h' : 'v' });
+    if (g.legendXY && legendMode !== 'none') Object.assign(layout.legend, { x: g.legendXY.x, y: g.legendXY.y, xanchor: g.legendXY.xa || 'left', yanchor: g.legendXY.ya || 'top', orientation: g.legendXY.o || (legendMode === 'top' || legendMode === 'bottom' ? 'h' : 'v') });
     if (catAxis) Object.assign(layout.xaxis, { tickmode: 'array', tickvals: catAxis.tickvals, ticktext: catAxis.ticktext, range: catAxis.range, tickangle: +g.tickAngle || 0, ticks: '' });
     if (contAxis) Object.assign(layout.xaxis, { tickmode: 'array', tickvals: contAxis.tickvals, ticktext: contAxis.ticktext.map(s => boldIf(g, esc(s))), range: contAxis.range, tickangle: +g.tickAngle || 0 });
     if (!catAxis && !contAxis && +g.tickAngle) layout.xaxis.tickangle = +g.tickAngle;
@@ -4580,7 +4591,7 @@ function buildGraph(t, R) {
         const xs = [].concat(...data.filter(d => d.x && d.mode !== 'lines').map(d => d.x)).filter(v => Stats.isNum(v) && v > 0);
         if (xs.length && Math.log10(Math.max(...xs) / Math.min(...xs)) >= 2) Object.assign(layout.xaxis, { dtick: 1, exponentformat: 'power' });
     }
-    if (t.type === 'survival') { layout.yaxis.range = [g.yLog ? undefined : (g.type === 'kmfrac' ? -0.02 : -2), g.type === 'kmfrac' ? 1.05 : 105]; layout.xaxis.rangemode = 'tozero'; }
+    if (t.type === 'survival') { { const u = g.type === 'kmfrac' ? 1 : 100; const ps = yAll.concat(...data.map(d => d.y)).filter(v => Stats.isNum(v) && v > 0); layout.yaxis.range = g.yLog ? [Math.log10(Math.min(u * 0.1, ...ps) * 0.8), Math.log10(u * 1.1)] : [g.start0 !== false ? 0 : -0.02 * u, 1.05 * u]; } layout.xaxis.rangemode = 'tozero'; }
     if (ecdf) { layout.yaxis.range = [0, (g.percent ? 100 : 1) * 1.03]; layout.yaxis.autorange = false; if (g.yLog) { layout.yaxis.type = 'linear'; warn.push('Y axis: a cumulative distribution is always drawn on a linear Y axis.'); } }
     let yAllAx = null; const multiY = multiYOn(t);
     if (multiY) { const S = graphSize(t._src || t); const el = document.getElementById('plot'); yAllAx = setupYAxes(t, g, data, layout, bigSize ? bigSize.w : S.W || (el && el.clientWidth) || 700); yAll = yAllAx[1].concat(yRangeMode === 'tozero' ? [0] : []); }
@@ -4594,12 +4605,12 @@ function buildGraph(t, R) {
     }
     if (!big && !logFloor && (Stats.isNum(yMin) || Stats.isNum(yMax))) {
         const fin = yAll.filter(Stats.isNum).filter(v => !g.yLog || v > 0); const lo = fin.length ? Math.min(...fin) : 0, hi = fin.length ? Math.max(...fin) : 1;
-        layout.yaxis.range = [Stats.isNum(yMin) ? L(yMin) : L(yRangeMode === 'tozero' ? Math.min(0, lo) : lo), Stats.isNum(yMax) ? L(yMax) : L(hi + (hi - lo) * 0.08)]; layout.yaxis.autorange = false;
+        layout.yaxis.range = [Stats.isNum(yMin) ? L(yMin) : L(yRangeMode === 'tozero' ? Math.min(0, lo) : g.yLog ? lo : loZero(g, lo, hi)), Stats.isNum(yMax) ? L(yMax) : L(hi + (hi - lo) * 0.08)]; layout.yaxis.autorange = false;
     }
     if ((xyNumX || t.type === 'survival') && (Stats.isNum(xMin) || Stats.isNum(xMax))) {
         const XL = v => (g.xLog && xyNumX) ? Math.log10(v) : v; const xs = [].concat(...data.filter(d => d.x).map(d => d.x)).filter(Stats.isNum);
         const lo = xs.length ? Math.min(...xs) : 0, hi = xs.length ? Math.max(...xs) : 1;
-        layout.xaxis.range = [XL(Stats.isNum(xMin) ? xMin : lo), XL(Stats.isNum(xMax) ? xMax : hi)]; layout.xaxis.autorange = false;
+        layout.xaxis.range = [XL(Stats.isNum(xMin) ? xMin : g.xLog && xyNumX ? lo : loZero(g, lo, hi)), XL(Stats.isNum(xMax) ? xMax : hi)]; layout.xaxis.autorange = false;
     }
     if (xyFitOK && g.showFit) { const FT = graphFits(t, R); if (FT.errors.length && t.datasets.some((d, ds) => xyPoints(t, ds).xs.length)) layout.annotations.push({ text: '⚠ Curve not fitted – ' + esc(FT.errors.join('; ')), xref: 'paper', yref: 'paper', x: 0, y: 1.02, xanchor: 'left', yanchor: 'bottom', showarrow: false, font: { size: 11, color: '#b45309' } }); }
     if (layout.title && layout.legend.orientation === 'h' && !g.legendXY && layout.showlegend) layout.margin.t += fsz + 14; // room for the title above a legend on top
@@ -4677,7 +4688,7 @@ function bracketsOnAxis(t, G, items, k) {
     if (isFinite(maxX) && Array.isArray(G.layout.xaxis.range) && maxX > G.layout.xaxis.range[1]) G.layout.xaxis.range = [G.layout.xaxis.range[0], maxX];
     if ((!axL.range || axL.autorange !== false || logFloor != null) && !Stats.isNum(parseNum(yMaxS))) {
         const yMin = parseNum(yMinS);
-        axL.range = [Stats.isNum(yMin) ? T(yMin) : (G.yRangeMode === 'tozero' && !log ? Math.min(0, lo) : log && logFloor != null ? lo : lo - span * 0.05), maxY]; axL.autorange = false;
+        axL.range = [Stats.isNum(yMin) ? T(yMin) : (G.yRangeMode === 'tozero' && !log ? Math.min(0, lo) : log && logFloor != null ? lo : axL.rangemode === 'nonnegative' && !log ? Math.max(0, lo - span * 0.05) : lo - span * 0.05), maxY]; axL.autorange = false;
     }
     return out;
 }
@@ -4707,7 +4718,7 @@ function renderGraph(t, R) {
     if (isDark()) { darkify(G.data); darkify(G.layout); G.layout.paper_bgcolor = DARKG.bg; G.layout.plot_bgcolor = DARKG.bg; }
     Plotly.react(el, G.data, G.layout, config).then(() => { // labels are placed once everything on the graph has been measured
         if (!lay || run !== renderGraph._n) return; stackSubSup(el); if (!settle(el, lay)) return; const L2 = JSON.parse(JSON.stringify(lay)); L2.width = G.layout.width; L2.height = G.layout.height; if (isDark()) { darkify(L2); L2.paper_bgcolor = DARKG.bg; L2.plot_bgcolor = DARKG.bg; } return Plotly.react(el, el.data, L2, config);
-    }).then(() => { if (run !== renderGraph._n) return; plotReady = true; syncSizeFields(); fitPrint(t); placeSurface(); if (!el._adaBound) { el._adaBound = true; el.on('plotly_relayout', onPlotRelayout); el.on('plotly_afterplot', () => { stackSubSup(el); applyTitlePos(el, metaTitlePos(el)); }); el.on('plotly_relayouting', () => { if (!dragTrack) applyTitlePos(el, metaTitlePos(el)); }); } if (typeof leBindPlot === 'function') leBindPlot(el); el.on && !el._ps && (el._ps = true, el.on('plotly_afterplot', placeSurface)); stackSubSup(el); applyTitlePos(el, metaTitlePos(el)); });
+    }).then(() => { if (run !== renderGraph._n) return; plotReady = true; syncSizeFields(); fitPrint(t); keepLegDrop(t, el); placeSurface(); if (!el._adaBound) { el._adaBound = true; el.on('plotly_relayout', onPlotRelayout); el.on('plotly_afterplot', () => { stackSubSup(el); applyTitlePos(el, metaTitlePos(el)); }); el.on('plotly_relayouting', () => { if (!dragTrack) applyTitlePos(el, metaTitlePos(el)); }); } if (typeof leBindPlot === 'function') leBindPlot(el); el.on && !el._ps && (el._ps = true, el.on('plotly_afterplot', placeSurface)); stackSubSup(el); applyTitlePos(el, metaTitlePos(el)); });
 }
 function onPlotRelayout(ev) {
     const t = active(); if (!t || !state.editLabels || !ev) return; let changed = false; ev = unmapRelayout(snapRelayout(ev)); if (Object.keys(ev).some(k => /^(title\.text|xaxis\.title|yaxis\.title|legend\.[xy]|annotations\[)/.test(k))) pushUndoSoft(t); const g = t.graph, a = t.annot;
@@ -4716,7 +4727,7 @@ function onPlotRelayout(ev) {
         if (k === 'title.text') { g.title = stripB(v); changed = true; }
         else if (k === 'xaxis.title.text') { g.xTitle = stripB(v); changed = true; }
         else if (k === 'yaxis.title.text') { g.yTitle = stripB(v); changed = true; }
-        else if (k === 'legend.x' || k === 'legend.y') { g.legendXY = g.legendXY || { x: 1.02, y: 1 }; g.legendXY[k.slice(-1)] = v; changed = true; }
+        else if (k === 'legend.x' || k === 'legend.y') { const fl = ($('plot')._fullLayout || {}).legend || {}; g.legendXY = Object.assign({ x: fl.x ?? 1.02, y: fl.y ?? 1 }, g.legendXY, { xa: fl.xanchor, ya: fl.yanchor, o: fl.orientation }); g.legendXY[k.slice(-1)] = v; changed = true; if (legDrop) legDrop.go = 3; }
         else { const m = k.match(/^annotations\[(\d+)\]\.(text|x|y|ax|ay)$/); if (m && state.lastPlot) { const info = state.lastPlot.annIndex[+m[1]]; if (!info) return;
             if (info.vl != null) { const V = volOpts(t); const an = ($('plot').layout.annotations || [])[+m[1]] || {}; if (m[2] === 'ax' || m[2] === 'ay') { V.pos[info.vl] = Object.assign({ ax: an.ax, ay: an.ay }, V.pos[info.vl], { [m[2]]: v }); changed = true; } return; }
             if (info.lbl != null || info.call != null || info.ref != null) { if (dropLabel(t, info, m[2], v, +m[1])) changed = true; return; }
@@ -4824,9 +4835,11 @@ function changeEntryFormat(fmt) {
 }
 function syncPanels() {
     const t = active(); if (!t) return;
-    if (t.graph.xGrid == null) t.graph.xGrid = !!t.graph.grid; if (t.graph.yGrid == null) t.graph.yGrid = !!t.graph.grid; if (!t.graph.gridColor) t.graph.gridColor = '#e6e6e6'; if (!t.graph.minorColor) t.graph.minorColor = '#f0f0f0'; if (!t.graph.minorDash) t.graph.minorDash = 'dot'; if (!t.graph.majorDash) t.graph.majorDash = 'solid'; if (t.graph.minorW == null) t.graph.minorW = 0.5;
-    document.querySelectorAll('[data-g]').forEach(el => { const v = t.graph[el.dataset.g]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
+    if (t.graph.start0 == null) t.graph.start0 = true; if (t.graph.xGrid == null) t.graph.xGrid = !!t.graph.grid; if (t.graph.yGrid == null) t.graph.yGrid = !!t.graph.grid; if (!t.graph.gridColor) t.graph.gridColor = '#e6e6e6'; if (!t.graph.minorColor) t.graph.minorColor = '#f0f0f0'; if (!t.graph.minorDash) t.graph.minorDash = 'dot'; if (!t.graph.majorDash) t.graph.majorDash = 'solid'; if (t.graph.minorW == null) t.graph.minorW = 0.5;
+    document.querySelectorAll('select[data-g="legend"]').forEach(el => { el.innerHTML = legOpts(t).map(([a, b]) => `<option value="${a}">${b}</option>`).join(''); });
+    document.querySelectorAll('[data-g]').forEach(el => { const v = el.dataset.g === 'legend' ? legNow(t) : el.dataset.g === 'tickAngle' && !+t.graph.tickAngle ? '' : t.graph[el.dataset.g]; if (el === document.activeElement && el.type === 'number') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
     document.querySelectorAll('[data-a]').forEach(el => { const v = t.annot[el.dataset.a]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
+    syncLog(t); hideUnused(t);
     $('anaShow').checked = !t.analysis.off; document.querySelectorAll('.ana-sub').forEach(el => { el.disabled = !!t.analysis.off; el.closest('label').classList.toggle('dim', !!t.analysis.off); });
     ['analysisSel', 'analysisOpts', 'showResultsBtn'].forEach(id => $(id).classList.toggle('ana-off', !!t.analysis.off));
     $('editLabelsBtn').classList.toggle('active', state.editLabels);
@@ -5162,8 +5175,9 @@ function init() {
     // graph & annotate bindings
     document.querySelectorAll('[data-g]').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
         const t = active(); if (!t) return; const k = el.dataset.g; let v = el.type === 'checkbox' ? el.checked : el.value;
-        if (el.type === 'number') { v = parseFloat(v); if (!isFinite(v)) return; }
-        pushUndoSoft(t); const wasBig = isBig(t); t.graph[k] = v; if (k === 'err') t.graph.errTouched = true; if (k === 'type') { if (wasBig || isBig(t)) t.graph.yMin = t.graph.yMax = t.graph.xMin = t.graph.xMax = ''; const kindWas = t.analysis.kind; bigTypeChosen(t); setTimeout(() => { renderPanels(); if (t.analysis.kind !== kindWas) refreshOutputs(); }, 0); } if (k === 'showFit') setTimeout(syncPanels, 0); document.querySelectorAll(`[data-g="${k}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } });
+        if (el.type === 'number') { v = parseFloat(v); if (!isFinite(v)) { if (el.value !== '' || !el.placeholder || (el.validity && el.validity.badInput)) return; v = ''; } else if (k === 'tickAngle') v = Math.max(-90, Math.min(90, v)); }
+        if (k === 'legend' && v === 'moved') return;
+        pushUndoSoft(t); if (k === 'legend') t.graph.legendXY = null; if (k === 'yLog') setLog(t, 'all', v); if (/^([xy]Log|legend|start0)$/.test(k)) setTimeout(() => { syncPanels(); if (k === 'yLog') renderYAxesBox(t); }, 0); const wasBig = isBig(t); t.graph[k] = v; if (k === 'err') t.graph.errTouched = true; if (k === 'type') { if (wasBig || isBig(t)) t.graph.yMin = t.graph.yMax = t.graph.xMin = t.graph.xMax = ''; const kindWas = t.analysis.kind; bigTypeChosen(t); setTimeout(() => { renderPanels(); if (t.analysis.kind !== kindWas) refreshOutputs(); }, 0); } if (k === 'showFit') setTimeout(syncPanels, 0); document.querySelectorAll(`[data-g="${k}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = !!v; else o.value = v; } });
         if (k === 'palette') { t.graph.colors = {}; renderColorList(t); }
         if (['yMin', 'yMax'].includes(k)) t.annot.bracketY = {};
         scheduleSave(); clearTimeout(init._g); init._g = setTimeout(() => { if (state.view === 'data' || state.view === 'results') setView('split'); else renderGraph(t, state.result); }, el.type === 'text' || el.type === 'number' ? 250 : 0);
@@ -6051,8 +6065,8 @@ function leBindPlot(el) {
         if (xt || yt) { e.stopPropagation(); const k = xt ? 'xTitle' : 'yTitle'; const ax = el.layout && el.layout[xt ? 'xaxis' : 'yaxis']; openLabelEditor({ kind: k, auto: ax && ax.title ? stripB(String(ax.title.text || '')) : '' }); return; }
         const moved = el._downAt && Math.hypot(e.clientX - el._downAt[0], e.clientY - el._downAt[1]) > 4; if (e.target.closest('g.legend') && !e.target.closest('.traces')) { e.stopPropagation(); if (!moved) openLabelEditor({ kind: 'legend' }); return; }
         { const xk = t.type !== 'column' && e.target.closest('.xtick'); const c = xk && catAt34(t, xk); if (c) { e.stopPropagation(); openLabelEditor(c); return; } }
-        const axisHit = e.target.closest('.ytick, .yaxislayer-above') || ((t.type !== 'column' || t.graph.type === 'ecdf') && e.target.closest('.xtick, .xaxislayer-above'));
-        if (axisHit) { e.stopPropagation(); const yk = e.target.closest('.ytick') ? 1 : 1; openAxisStyle(yk); return; }
+        const axisHit = e.target.closest('.ytick, .y2tick, .y3tick, .y4tick, .yaxislayer-above') || ((t.type !== 'column' || t.graph.type === 'ecdf') && e.target.closest('.xtick, .xaxislayer-above'));
+        if (axisHit) { e.stopPropagation(); const m = /(?:^| )y([234])tick/.exec((axisHit.getAttribute('class') || '')); openAxisStyle(m ? +m[1] : 1); return; }
         if (e.target.closest('.gridlayer, .minor-gridlayer, .gridlayer path')) { e.stopPropagation(); openAxisStyle(1, true); return; }
         if (e.target.closest('.nsewdrag') && el._fullLayout) { // a click on (or right next to) a grid line opens the grid options
             const fl = el._fullLayout, b = el.getBoundingClientRect(), z = zoomOf(el), px = (e.clientX - b.left) / z, py = (e.clientY - b.top) / z; const near = (ax, pos) => { if (!ax || !ax.showgrid || !ax._vals) return false; return ax._vals.some(v => Math.abs(ax._offset + ax.l2p(v.x) - pos) <= 4); };
@@ -6500,7 +6514,7 @@ function setDsAxis(t, ds, k) { pushUndo(t); t.datasets[ds].axis = k; if (k === 1
 function checkMultiType(t) { if (nAxes(t) > 1 && !multiYAllowed(t)) { const L = MULTI_Y_TYPES[t.type]; if (L) { t.graph.type = L[0]; toast('This graph type cannot have more than one Y axis, so it switched to ' + (graphTypesFor(t).find(x => x[0] === t.graph.type) || [, t.graph.type])[1] + '.', 'warn', 4200); } } }
 function addYAxis(t, ds) {
     const n = nAxes(t); if (n >= 4) { toast('Up to four Y axes are possible.', 'warn'); return; } if (!['column', 'grouped', 'xy'].includes(t.type)) { toast('Extra Y axes are available for Column, Grouped and XY tables.', 'warn'); return; }
-    pushUndo(t); const g = t.graph; g.nY = n + 1; g.yAxes = g.yAxes || {}; g.yAxes[n + 1] = Object.assign({ side: (n + 1) % 2 === 0 ? 'right' : 'left' }, g.yAxes[n + 1] && g.yAxes[n + 1].keep ? g.yAxes[n + 1] : {});
+    pushUndo(t); const g = t.graph; g.nY = n + 1; g.yAxes = g.yAxes || {}; g.yAxes[n + 1] = Object.assign({ side: (n + 1) % 2 === 0 ? 'right' : 'left', log: !!g.yLog }, g.yAxes[n + 1] && g.yAxes[n + 1].keep ? g.yAxes[n + 1] : {});
     let moved = null; if (ds == null && t.datasets.length > 1 && t.datasets.every((d, i) => dsAxis(t, i) === 1)) ds = t.datasets.length - 1;
     if (ds != null && t.datasets[ds]) { t.datasets[ds].axis = n + 1; moved = dsName(t, ds); }
     checkMultiType(t); t.annot.bracketY = {}; dataChanged(true); renderPanels();
@@ -6538,11 +6552,11 @@ function setupYAxes(t, g, data, layout, plotW) {
         ax.type = s.log ? 'log' : 'linear'; if (s.log) delete ax.rangemode;
         const mn = parseNum(s.min), mx = parseNum(s.max);
         if (Stats.isNum(mn) || Stats.isNum(mx)) { const L = v => s.log ? Math.log10(v) : v; const fin = vals[k].filter(v => !s.log || v > 0); const lo = fin.length ? Math.min(...fin) : 0, hi = fin.length ? Math.max(...fin) : 1;
-            ax.range = [Stats.isNum(mn) ? L(mn) : L(base.rangemode === 'tozero' ? Math.min(0, lo) : lo), Stats.isNum(mx) ? L(mx) : L(hi + (hi - lo) * 0.08)]; ax.autorange = false; }
+            ax.range = [Stats.isNum(mn) ? L(mn) : L(base.rangemode === 'tozero' ? Math.min(0, lo) : s.log ? lo : loZero(g, lo, hi)), Stats.isNum(mx) ? L(mx) : L(hi + (hi - lo) * 0.08)]; ax.autorange = false; }
         const ts = +s.tick; if (ts > 0) ax.tickfont = Object.assign({}, ax.tickfont, { size: ts });
         ax.automargin = true; tint(ax, k); layout['yaxis' + k] = ax;
     }
-    if (layout.legend && (g.legend === 'auto' || g.legend === 'right') && !g.legendXY && right.length) Object.assign(layout.legend, { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.02, yanchor: 'bottom' });
+    if (layout.legend && g.legend === 'auto' && !g.legendXY && right.length) Object.assign(layout.legend, { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.02, yanchor: 'bottom' });
     return vals;
 }
 function onPlotContext(e) { // right-click an axis on the graph: add or remove Y axes, move data sets
@@ -6564,14 +6578,14 @@ function renderYAxesBox(t) {
     const n = nAxes(t); const g = t.graph; let h = `<div class="gb-head">Y axes <span class="info" data-tip="Plot data sets on up to four Y axes. Right-click the Y axis on the graph, or a data set header in the table, to add an axis or move a data set. Choose which axis is analysed on the ∑ Analyze tab.">i</span></div>`;
     h += `<div class="muted" style="font-size:12px">How many Y axes? Use more than one for data with different units or scales.</div><div class="ax-count" role="group" aria-label="Number of Y axes">${[1, 2, 3, 4].map(k => `<button type="button" class="${k === n ? '' : 'button-ghost'} btn-sm" data-axn="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>`;
     if (n > 1) h += `<div class="yax-row"><b>Y1</b><input type="text" data-y1="yTitle" value="${esc(g.yTitle || '')}" placeholder="Title (${esc(plainText(autoYTitle(t, 1)))})"><span class="muted" style="font-size:12px">Left</span></div>
-        <div class="yax-row yax-sub"><input type="text" data-y1="yMin" value="${esc(g.yMin || '')}" placeholder="min (auto)"><input type="text" data-y1="yMax" value="${esc(g.yMax || '')}" placeholder="max (auto)"><label class="check-line" style="margin:0"><input type="checkbox" data-y1="yLog" ${g.yLog ? 'checked' : ''}> Log</label></div>`;
+        <div class="yax-row yax-sub"><input type="text" data-y1="yMin" value="${esc(g.yMin || '')}" placeholder="min (auto)"><input type="text" data-y1="yMax" value="${esc(g.yMax || '')}" placeholder="max (auto)"><label class="check-line" style="margin:0"><input type="checkbox" data-yax="1" data-yk="log" ${g.yLog ? 'checked' : ''}> Log</label></div>`;
     for (let k = 2; k <= n; k++) { const s = (g.yAxes || {})[k] || {};
         h += `<div class="yax-row"><b>Y${k}</b><input type="text" data-yax="${k}" data-yk="title" value="${esc(s.title || '')}" placeholder="Title (${esc(plainText(autoYTitle(t, k)))})"><select data-yax="${k}" data-yk="side"><option value="right" ${(s.side || (k % 2 === 0 ? 'right' : 'left')) === 'right' ? 'selected' : ''}>Right</option><option value="left" ${(s.side || (k % 2 === 0 ? 'right' : 'left')) === 'left' ? 'selected' : ''}>Left</option></select><button class="button-danger btn-sm" data-yrm="${k}" title="Remove Y${k}">✕</button></div>
         <div class="yax-row yax-sub"><input type="text" data-yax="${k}" data-yk="min" value="${esc(s.min || '')}" placeholder="min (auto)"><input type="text" data-yax="${k}" data-yk="max" value="${esc(s.max || '')}" placeholder="max (auto)"><label class="check-line" style="margin:0"><input type="checkbox" data-yax="${k}" data-yk="log" ${s.log ? 'checked' : ''}> Log</label></div>`; }
     if (n > 1) h += `<div class="yax-ds">${t.datasets.map((d, ds) => `<label>${esc(dsName(t, ds))}<select data-dsax="${ds}">${Array.from({ length: n }, (_, i) => `<option value="${i + 1}" ${dsAxis(t, ds) === i + 1 ? 'selected' : ''}>Y${i + 1}</option>`).join('')}</select></label>`).join('')}</div>`;
     if (n > 1 && !multiYAllowed(t)) h += `<div class="hint warn" style="margin:6px 0 0">This graph type draws one Y axis only. Choose a bar, scatter, line or box graph to see the extra axes.</div>`;
     host.innerHTML = h;
-    host.querySelectorAll('[data-yax]').forEach(el => el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => { const k = +el.dataset.yax; pushUndoSoft(t); g.yAxes = g.yAxes || {}; g.yAxes[k] = g.yAxes[k] || {}; g.yAxes[k][el.dataset.yk] = el.type === 'checkbox' ? el.checked : el.value; scheduleSave(); clearTimeout(renderYAxesBox._t); renderYAxesBox._t = setTimeout(() => renderGraph(t, state.result), el.type === 'text' ? 250 : 0); }));
+    host.querySelectorAll('[data-yax]').forEach(el => el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => { const k = +el.dataset.yax; pushUndoSoft(t); if (el.dataset.yk === 'log') { setLog(t, k > 1 ? 'y' + k : 'y', el.checked); syncPanels(); } g.yAxes = g.yAxes || {}; if (k > 1) g.yAxes[k] = g.yAxes[k] || {}; if (k > 1) g.yAxes[k][el.dataset.yk] = el.type === 'checkbox' ? el.checked : el.value; scheduleSave(); clearTimeout(renderYAxesBox._t); renderYAxesBox._t = setTimeout(() => renderGraph(t, state.result), el.type === 'text' ? 250 : 0); }));
     host.querySelectorAll('[data-dsax]').forEach(el => el.addEventListener('change', () => setDsAxis(t, +el.dataset.dsax, +el.value)));
     host.querySelectorAll('[data-yrm]').forEach(el => el.addEventListener('click', () => removeYAxis(t, +el.dataset.yrm)));
     host.querySelectorAll('[data-axn]').forEach(el => el.addEventListener('click', () => setAxisCount(t, +el.dataset.axn)));
@@ -6686,51 +6700,66 @@ function svgToSlide(pptx, slide, svgText, place) { // place: { x, y, k } offset 
         const style = el => { const cs = getComputedStyle(el); const o = opac(el); const f = svgColor(cs.fill), s = svgColor(cs.stroke); const fo = parseFloat(cs.fillOpacity), so = parseFloat(cs.strokeOpacity); const sw = parseFloat(cs.strokeWidth);
             const dash = cs.strokeDasharray && cs.strokeDasharray !== 'none' && parseFloat(cs.strokeDasharray) !== 0 /* 0 first: a solid callout line, cut under its arrow tip */ ? cs.strokeDasharray.split(/[ ,]+/).map(parseFloat).filter(v => v > 0) : null;
             return { fill: f && (Number.isFinite(fo) ? fo : 1) * f.alpha * o > 0.003 ? { color: f.hex, transparency: Math.round(100 - 100 * (Number.isFinite(fo) ? fo : 1) * f.alpha * o) } : null,
-                line: s && sw > 0 && (Number.isFinite(so) ? so : 1) * s.alpha * o > 0.003 ? { color: s.hex, transparency: Math.round(100 - 100 * (Number.isFinite(so) ? so : 1) * s.alpha * o), width: PT(sw * Math.sqrt(Math.abs(el.getCTM ? (el.getCTM().a * el.getCTM().d) : 1))), dashType: dash && dash.length ? (dash[0] <= sw * 1.5 ? 'sysDot' : dash[0] > 6 * sw ? 'lgDash' : 'dash') : 'solid' } : null }; };
+                line: s && sw > 0 && (Number.isFinite(so) ? so : 1) * s.alpha * o > 0.003 ? { color: s.hex, transparency: Math.round(100 - 100 * (Number.isFinite(so) ? so : 1) * s.alpha * o), width: PT(sw * Math.sqrt(Math.abs(el.getCTM ? (el.getCTM().a * el.getCTM().d) : 1))), dashType: dash && dash.length ? (dash[0] <= sw * 1.5 ? 'sysDot' : dash[0] > 6 * sw ? 'lgDash' : 'dash') : 'solid' } : null, dash: dash && dash.length && sw > 0 ? 'dash:' + (dash.length % 2 ? dash.concat(dash) : dash).map(v => Math.round(v / sw * 100)).join('-') : null }; };
         const tx = (m, p) => [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f];
-        root.querySelectorAll('path, rect, line, circle, ellipse, polyline, polygon').forEach(el => {
-            if (!visible(el)) return; if (el.closest('.layer-above-hidden')) return; const st = style(el); if (!st.fill && !st.line) return; const m = el.getCTM(); if (!m) return;
-            if (el.tagName === 'rect') { const w = +el.getAttribute('width') || 0, h = +el.getAttribute('height') || 0; if (!(w > 0 && h > 0)) return; const x0 = +el.getAttribute('x') || 0, y0 = +el.getAttribute('y') || 0;
-                if (st.fill && /^FFFFFF$/i.test(st.fill.color) && !st.line) return; const p1 = tx(m, [x0, y0]), p2 = tx(m, [x0 + w, y0 + h]);
-                slide.addShape(pptx.ShapeType.rect, Object.assign({ x: X(Math.min(p1[0], p2[0])), y: Y(Math.min(p1[1], p2[1])), w: Math.abs(p2[0] - p1[0]) * k, h: Math.abs(p2[1] - p1[1]) * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : { line: { type: 'none' } })); n++; return; }
+        const clipOf = el => { // the rectangle an element is cut to, in svg px, or null
+            let R = null; for (let e = el; e && e !== root; e = e.parentNode) { const q = /url\(["']?#([^"')]+)/.exec(e.getAttribute('clip-path') || ''); if (!q) continue; const c = root.querySelector('#' + CSS.escape(q[1])), rc = c && c.querySelector('rect'), m = e.getCTM(); if (!rc || !m) continue; const n = a => +rc.getAttribute(a) || 0; const a = tx(m, [n('x'), n('y')]), b = tx(m, [n('x') + n('width'), n('y') + n('height')]);
+                const r = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; R = R ? [Math.max(R[0], r[0]), Math.max(R[1], r[1]), Math.min(R[2], r[2]), Math.min(R[3], r[3])] : r; } return R; };
+        const named = st => st.dash ? { objectName: st.dash } : {}; const noLine = { line: { type: 'none' } };
+        const addPoly = (P, closed, st) => { // points in svg px
+            if (P.length < 2) return; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); if (closed && st.fill && !st.line && (x1 - x0 < 0.02 || y1 - y0 < 0.02)) return;
+            if (P.length === 2 && !st.fill) { const [a, b] = P; if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.01) return; slide.addShape(pptx.ShapeType.line, Object.assign({ x: X(x0), y: Y(y0), w: Math.max(0.0001, (x1 - x0) * k), h: Math.max(0.0001, (y1 - y0) * k), flipH: (b[0] - a[0]) * (b[1] - a[1]) < 0, line: st.line || { color: '000000', width: 0.75 } }, named(st))); n++; return; }
+            const w = Math.max(0.0001, (x1 - x0) * k), h = Math.max(0.0001, (y1 - y0) * k); const pts = P.map((p, j) => Object.assign({ x: (p[0] - x0) * k, y: (p[1] - y0) * k }, j === 0 ? { moveTo: true } : {})); if (closed) pts.push({ close: true });
+            slide.addShape(pptx.ShapeType.custGeom, Object.assign({ x: X(x0), y: Y(y0), w, h, points: pts }, closed && st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : noLine, named(st))); n++; };
+        const drawPoly = (P, closed, st, R) => { // cut to the plotting area; the area under an open line is filled as on screen
+            const out = R && P.some(p => p[0] < R[0] - 0.05 || p[0] > R[2] + 0.05 || p[1] < R[1] - 0.05 || p[1] > R[3] + 0.05);
+            if (!out && (closed || !st.fill)) { addPoly(P, closed, st); return; }
+            if (st.fill) { const Q = out ? clipArea(P, R) : P; if (Q.length > 2) addPoly(Q, true, { fill: st.fill }); }
+            if (st.line) (out ? clipLine(closed ? P.concat([P[0]]) : P, R) : [P]).forEach(q => addPoly(q, false, { line: st.line, dash: st.dash })); };
+        root.querySelectorAll('path, rect, line, circle, ellipse, polyline, polygon, image').forEach(el => {
+            if (!visible(el)) return; if (el.closest('.layer-above-hidden')) return; const m = el.getCTM(); if (!m) return; const at = a => +el.getAttribute(a) || 0;
+            if (el.tagName === 'image') { const w = at('width'), h = at('height'); const data = el.getAttribute('href') || el.getAttributeNS('http://www.w3.org/1999/xlink', 'href') || el.getAttribute('xlink:href') || ''; if (!(w > 0 && h > 0) || !data.startsWith('data:')) return; const a = tx(m, [at('x'), at('y')]), b = tx(m, [at('x') + w, at('y') + h]); slide.addImage({ data, x: X(Math.min(a[0], b[0])), y: Y(Math.min(a[1], b[1])), w: Math.abs(b[0] - a[0]) * k, h: Math.abs(b[1] - a[1]) * k }); n++; return; }
+            const grad = el.tagName === 'rect' && /url\(["']?#([^"')]+)/.exec(getComputedStyle(el).fill || ''); if (grad) { // a colour bar: drawn as thin bands
+                const G = root.querySelector('#' + CSS.escape(grad[1])); if (!G) return; const stops = [...G.querySelectorAll('stop')].map(q => ({ o: parseFloat(q.getAttribute('offset')) / (/%/.test(q.getAttribute('offset')) ? 100 : 1), c: svgColor(q.getAttribute('stop-color') || getComputedStyle(q).stopColor) })).filter(q => q.c); if (stops.length < 2) return; const up = parseFloat(G.getAttribute('y1')) > parseFloat(G.getAttribute('y2')), flat = G.getAttribute('y1') === G.getAttribute('y2');
+                const rgb = h => [0, 2, 4].map(q => parseInt(h.substr(q, 2), 16)); const col = f => { let q = 0; while (q < stops.length - 2 && f > stops[q + 1].o) q++; const a = stops[q], b = stops[q + 1], u = Math.max(0, Math.min(1, (f - a.o) / ((b.o - a.o) || 1))); const A = rgb(a.c.hex), B = rgb(b.c.hex); return A.map((v, z) => Math.round(v + (B[z] - v) * u).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+                const N = 48, a = tx(m, [at('x'), at('y')]), b = tx(m, [at('x') + at('width'), at('y') + at('height')]); for (let q = 0; q < N; q++) { const f = (q + 0.5) / N, c = col(up ? 1 - f : f), over = q < N - 1 ? 1.4 : 1; slide.addShape(pptx.ShapeType.rect, Object.assign({ fill: { color: c } }, noLine, flat ? { x: X(a[0] + (b[0] - a[0]) * q / N), y: Y(a[1]), w: (b[0] - a[0]) / N * over * k, h: (b[1] - a[1]) * k } : { x: X(a[0]), y: Y(a[1] + (b[1] - a[1]) * q / N), w: (b[0] - a[0]) * k, h: (b[1] - a[1]) / N * over * k })); } n++; return; }
+            const st = style(el); if (!st.fill && !st.line) return; const R = clipOf(el); let trim = null; if (st.line && el.closest('.annotation-arrow-g')) { const d = (getComputedStyle(el).strokeDasharray || '').split(/[ ,]+/).map(parseFloat); if (d.length === 4 && d[0] === 0) { trim = [d[1], d[1] + d[2]]; st.dash = null; st.line.dashType = 'solid'; } } // an arrow ends inside its head
+            if (el.tagName === 'rect') { const w = at('width'), h = at('height'); if (!(w > 0 && h > 0)) return; const x0 = at('x'), y0 = at('y');
+                if (st.fill && /^FFFFFF$/i.test(st.fill.color) && !st.line && (el.classList.contains('bg') && !el.closest('.legend, .annotation') || el.parentNode === root)) return; // the paper itself
+                const C = [[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]].map(p => tx(m, p)); const turned = Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6; const cut = R && C.some(p => p[0] < R[0] - 0.05 || p[0] > R[2] + 0.05 || p[1] < R[1] - 0.05 || p[1] > R[3] + 0.05); if (turned || cut) { drawPoly(C, true, st, R); return; }
+                slide.addShape(pptx.ShapeType.rect, Object.assign({ x: X(Math.min(C[0][0], C[2][0])), y: Y(Math.min(C[0][1], C[2][1])), w: Math.abs(C[2][0] - C[0][0]) * k, h: Math.abs(C[2][1] - C[0][1]) * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : noLine, named(st))); n++; return; }
             let polys = [];
             if (el.tagName === 'path') polys = pathToPolys(el.getAttribute('d') || '');
-            else if (el.tagName === 'line') polys = [{ pts: [[+el.getAttribute('x1'), +el.getAttribute('y1')], [+el.getAttribute('x2'), +el.getAttribute('y2')]], closed: false }];
-            else if (el.tagName === 'circle' || el.tagName === 'ellipse') { const cx = +el.getAttribute('cx') || 0, cy = +el.getAttribute('cy') || 0, rx = +(el.getAttribute('r') || el.getAttribute('rx')) || 0, ry = +(el.getAttribute('r') || el.getAttribute('ry')) || 0; polys = [{ circle: true, cx, cy, rx, ry, pts: [[cx - rx, cy], [cx + rx, cy]], closed: true, arcs: 2 }]; }
+            else if (el.tagName === 'line') polys = [{ pts: [[at('x1'), at('y1')], [at('x2'), at('y2')]], closed: false }];
+            else if (el.tagName === 'circle' || el.tagName === 'ellipse') { const cx = at('cx'), cy = at('cy'), rx = +(el.getAttribute('r') || el.getAttribute('rx')) || 0, ry = +(el.getAttribute('r') || el.getAttribute('ry')) || 0; const N = 36; polys = [{ round: true, cx, cy, rx, ry, pts: Array.from({ length: N }, (_, q) => [cx + rx * Math.cos(2 * Math.PI * q / N), cy + ry * Math.sin(2 * Math.PI * q / N)]), closed: true }]; }
             else { const pts = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number); const P = []; for (let j = 0; j + 1 < pts.length; j += 2) P.push([pts[j], pts[j + 1]]); polys = [{ pts: P, closed: el.tagName === 'polygon' }]; }
-            const filled = !!st.fill;
             polys.forEach(pg => {
-                if (pg.arcs >= 1 && pg.closed && (pg.segs || 0) === 0 && pg.cx != null && Math.abs((pg.rx || 0) - (pg.ry || 0)) < 1e-6) { // a circle marker
-                    const c = tx(m, [pg.cx, pg.cy]); const r = pg.rx * Math.sqrt(Math.abs(m.a * m.d - m.b * m.c));
-                    slide.addShape(pptx.ShapeType.ellipse, Object.assign({ x: X(c[0] - r), y: Y(c[1] - r), w: 2 * r * k, h: 2 * r * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : { line: { type: 'none' } })); n++; return; }
-                if (pg.circle) { const c = tx(m, [pg.cx, pg.cy]); const s = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)); slide.addShape(pptx.ShapeType.ellipse, Object.assign({ x: X(c[0] - pg.rx * s), y: Y(c[1] - pg.ry * s), w: 2 * pg.rx * s * k, h: 2 * pg.ry * s * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : { line: { type: 'none' } })); n++; return; }
-                const P = pg.pts.map(p => tx(m, p)); if (P.length < 2) return;
-                const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-                if (P.length === 2 && !filled) { // a straight line
-                    const [a, b] = P; if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.01) return;
-                    slide.addShape(pptx.ShapeType.line, { x: X(x0), y: Y(y0), w: Math.max(0.0001, (x1 - x0) * k), h: Math.max(0.0001, (y1 - y0) * k), flipH: (b[0] - a[0]) * (b[1] - a[1]) < 0, line: st.line || { color: '000000', width: 0.75 } }); n++; return; }
-                const axisRect = pg.closed && (P.length === 4 || P.length === 5) && P.every(p => (Math.abs(p[0] - x0) < 0.01 || Math.abs(p[0] - x1) < 0.01) && (Math.abs(p[1] - y0) < 0.01 || Math.abs(p[1] - y1) < 0.01));
-                if (axisRect && x1 - x0 > 0.01 && y1 - y0 > 0.01) { slide.addShape(pptx.ShapeType.rect, Object.assign({ x: X(x0), y: Y(y0), w: (x1 - x0) * k, h: (y1 - y0) * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : { line: { type: 'none' } })); n++; return; }
-                const w = Math.max(0.0001, (x1 - x0) * k), h = Math.max(0.0001, (y1 - y0) * k);
-                const pts = P.map((p, j) => Object.assign({ x: (p[0] - x0) * k, y: (p[1] - y0) * k }, j === 0 ? { moveTo: true } : {})); if (pg.closed && filled) pts.push({ close: true });
-                slide.addShape(pptx.ShapeType.custGeom, Object.assign({ x: X(x0), y: Y(y0), w, h, points: pts }, filled && pg.closed ? { fill: st.fill } : {}, st.line ? { line: st.line } : { line: { type: 'none' } })); n++;
+                if (trim && pg.pts.length === 2) { const [a, b] = pg.pts, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; const q = u => [a[0] + (b[0] - a[0]) * u / L, a[1] + (b[1] - a[1]) * u / L]; pg.pts = [q(Math.min(trim[0], L)), q(Math.min(trim[1], L))]; }
+                const P = pg.pts.map(p => tx(m, p)); if (P.length < 2) return; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); if (R && (x1 < R[0] - 0.01 || x0 > R[2] + 0.01 || y1 < R[1] - 0.01 || y0 > R[3] + 0.01)) return;
+                const cut = R && (x0 < R[0] - 0.05 || x1 > R[2] + 0.05 || y0 < R[1] - 0.05 || y1 > R[3] + 0.05); const S = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)); const disc = pg.round || (pg.arcs >= 1 && pg.closed && (pg.segs || 0) === 0 && pg.cx != null && Math.abs((pg.rx || 0) - (pg.ry || 0)) < 1e-6); const turned = Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6;
+                if (disc && !cut && (!turned || pg.rx === pg.ry)) { const c = tx(m, [pg.cx, pg.cy]), rx = pg.rx * S, ry = pg.ry * S; slide.addShape(pptx.ShapeType.ellipse, Object.assign({ x: X(c[0] - rx), y: Y(c[1] - ry), w: 2 * rx * k, h: 2 * ry * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : noLine, named(st))); n++; return; }
+                const axisRect = !cut && pg.closed && (P.length === 4 || P.length === 5) && P.every(p => (Math.abs(p[0] - x0) < 0.01 || Math.abs(p[0] - x1) < 0.01) && (Math.abs(p[1] - y0) < 0.01 || Math.abs(p[1] - y1) < 0.01));
+                if (axisRect && x1 - x0 > 0.01 && y1 - y0 > 0.01) { slide.addShape(pptx.ShapeType.rect, Object.assign({ x: X(x0), y: Y(y0), w: (x1 - x0) * k, h: (y1 - y0) * k }, st.fill ? { fill: st.fill } : {}, st.line ? { line: st.line } : noLine, named(st))); n++; return; }
+                drawPoly(P, pg.closed, st, R);
             });
         });
         root.querySelectorAll('text').forEach(el => {
             if (!visible(el) || !(el.textContent || '').replace(/\u200b/g, '').trim()) return; const m = el.getCTM(); if (!m) return; let bb; try { bb = el.getBBox(); } catch (e) { return; } if (!(bb.width > 0)) return;
             const cs = getComputedStyle(el); const fpx = parseFloat(cs.fontSize) || 12; const sc = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1; const col = svgColor(cs.fill) || { hex: '000000', alpha: 1 };
-            const rot = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI); const c = tx(m, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
-            const runs = []; const base = { fontFace: (cs.fontFamily || 'Arial').split(',')[0].replace(/['"]/g, '').trim() || 'Arial', fontSize: Math.max(4, Math.round(fpx * sc * k * 72 * 10) / 10), color: col.hex, bold: +cs.fontWeight >= 600 || cs.fontWeight === 'bold', italic: cs.fontStyle === 'italic' }; const see = Math.round(100 - 100 * col.alpha * opac(el)); if (see > 0) base.transparency = see;
+            const face = q => (q.fontFamily || 'Arial').split(',')[0].replace(/['"]/g, '').trim() || 'Arial'; const deco = (e, o) => { const d = getComputedStyle(e).textDecorationLine || ''; if (d.includes('underline')) o.underline = { style: 'sng' }; if (d.includes('line-through')) o.strike = 'sngStrike'; }; // these are not inherited, so they are collected on the way down
+            const rot = Math.round(Math.atan2(m.b, m.a) * 18000 / Math.PI) / 100; const c = tx(m, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
+            const runs = []; const base = { fontFace: face(cs), fontSize: Math.max(1, Math.round(fpx * sc * k * 72 * 10) / 10), color: col.hex, bold: +cs.fontWeight >= 600 || cs.fontWeight === 'bold', italic: cs.fontStyle === 'italic' }; const see = Math.round(100 - 100 * col.alpha * opac(el)); if (see > 0) base.transparency = see;
             const walk = (node, inh) => { node.childNodes.forEach(ch => {
                 if (ch.nodeType === 3) { const s = ch.textContent.replace(/\u200b/g, ''); if (s) runs.push({ text: s, options: Object.assign({}, inh) }); return; }
                 if (ch.nodeType !== 1) return; const s2 = getComputedStyle(ch); const o = Object.assign({}, inh); const sty = ch.getAttribute('style') || ''; const dy = parseFloat(ch.getAttribute('dy'));
                 if (/font-size:\s*70%/.test(sty) && Number.isFinite(dy)) { if (dy > 0) o.subscript = true; else if (dy < 0) o.superscript = true; }
-                if (+s2.fontWeight >= 600 || s2.fontWeight === 'bold') o.bold = true; if (s2.fontStyle === 'italic') o.italic = true; const cc = svgColor(s2.fill); if (cc) o.color = cc.hex;
+                o.bold = +s2.fontWeight >= 600 || s2.fontWeight === 'bold'; o.italic = s2.fontStyle === 'italic'; deco(ch, o);
+                const f2 = (parseFloat(s2.fontSize) || fpx) / (o.subscript || o.superscript ? 0.7 : 1); o.fontSize = Math.max(1, Math.round(f2 * sc * k * 72 * 10) / 10); o.fontFace = face(s2); const cc = svgColor(s2.fill); if (cc) o.color = cc.hex;
                 if (ch.classList && ch.classList.contains('line') && runs.length) runs[runs.length - 1].options.breakLine = true;
                 walk(ch, o); }); };
-            walk(el, base); if (!runs.length) return; const anchor = cs.textAnchor || el.getAttribute('text-anchor') || 'start';
-            const w = (bb.width * sc + fpx * sc * 0.6) * k, h = (bb.height * sc + fpx * sc * 0.25) * k;
-            slide.addText(runs, { x: place.x + c[0] * k - w / 2, y: place.y + c[1] * k - h / 2, w, h, margin: 0, align: anchor === 'middle' ? 'center' : anchor === 'end' ? 'right' : 'left', valign: 'middle', rotate: ((rot % 360) + 360) % 360, wrap: false, fontFace: base.fontFace, fontSize: base.fontSize, color: base.color }); n++;
+            deco(el, base); walk(el, base); if (!runs.length) return; const anchor = cs.textAnchor || el.getAttribute('text-anchor') || 'start';
+            const pad = fpx * sc * 0.6, w = (bb.width * sc + pad) * k, h = (bb.height * sc + fpx * sc * 0.25) * k; { const d = anchor === 'middle' ? 0 : anchor === 'end' ? -pad / 2 : pad / 2, l = Math.hypot(m.a, m.b) || 1; c[0] += d * m.a / l; c[1] += d * m.b / l; } // the text keeps the edge it is anchored to
+            slide.addText(runs, { x: place.x + c[0] * k - w / 2, y: place.y + c[1] * k - h / 2, w, h, margin: 0, align: anchor === 'middle' ? 'center' : anchor === 'end' ? 'right' : 'left', valign: 'middle', rotate: ((rot % 360) + 360) % 360, wrap: false, fontFace: base.fontFace, fontSize: base.fontSize, color: base.color, ...(runs.some(q => q.options.breakLine) ? { lineSpacing: Math.round(base.fontSize * 13) / 10 } : {}) }); n++;
         });
     } finally { host.remove(); }
     return n;
@@ -6746,9 +6775,10 @@ async function exportPptx() {
     try {
         await loadPptx(); const el = $('plot'); const S = graphSize(t); const W = parseNum($('exW').value) > 50 ? parseNum($('exW').value) : (S.W || el.clientWidth || 800), H = parseNum($('exH').value) > 50 ? parseNum($('exH').value) : (S.H || el.clientHeight || 600);
         const url = await graphImage('svg', 1, W, H); const svg = await svgUrlText(url);
-        const pptx = new PptxGenJS(); pptx.author = 'Advanced Data Analyzer'; pptx.title = t.name; const { slide, place } = pptxSlide(pptx, W, H);
+        const pptx = new PptxGenJS(); pptx.author = 'Advanced Data Analyzer'; pptx.title = t.name; let slide, place; if (printOf(t)) { pptx.defineLayout({ name: 'GRAPH', width: Math.max(1, W / 96), height: Math.max(1, H / 96) }); pptx.layout = 'GRAPH'; slide = pptx.addSlide(); place = { x: 0, y: 0, k: 1 / 96 }; } else ({ slide, place } = pptxSlide(pptx, W, H)); // in print size the slide has the size of the graph
+       
         const n = svgToSlide(pptx, slide, svg, place); if (!n) throw new Error('nothing to draw');
-        await pptx.writeFile({ fileName: safeName(t.name) + '_graph.pptx' }); toast(`PowerPoint downloaded: ${n} editable shapes and text boxes (bars, points, lines, labels). Ungroup is not needed – click any shape in PowerPoint to change it.`, 'success', 5200);
+        await savePptx(pptx, safeName(t.name) + '_graph.pptx'); toast(`PowerPoint downloaded: ${n} editable shapes and text boxes (bars, points, lines, labels). Ungroup is not needed – click any shape in PowerPoint to change it.`, 'success', 5200);
     } catch (err) { console.error(err); toast('PowerPoint export failed: ' + err.message + '. Check your internet connection (the PowerPoint library is downloaded the first time).', 'error', 6000); }
     finally { btns.forEach(b => b.disabled = false); }
 }
@@ -6762,7 +6792,7 @@ async function figPptx() {
             if (!p.fig) continue; const svg = await svgUrlText(await richToImage({ data: p.fig.data, layout: p.fig.layout }, { format: 'svg', width: b.w, height: b.h }));
             svgToSlide(pptx, slide, svg, { x: place.x + b.x * k, y: place.y + b.y * k, k }); }
         const lsz = D.lbl; P.forEach(p => { const b = p.b, lab = p.lab; if (lab && (p.fig || p.im)) slide.addText(lab, { x: place.x + (b.x + (D.mm ? 0 : 6)) * k, y: place.y + b.y * k, w: Math.max(0.2, lab.length * lsz * 0.7 * k), h: lsz * 1.2 * k, margin: 0, fontFace: D.fam, fontSize: Math.round(lsz * k * 720) / 10, bold: !!F.lblBold, color: '000000', valign: 'top', wrap: false }); });
-        await pptx.writeFile({ fileName: 'figure.pptx' }); toast('Figure downloaded as PowerPoint with editable shapes.', 'success');
+        await savePptx(pptx, 'figure.pptx'); toast('Figure downloaded as PowerPoint with editable shapes.', 'success');
     } catch (e) { console.error(e); toast('PowerPoint export failed: ' + e.message, 'warn', 5000); }
     finally { FIG.busy = false; btn.textContent = old; btn.disabled = false; }
 }
@@ -6979,7 +7009,7 @@ function setAxisCount(t, n) {
     const was = nAxes(t); n = Math.max(1, Math.min(4, n)); if (n === was) return; pushUndo(t); const g = t.graph; g.yAxes = g.yAxes || {};
     if (n > was) {
         const allOnOne = t.datasets.every((d, i) => dsAxis(t, i) === 1); g.nY = n;
-        for (let k = was + 1; k <= n; k++) g.yAxes[k] = { side: k % 2 === 0 ? 'right' : 'left' };
+        for (let k = was + 1; k <= n; k++) g.yAxes[k] = { side: k % 2 === 0 ? 'right' : 'left', log: !!g.yLog };
         const vis = t.datasets.map((d, i) => i).filter(i => !t.datasets[i].hidden);
         if (allOnOne) vis.forEach((ds, i) => { const k = Math.min(i, n - 1) + 1; if (k > 1) t.datasets[ds].axis = k; else delete t.datasets[ds].axis; });
         else for (let k = was + 1; k <= n; k++) { const count = a => vis.filter(i => dsAxis(t, i) === a).length; const ds = vis.slice().reverse().find(i => count(dsAxis(t, i)) > 1); if (ds != null) t.datasets[ds].axis = k; }
@@ -7141,7 +7171,7 @@ function bigTraces(t, g, lw) {
     else { const val = x => useQ ? x.q : x.p; let cap = 0; H.rows.forEach(x => { const v = val(x); if (v > 0) cap = Math.max(cap, -Math.log10(v)); }); pts = H.rows.filter(x => x.fc != null && val(x) != null).map(x => ({ h: x, x: x.fc, y: val(x) > 0 ? -Math.log10(val(x)) : (cap || 1) * 1.04, zero: val(x) === 0 })); xT = 'log<sub>2</sub> fold change'; yT = useQ ? '−log<sub>10</sub> adjusted P' : '−log<sub>10</sub> P'; }
     if (!pts.length) return msg('No rows with both a fold change and a P value yet.');
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; pts.forEach(p => { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; });
-    let RX, RY; if (ma) { const d = (x1 - x0 || 1) * 0.04; RX = [x0 - d, x1 + d]; const m = Math.max(Math.abs(y0), Math.abs(y1), H.lfc) * 1.12; RY = [-m, m]; } else { const m = Math.max(Math.abs(x0), Math.abs(x1), H.lfc) * 1.1; RX = [-m, m]; RY = [-y1 * 0.015, y1 * 1.12 || 1]; }
+    let RX, RY; if (ma) { const d = (x1 - x0 || 1) * 0.04; RX = [x0 - d, x1 + d]; const m = Math.max(Math.abs(y0), Math.abs(y1), H.lfc) * 1.12; RY = [-m, m]; } else { const m = Math.max(Math.abs(x0), Math.abs(x1), H.lfc) * 1.1; RX = [-m, m]; RY = [g.start0 !== false ? 0 : -y1 * 0.015, y1 * 1.12 || 1]; }
     const nz = (k, d) => { const v = uMin(k); return Stats.isNum(v) ? v : d; }; RX = [nz('xMin', RX[0]), nz('xMax', RX[1])]; RY = [nz('yMin', RY[0]), nz('yMax', RY[1])];
     const S = bigPlotSize(t); const W = Math.max(150, S.w - (g.legend === 'none' || g.legend === 'top' || g.legend === 'inside' ? 100 : 250)), Hh = Math.max(120, S.h - 100); const PX = p => (p.x - RX[0]) / (RX[1] - RX[0]) * W, PY = p => (RY[1] - p.y) / (RY[1] - RY[0]) * Hh;
     const size = +g.pointSize || 6; const sym = g.pointShape && g.pointShape !== 'auto' ? g.pointShape : 'circle';
@@ -7321,7 +7351,7 @@ function rangeOf(G, k) { // {lo, hi} in axis units (log10 on a log axis); fixed 
     let v = axValues(G, k); if (log) v = v.filter(x => x > 0).map(Math.log10); if (!v.length) return { lo: 0, hi: 1, log, fixed: false, empty: true };
     let [lo, hi] = minMax(v); if (lo === hi) { const d = log ? 0.5 : Math.abs(lo) * 0.5 || 1; lo -= d; hi += d; }
     const span = hi - lo; const marks = k !== 'x' || axTraces(G, k).some(t => t.type !== 'scatter' || String(t.mode || 'markers').includes('markers')); const pad = marks ? span * 0.05 : 0; const zero = ax.rangemode === 'tozero' && !log;
-    return { lo: zero && lo >= 0 ? 0 : lo - pad, hi: zero && hi <= 0 ? 0 : hi + pad, log, fixed: false };
+    return { lo: zero && lo >= 0 ? 0 : ax.rangemode === 'nonnegative' && !log ? Math.max(0, lo - pad) : lo - pad, hi: zero && hi <= 0 ? 0 : hi + pad, log, fixed: false };
 }
 function setRange(G, k, lo, hi) { const ax = G.layout[axName(k)]; ax.range = [lo, hi]; ax.autorange = false; }
 function userLim(E, k) { const g = E.graph; const s = k === 'x' ? { min: g.xMin, max: g.xMax } : k === 'y' ? { min: g.yMin, max: g.yMax } : ((g.yAxes || {})[k.slice(1)] || {}); return { mn: Stats.isNum(parseNum(s.min)), mx: Stats.isNum(parseNum(s.max)) }; }
@@ -7391,7 +7421,7 @@ function breakMarks(E, G, k, M) { // white gap with two slanted strokes on the a
 let plotHint = null; // the measured size, when a panel is drawn a second time
 function plotEst(E, G) { // size of the plotting area before anything is drawn (good to about 10 %)
     if (plotHint) return plotHint;
-    const S = bigPlotSize(E); const L = G.layout; const fs = +E.graph.fontSize || 14; const print = !!G.print; let r = print ? 8 : L.margin.r; if (L.showlegend && (L.legend.orientation || 'v') === 'v' && !(L.legend.x < 1 && L.legend.x >= 0)) r += 45 + 0.55 * (fs - 1) * Math.max(3, ...G.data.filter(t => t.showlegend !== false).map(t => plainText(t.name).length));
+    const S = bigPlotSize(E); const L = G.layout; const fs = +E.graph.fontSize || 14; const print = !!G.print; let r = print ? 8 : L.margin.r; if (L.showlegend && ((L.legend.orientation || 'v') === 'v' || G.legSide) && !(L.legend.x < 1 && L.legend.x >= 0)) r += 45 + 0.55 * (fs - 1) * Math.max(3, ...G.data.filter(t => t.showlegend !== false).map(t => plainText(t.name).length));
     const l = print ? fs * 4.2 : Math.max(L.margin.l, fs * 4.5), b = print ? fs * 3.6 : L.margin.b; return { w: Math.max(60, (S.w - l - r)), h: Math.max(50, S.h - L.margin.t - b) };
 }
 function axis33(E, G, k) {
@@ -7407,7 +7437,7 @@ function axis33(E, G, k) {
     const R = rangeOf(G, k); const px = plotEst(E, G); const len = k === 'x' ? px.w : px.h; const fs = (ax.tickfont && ax.tickfont.size) || +g.fontSize || 14; const goal = tickGoal(len, fs, k === 'x'); const B = s => boldIf(g, s); const lab = q => B(q.label != null ? plotText(q.label) : fmtNum(q.v, ac));
     if (list.vals.length && !log) { const vis = list.vals.filter(q => q.v >= Math.min(R.lo, R.hi) - 1e-12 && q.v <= Math.max(R.lo, R.hi) + 1e-12).length; if (vis < list.vals.length) G.warn.push(`${nm}: ${list.vals.length - vis} of the listed ticks lie outside the axis range.`); }
     if (brk.length) {
-        if (!R.fixed || R.soft) { const v = axValues(G, k), U = userLim(E, k); if (v.length) { const [a, z] = minMax(v.concat(list.vals.map(q => q.v))); const b0 = brk[0][0], b1 = brk[brk.length - 1][1]; if (!U.mn && !(ax.rangemode === 'tozero' && a >= 0) && a < b0) R.lo = a - (b0 - a) * 0.08; if (!U.mx && z > b1) R.hi = z + (z - b1) * 0.06; } }
+        if (!R.fixed || R.soft) { const v = axValues(G, k), U = userLim(E, k); if (v.length) { const [a, z] = minMax(v.concat(list.vals.map(q => q.v))); const b0 = brk[0][0], b1 = brk[brk.length - 1][1]; if (!U.mn && !(ax.rangemode === 'tozero' && a >= 0) && a < b0) { R.lo = a - (b0 - a) * 0.08; if (ax.rangemode === 'nonnegative' && a >= 0) R.lo = Math.max(0, R.lo); } if (!U.mx && z > b1) R.hi = z + (z - b1) * 0.06; } }
         const M = breakMap(R, brk, Math.max(0.012, Math.min(0.08, 8 / len)), num33(ac.brkPct));
         if (!M) G.warn.push(`${nm}: the break lies outside the axis range (${trimNum(+R.lo.toPrecision(3))} to ${trimNum(+R.hi.toPrecision(3))}).`);
         else {
@@ -7544,7 +7574,7 @@ function addLabels33(E, G) { // text labels: on the page (0 to 1 across the plot
 }
 
 /* ---------- legend: place, columns, box, own entries ---------- */
-const LEG_POS = [['auto', 'Auto'], ['right', 'Right'], ['top', 'Top'], ['bottom', 'Bottom'], ['inside', 'Inside, top left'], ['tr', 'Inside, top right'], ['bl', 'Inside, bottom left'], ['br', 'Inside, bottom right'], ['none', 'Hidden']];
+const LEG_POS = [['auto', 'Auto'], ['left', 'Left'], ['right', 'Right'], ['top', 'Top'], ['bottom', 'Bottom'], ['inside', 'Inside, top left'], ['tr', 'Inside, top right'], ['bl', 'Inside, bottom left'], ['br', 'Inside, bottom right'], ['none', 'Hidden']];
 function legend33(E, G) {
     const g = E.graph, L = G.layout, lg = isObj(g.lg) ? g.lg : {}; const S = g.dsStyle || {}; const items = (Array.isArray(lg.items) ? lg.items : []).filter(q => isObj(q) && String(q.text || '').trim()).concat(G.keys); let mode = G.legendMode; if (mode === 'none' && g.legend === 'auto' && (items.length)) mode = 'right';
     if (E.type === 'column' && mode !== 'none' && g.type !== 'ecdf') { const seen = new Set(); G.data.forEach(tr => { const m = /^d(\d+)$/.exec(tr.legendgroup || ''); if (!m || seen.has(m[1]) || !tr.name || (tr.marker && tr.marker.symbol === 'line-ew')) return; seen.add(m[1]); tr.showlegend = !(g.legend === 'auto' && items.length); }); }
@@ -7553,7 +7583,7 @@ function legend33(E, G) {
     G.keyInfo = items.map(q => q._ri != null ? { kind: 'ref', i: q._ri } : { kind: 'legi', i: lg.items.indexOf(q) }); items.forEach((q, i) => { const c = q.color || '#000000'; const kd = q.kind || 'line'; const line = { color: c, width: +q.width > 0 ? +q.width : lw * 1.2, dash: q.dash || 'solid' }; const sym = q.symbol || 'circle'; const open = /open/.test(sym); const tr = { type: 'scatter', x: [null], y: [null], name: plotText(q.text), showlegend: true, legendgroup: 'key' + i, hoverinfo: 'skip' };
         if (kd === 'box') Object.assign(tr, { mode: 'markers', marker: { symbol: 'square', size: Math.max(8, (+g.fontSize || 14) * 0.85), color: rgba(toHex(c), q.alpha ?? 1), line: { color: q.edge || c, width: q.edge ? lw : 0 } } }); else { tr.mode = kd === 'marker' ? 'markers' : kd === 'both' ? 'lines+markers' : 'lines'; if (kd !== 'marker') tr.line = line; if (kd !== 'line') tr.marker = { symbol: sym, size: +q.size > 0 ? +q.size : +g.pointSize || 7, color: c, line: { color: open ? c : '#000', width: open ? Math.max(1, lw) : Math.max(0.4, lw * 0.5) } }; } G.data.push(tr); });
     L.showlegend = mode !== 'none'; if (mode === 'none') return; const leg = L.legend; const place = { inside: [0.02, 0.98, 'left', 'top'], tr: [0.98, 0.98, 'right', 'top'], bl: [0.02, 0.02, 'left', 'bottom'], br: [0.98, 0.02, 'right', 'bottom'] }[mode];
-    if (!g.legendXY) { if (place) Object.assign(leg, { x: place[0], y: place[1], xanchor: place[2], yanchor: place[3] });
+    if (!g.legendXY) { if (place) Object.assign(leg, { x: ((d) => d[0] + place[0] * (d[1] - d[0]))(L.xaxis.domain || [0, 1]), y: place[1], xanchor: place[2], yanchor: place[3] });
         if (mode === 'bottom') { const px = plotEst(E, G); const fs = +g.fontSize || 14; const lines = G.cat ? Math.max(1, ...L.xaxis.ticktext.map(s => String(s).split('<br>').length)) : 1; const room = (L.xaxis.ticks ? 6 : 0) + 4 + ((L.xaxis.tickfont || {}).size || fs) * 1.3 * lines + (L.xaxis.title.text ? 10 + (L.xaxis.title.font.size || fs) * 1.4 : 0) + 4; Object.assign(leg, { orientation: 'h', x: 0.5, xanchor: 'center', y: -room / px.h, yanchor: 'top' }); } }
     if (+lg.size > 0) leg.font.size = +lg.size; if (lg.title) leg.title = { text: plotText(lg.title), font: { size: leg.font.size, family: g.font, color: '#000' } }; if (lg.box) { leg.bordercolor = '#000'; leg.borderwidth = Math.max(0.5, lw * 0.6); } if (lg.fill) leg.bgcolor = '#fff'; if (lg.reverse) leg.traceorder = 'reversed'; if (+lg.keyW >= 30) leg.itemwidth = Math.min(120, +lg.keyW);
     leg.tracegroupgap = lg.gap != null && lg.gap !== '' && Number.isFinite(+lg.gap) ? +lg.gap : G.print ? 1 : 10; const nc = Math.round(+lg.cols) || 0; if (nc > 0) { const nms = G.data.filter(t => t.showlegend !== false && t.name).map(t => textW(t.name, leg.font.size, g.font)); leg.orientation = 'h'; leg.entrywidthmode = 'pixels'; leg.entrywidth = Math.ceil(Math.max(20, ...nms)) + 6; if (nc === 1) leg.orientation = 'v'; else G.legCols = nc; }
@@ -7656,8 +7686,8 @@ function graphFigure(t, R) {
     const E0 = effTable(t); const V = printView(E0); const E = V.E; const G = buildGraph(E, R); if (E !== E0) SYNC_G.forEach(k => { if (k === 'vol' ? E0.graph.vol == null && E.graph.vol : E.graph[k] !== undefined) E0.graph[k] = E.graph[k]; });
     Object.assign(G, { E, print: V.P, warn: G.warn || [], need: {}, inv: {}, fwd: {}, mov: [], arrows: [], boxes: [], under: [], keys: [], tags: new Map() }); if (!E.annot.show || G.big) G.noBk = G.noBk || false;
     G.data.forEach(tr => { if (Array.isArray(tr.x) === false && tr.x == null) tr.x = []; const e = tr.error_y; if (e && Array.isArray(e.array) && tr.type !== 'bar') { const none = e.array.map((v, i) => !v && !(e.arrayminus && e.arrayminus[i])); if (none.some(Boolean)) { e.array = e.array.map((v, i) => none[i] ? 'none' : v); if (e.arrayminus) e.arrayminus = e.arrayminus.map((v, i) => none[i] ? 'none' : v); } } }); // a single value has no error bar
-    if (G.cat) reorderCats(E, G); if (!G.big) barValues(E, G); if (!G.noBk) addBrackets(E, R, G); addRefs(E, G); addLabels33(E, G); addCallouts(E, G); addDrawings(E, G); legend33(E, G);
-    G.data = G.under.filter(tr => tr.fill).concat(G.under.filter(tr => !tr.fill), G.data); AX_KEYS.forEach(k => { if (G.layout[axName(k)]) axis33(E, G, k); }); if (G.cat && G.layout.xaxis.tickmode === 'array') wrapCats(E, G);
+    cornerZero(E, G); if (G.cat) reorderCats(E, G); if (!G.big) barValues(E, G); if (!G.noBk) addBrackets(E, R, G); addRefs(E, G); addLabels33(E, G); addCallouts(E, G); addDrawings(E, G); legend33(E, G);
+    G.data = G.under.filter(tr => tr.fill).concat(G.under.filter(tr => !tr.fill), G.data); AX_KEYS.forEach(k => { if (G.layout[axName(k)]) axis33(E, G, k); }); legendSide(E, G); keepZeroPoints(E, G); if (G.cat && G.layout.xaxis.tickmode === 'array') wrapCats(E, G);
     const boxes = G.boxes.map(b => { G.layout.shapes.push(b.shape); G.tags.set(b.shape, b.a._lbl != null ? { lbl: b.a._lbl } : { call: b.a._call }); return Object.assign({}, b, { s: G.layout.shapes.length - 1 }); });
     printLook(E, G); const idx = new Map(G.layout.annotations.map((a, i) => [a, i])); const meta = G.layout.meta = Object.assign({}, G.layout.meta); if (E.annot.avoid !== false) { const mov = G.mov.map(m => { const o = Object.assign({}, m, { i: idx.get(m.a) }); delete o.a; return o; }).filter(m => m.i != null); if (mov.length) meta.mov = mov; } if (G.arrows.length) meta.arrows = G.arrows; if (boxes.length) meta.boxes = boxes.map(b => ({ s: b.s, i: idx.get(b.a), kind: b.kind }));
     G.shapeInfo = G.layout.shapes.map(q => G.tags.get(q) || null); G.traceRef = G.data.map(tr => tr._ref ?? null); G.layout.annotations.forEach(a => { if (a._val) a._vb = 1; delete a._val; }); G.data.forEach(tr => { delete tr._ref; }); return G;
@@ -7728,7 +7758,7 @@ const V_VALLBL = { on: V_BOOL, pos: vEnum('end', 'mid', 'base', 'above'), fmt: V
 const V_LG = { cols: V_NS, size: V_NS, title: V_STR, box: V_BOOL, fill: V_BOOL, reverse: V_BOOL, only: V_BOOL, keyW: V_NS, gap: V_NS, items: vArr(V_LEGI) };
 const V_PRINT = { on: V_BOOL, w: V_NS, h: V_NS, unit: vEnum('mm', 'cm', 'in'), pt: V_NS, tickPt: V_NS, dpi: V_NS, was: V_ANY };
 const V_DSS = { lw: V_NUM, size: V_NUM, symbol: V_STR, dash: vEnum(...DASHES.map(d => d[0])), alpha: V_NUM, mode: vEnum(...DS_MODES.map(d => d[0])), leg: V_BOOL };
-const V_GRAPH = { type: V_STR, gv: V_NUM, whisker: vEnum('tukey', 'minmax'), center: vEnum('mean', 'median'), err: vEnum('sd', 'sem', 'ci', 'range', 'iqr', 'none'), errTouched: V_BOOL, points: V_BOOL, connect: V_BOOL, showFit: V_BOOL, censorTicks: V_BOOL, percent: V_BOOL, palette: vEnum(...Object.keys(PALETTES)), colors: V_ANY, pointSize: V_NS, lineWidth: V_NS, barWidth: V_NS, fillAlpha: V_NS, pointShape: V_STR, title: V_STR, xTitle: V_STR, yTitle: V_STR, yMin: V_NS, yMax: V_NS, xMin: V_NS, xMax: V_NS, yLog: V_BOOL, xLog: V_BOOL, grid: V_BOOL, frame: V_BOOL, tickAngle: V_NS, legend: vEnum(...LEG_POS.map(l => l[0])), font: V_STR, fontSize: V_NS, boldAxes: V_BOOL, legendXY: V_ANY, lblStyle: V_ANY, dsStyle: vMap(V_DSS), ptStyle: V_ANY, titlePos: V_ANY, yAxes: vMap({ side: vEnum('left', 'right'), title: V_STR, min: V_NS, max: V_NS, log: V_BOOL, tick: V_NS, keep: V_ANY }), nY: V_NUM, vol: V_ANY, long: V_BOOL, width: V_NS, height: V_NS, xTick: V_NS, yTick: V_NS, xDtick: V_NS, yDtick: V_NS, xGrid: V_BOOL, yGrid: V_BOOL, xMinor: V_BOOL, yMinor: V_BOOL, minorTicks: V_BOOL, gridW: V_NS, gridColor: V_COLOR, majorDash: V_STR, minorColor: V_COLOR, minorW: V_NS, minorDash: V_STR, minorN: V_NS, xCat: V_BOOL, autoBar: V_BOOL, axisTint: V_BOOL, _was: V_ANY, ax: vObj({ x: vObj(V_AX), y: vObj(V_AX), y2: vObj(V_AX), y3: vObj(V_AX), y4: vObj(V_AX) }), print: vObj(V_PRINT), order: vEnum(...CAT_ORDERS.map(c => c[0])), orderList: V_ANY, dup: vEnum('', 'merge', 'keep'), gaps: vEnum('', 'join', 'gap'), lineOrder: vEnum('', 'x', 'row'), wrap: V_BOOL, valLbl: vObj(V_VALLBL), lg: vObj(V_LG) };
+const V_GRAPH = { type: V_STR, gv: V_NUM, whisker: vEnum('tukey', 'minmax'), center: vEnum('mean', 'median'), err: vEnum('sd', 'sem', 'ci', 'range', 'iqr', 'none'), errTouched: V_BOOL, points: V_BOOL, connect: V_BOOL, showFit: V_BOOL, start0: V_BOOL, censorTicks: V_BOOL, percent: V_BOOL, palette: vEnum(...Object.keys(PALETTES)), colors: V_ANY, pointSize: V_NS, lineWidth: V_NS, barWidth: V_NS, fillAlpha: V_NS, pointShape: V_STR, title: V_STR, xTitle: V_STR, yTitle: V_STR, yMin: V_NS, yMax: V_NS, xMin: V_NS, xMax: V_NS, yLog: V_BOOL, xLog: V_BOOL, grid: V_BOOL, frame: V_BOOL, tickAngle: V_NS, legend: vEnum(...LEG_POS.map(l => l[0])), font: V_STR, fontSize: V_NS, boldAxes: V_BOOL, legendXY: V_ANY, lblStyle: V_ANY, dsStyle: vMap(V_DSS), ptStyle: V_ANY, titlePos: V_ANY, yAxes: vMap({ side: vEnum('left', 'right'), title: V_STR, min: V_NS, max: V_NS, log: V_BOOL, tick: V_NS, keep: V_ANY }), nY: V_NUM, vol: V_ANY, long: V_BOOL, width: V_NS, height: V_NS, xTick: V_NS, yTick: V_NS, xDtick: V_NS, yDtick: V_NS, xGrid: V_BOOL, yGrid: V_BOOL, xMinor: V_BOOL, yMinor: V_BOOL, minorTicks: V_BOOL, gridW: V_NS, gridColor: V_COLOR, majorDash: V_STR, minorColor: V_COLOR, minorW: V_NS, minorDash: V_STR, minorN: V_NS, xCat: V_BOOL, autoBar: V_BOOL, axisTint: V_BOOL, _was: V_ANY, ax: vObj({ x: vObj(V_AX), y: vObj(V_AX), y2: vObj(V_AX), y3: vObj(V_AX), y4: vObj(V_AX) }), print: vObj(V_PRINT), order: vEnum(...CAT_ORDERS.map(c => c[0])), orderList: V_ANY, dup: vEnum('', 'merge', 'keep'), gaps: vEnum('', 'join', 'gap'), lineOrder: vEnum('', 'x', 'row'), wrap: V_BOOL, valLbl: vObj(V_VALLBL), lg: vObj(V_LG) };
 const V_ANNOT = { show: V_BOOL, hideNS: V_BOOL, nsV2: V_BOOL, style: vEnum('stars', 'p', 'both'), fontSize: V_NS, lineWidth: V_NS, hidden: V_ANY, custom: V_ANY, labels: vArr(V_LABEL), bracketY: V_ANY, textPos: V_ANY, textOverride: V_ANY, bkStyle: V_ANY, refs: vArr(V_REF), callouts: vArr(V_CALL), draw: vArr(V_DRAW), avoid: V_BOOL };
 
 function editDist(a, b) { a = a.toLowerCase(); b = b.toLowerCase(); const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const q = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } } return d[b.length]; }
@@ -7762,7 +7792,7 @@ function validateProject(p) {
 const S_AXIS = { title: V_STR, min: V_NUM, max: V_NUM, scale: vEnum('linear', 'log', 'log10', 'log2', 'ln'), ticks: V_ANY, labels: V_ANY, step: V_NUM, minor: V_ANY, format: vEnum('auto', 'plain', 'comma', 'si', 'power', 'sci', 'percent'), decimals: V_NUM, prefix: V_STR, suffix: V_STR, multiply: V_NUM, break: V_ANY, breakPercent: V_NUM, grid: V_BOOL, side: vEnum('left', 'right'), order: V_ANY, wrap: V_BOOL, angle: V_NUM, repeats: vEnum('merge', 'keep') };
 const S_SERIES = { name: V_STR, x: V_ANY, y: V_ANY, sd: V_ANY, sem: V_ANY, n: V_ANY, values: V_ANY, draw: vEnum('points', 'line', 'both', 'step', 'stepboth'), color: V_COLOR, symbol: V_STR, size: V_NUM, width: V_NUM, dash: vEnum(...DASHES.map(d => d[0])), opacity: V_NUM, axis: V_NUM, legend: V_BOOL };
 const S_LINE = { type: V_REF.kind, at: V_ANY, from: V_NS, to: V_NS, slope: V_NUM, intercept: V_NUM, percent: V_NUM, plusminus: V_NUM, label: V_STR, place: V_REF.lpos, side: V_REF.lside, color: V_COLOR, width: V_NUM, dash: V_REF.dash, opacity: V_NUM, legend: V_BOOL, axis: V_NUM, layer: V_REF.layer, size: V_NUM };
-const S_LEGEND = { place: vEnum('auto', 'right', 'top', 'bottom', 'inside', 'tr', 'bl', 'br', 'none'), x: V_NUM, y: V_NUM, columns: V_NUM, title: V_STR, box: V_BOOL, fill: V_BOOL, reverse: V_BOOL, only: V_BOOL, size: V_NUM, items: vArr(V_LEGI) };
+const S_LEGEND = { place: vEnum('auto', 'left', 'right', 'top', 'bottom', 'inside', 'tr', 'bl', 'br', 'none'), x: V_NUM, y: V_NUM, columns: V_NUM, title: V_STR, box: V_BOOL, fill: V_BOOL, reverse: V_BOOL, only: V_BOOL, size: V_NUM, items: vArr(V_LEGI) };
 const S_PLOT = { ada: V_ANY, name: V_STR, type: vEnum('xy', 'column', 'grouped'), graph: V_STR, title: V_STR, categories: V_ANY, series: vArr(S_SERIES), x: vObj(S_AXIS), y: vObj(S_AXIS), y2: vObj(S_AXIS), y3: vObj(S_AXIS), y4: vObj(S_AXIS), lines: vArr(S_LINE), labels: vArr(V_LABEL), callouts: vArr(V_CALL), draw: vArr(V_DRAW), legend: V_ANY, values: V_ANY, errorBars: V_GRAPH.err, center: V_GRAPH.center, points: V_BOOL, barWidth: V_NUM, fillOpacity: V_NUM, palette: V_GRAPH.palette, frame: V_BOOL, gaps: V_GRAPH.gaps, lineOrder: V_GRAPH.lineOrder, analysis: V_BOOL, brackets: V_BOOL, avoidOverlap: V_BOOL, size: V_ANY, font: V_ANY, lineWidth: V_NUM, pointSize: V_NUM, settings: V_ANY };
 const S_MARK = Object.assign({}, V_DRAW, { kind: vEnum('arrow', 'darrow', 'line', 'rect', 'round', 'ellipse', 'text'), text: V_STR, size: V_NS });
 const S_PANEL = Object.assign({}, S_PLOT, { image: V_STR, label: V_STR, marks: vArr(S_MARK), edges: V_ANY });
@@ -7836,7 +7866,7 @@ function axisBox(t) {
     let h = `<div class="ax-count" role="group" aria-label="Which axis">${L.map(([a, b]) => `<button type="button" class="${a === k ? '' : 'button-ghost'} btn-sm" data-axsel="${a}" aria-pressed="${a === k}">${b} axis</button>`).join('')}</div>`;
     h += fld(t, P + 'ticks', 'Ticks at', { ph: log ? 'auto, or 100 = 100%; 10 = 10%; 1 = 1%' : 'auto, or −20, −10, 0, 10, 30', tip: 'The exact values where ticks go, evenly spaced or not. Add “= text” to write your own label, and separate the ticks with ; then. Example: <b>250; 500; 1000 = 1k</b>' });
     h += '<div class="grid-2">' + fld(t, P + 'minor', 'Minor ticks at', { ph: 'auto', tip: 'Values for small ticks without a label, or <b>none</b>. A log axis has them at 2, 3 … 9 of each decade automatically.' }) + fld(t, P + 'fmt', 'Number format', { kind: 'select', opts: NUM_FORMATS }) + fld(t, P + 'dec', 'Decimals', { ph: 'auto', tip: 'Fixed number of decimals on every tick label.' }) + fld(t, P + 'mult', 'Multiply labels by', { ph: '1', tip: 'Changes only the numbers written on the axis, e.g. 0.001 to show ng as µg.' }) + fld(t, P + 'pre', 'Text before') + fld(t, P + 'suf', 'Text after', { ph: 'e.g. °C or  kDa' }) + '</div>';
-    if (log) h += fld(t, P + 'base', 'Log scale', { kind: 'select', opts: [['', 'Base 10'], ['2', 'Base 2 (1, 2, 4, 8…)'], ['e', 'Base e']] }); else h += '<div class="grid-2">' + fld(t, P + 'brk', 'Axis break', { ph: 'e.g. 20 to 80', tip: 'Leaves out a part of the axis and marks the gap. Several breaks: <b>20 to 80; 200 to 900</b>. Bars and lines show the same gap.' }) + fld(t, P + 'brkPct', 'Part below the break (%)', { ph: 'auto', tip: 'How much of the axis the part before the break takes, e.g. 60. Empty: the same scale on both sides, unless one part would become too small to read.' }) + '</div>';
+    if (logAllowed(t, k)) h += fld(t, 'logScale.' + k, 'Log scale' + (n > 1 && k !== 'x' ? ` of ${axTitleWord(k)}` : ''), { kind: 'select', def: log ? String((getPath(t, P + 'base')) || '10') : 'off', opts: [['off', 'Off (linear)'], ['10', 'Base 10'], ['2', 'Base 2 (1, 2, 4, 8…)'], ['e', 'Base e']], tip: 'For this axis only. “Logarithmic Y axis” above switches all Y axes together.' }); if (!log) h += '<div class="grid-2">' + fld(t, P + 'brk', 'Axis break', { ph: 'e.g. 20 to 80', tip: 'Leaves out a part of the axis and marks the gap. Several breaks: <b>20 to 80; 200 to 900</b>. Bars and lines show the same gap.' }) + fld(t, P + 'brkPct', 'Part below the break (%)', { ph: 'auto', tip: 'How much of the axis the part before the break takes, e.g. 60. Empty: the same scale on both sides, unless one part would become too small to read.' }) + '</div>';
     return box33('ax', 'Ticks, numbers and breaks', 'Exact tick positions, your own labels, number formats, minor ticks and axis breaks, for each axis.', h, true);
 }
 function catBox(t) {
@@ -8246,13 +8276,13 @@ function moreFields34(t, tg) { // everything except the text itself, its size an
         case 'val': { const P = 'graph.valLbl.'; return grid(fld(t, P + 'pos', 'Where', { kind: 'select', opts: [['end', 'Inside, at the top'], ['mid', 'Inside, in the middle'], ['base', 'Inside, at the base'], ['above', 'Above the bar']] }) + fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: `auto (${smallDef(t)})`, min: 4, max: 48, step: 1 }) + swatch34(t, P + 'color', 'Own colour', '#000000') + fld(t, P + 'fmt', 'Number format', { kind: 'select', opts: NUM_FORMATS }) + fld(t, P + 'dec', 'Decimals', { ph: 'auto' }) + fld(t, P + 'suf', 'Text after', { ph: 'e.g. %' })) + fld(t, P + 'turn', 'Turn the text when a bar is narrow', { kind: 'check' }); }
         case 'vl': return grid(fld(t, 'graph.vol.lblSize', 'Text size of all names (px)', { kind: 'step', min: 4, max: 48, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) }));
         case 'volg': return grid(fld(t, 'graph.vol.c' + tg.k, 'Colour of the points', { kind: 'color' }) + fld(t, 'graph.pointShape', 'Point shape', { kind: 'select', opts: SYMS33 }) + fld(t, 'graph.pointSize', 'Point size (px)', { kind: 'step', min: 1, max: 40, step: 1 }) + fld(t, 'graph.lg.size', 'Legend text size (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }));
-        case 'legend': { const P = 'graph.lg.'; return grid(fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }) + fld(t, P + 'cols', 'Columns', { kind: 'step', ph: 'auto', min: 1, max: 12, step: 1 }) + fld(t, P + 'gap', 'Space between entries (px)', { kind: 'step', ph: 'auto', min: 0, max: 60, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) })) + `<div class="gb-row" style="grid-template-columns:1fr 1fr 1fr">${fld(t, P + 'box', 'Border', { kind: 'check' })}${fld(t, P + 'fill', 'White fill', { kind: 'check' })}${fld(t, P + 'reverse', 'Reverse', { kind: 'check' })}</div>`; }
+        case 'legend': { const P = 'graph.lg.'; return grid(fld(t, 'graph.legend', 'Where', { kind: 'select', opts: legOpts(t), def: 'auto' }) + fld(t, P + 'size', 'Text size (px)', { kind: 'step', ph: 'auto', min: 4, max: 48, step: 1 }) + fld(t, P + 'cols', 'Columns', { kind: 'step', ph: 'auto', min: 1, max: 12, step: 1 }) + fld(t, P + 'gap', 'Space between entries (px)', { kind: 'step', ph: 'auto', min: 0, max: 60, step: 1 }) + fld(t, 'graph.font', 'Font of the graph', { kind: 'select', opts: FONTS34.slice(1) })) + `<div class="gb-row" style="grid-template-columns:1fr 1fr 1fr">${fld(t, P + 'box', 'Border', { kind: 'check' })}${fld(t, P + 'fill', 'White fill', { kind: 'check' })}${fld(t, P + 'reverse', 'Reverse', { kind: 'check' })}</div>`; }
         case 'legi': { const P = `graph.lg.items.${tg.i}.`; const q = getPath(t, P.slice(0, -1)) || {}; return grid(fld(t, P + 'kind', 'Key', { kind: 'select', opts: [['line', 'Line'], ['marker', 'Point'], ['both', 'Line and point'], ['box', 'Filled box']] }) + fld(t, P + 'color', 'Colour', { kind: 'color' }) + (q.kind === 'marker' || q.kind === 'both' ? fld(t, P + 'symbol', 'Shape', { kind: 'select', opts: SYMS33 }) + fld(t, P + 'size', 'Point size (px)', { kind: 'step', ph: 'auto', min: 1, max: 40, step: 1 }) : '') + (q.kind === 'marker' || q.kind === 'box' ? '' : fld(t, P + 'dash', 'Line style', { kind: 'select', opts: DASHES }) + fld(t, P + 'width', 'Line width (px)', { kind: 'step', ph: 'auto', min: 0.25, max: 12, step: 0.25 }))); }
     }
     return '';
 }
 function writeField34(t, el) { // one field -> the table; false when the value cannot be used yet
-    if (el.dataset.pon) { setPath(t, el.dataset.pon, el.checked ? el.dataset.def : undefined); return true; } const p = el.dataset.p; if (!p) return false; let v = el.type === 'checkbox' ? el.checked : el.value; if (el.dataset.num && v !== '') { const n = num33(v); if (!Number.isFinite(n)) return false; v = n; if (el.type === 'number') { if (el.min !== '' && n < +el.min) return false; if (el.max !== '' && n > +el.max) v = +el.max; } } setPath(t, p, v); return true;
+    if (el.dataset.pon) { setPath(t, el.dataset.pon, el.checked ? el.dataset.def : undefined); return true; } const p = el.dataset.p; if (!p) return false; if (p.startsWith('logScale.')) { const k = p.slice(9); setLog(t, k, el.value !== 'off'); if (el.value !== 'off') setPath(t, `graph.ax.${k}.base`, el.value === '10' ? undefined : el.value); setTimeout(() => { syncPanels(); renderYAxesBox(t); }, 0); return true; } if (p === 'graph.legend') { if (el.value === 'moved') return false; t.graph.legendXY = null; t.graph.legend = el.value; setTimeout(syncPanels, 0); return true; } let v = el.type === 'checkbox' ? el.checked : el.value; if (el.dataset.num && v !== '') { const n = num33(v); if (!Number.isFinite(n)) return false; v = n; if (el.type === 'number') { if (el.min !== '' && n < +el.min) return false; if (el.max !== '' && n > +el.max) v = +el.max; } } setPath(t, p, v); return true;
 }
 const ITEM_LISTS = { call: 'callouts', label: 'labels', ref: 'refs', draw: 'draw' };
 function labelBox34(t) {
@@ -8337,6 +8367,69 @@ document.addEventListener('DOMContentLoaded', () => setTimeout(initPick34, 0));
 if (document.readyState !== 'loading') setTimeout(initPick34, 0);
 function lePlacePanel(tg) { // the editor moves to the left when it would cover what is being edited
     const m = $('lblEditModal'), c = m.querySelector('.modal-content'); m.classList.remove('to-left'); const n = nodesOf34(tg); if (!n.length || getComputedStyle(m).justifyContent !== 'flex-end') return; const p = c.getBoundingClientRect(); const R = n.map(e => e.getBoundingClientRect()).filter(r => r.width || r.height); if (!R.length) return; const x0 = Math.min(...R.map(r => r.left)), x1 = Math.max(...R.map(r => r.right)); if (x1 > p.left && (x0 + x1) / 2 > p.left - 60 && x0 > p.width + 40) m.classList.add('to-left');
+}
+
+/* =====================================================================
+   3.5: axes that meet at zero, legend places, log scale per axis
+   ===================================================================== */
+const loZero = (g, lo, hi) => g.start0 !== false && lo >= 0 && lo - (hi - lo) * 0.05 <= 0 ? 0 : lo; // where an automatic range starts when only the other end was typed
+function cornerZero(E, G) { // an automatic range never goes below zero when no value does
+    if (E.graph.start0 === false || G.big) return;
+    AX_KEYS.forEach(k => { const ax = G.layout[axName(k)]; if (!ax || ax.type === 'log' || (k === 'x' && G.cat) || (ax.rangemode || 'normal') !== 'normal') return; const v = axValues(G, k); if (v.length && minMax(v)[0] >= 0) ax.rangemode = 'nonnegative'; });
+}
+function keepZeroPoints(E, G) { // points that lie on an axis at zero are drawn whole
+    if (E.graph.start0 === false || G.big) return;
+    const at0 = k => { const ax = G.layout[axName(k)]; if (!ax || ax.type === 'log' || (k === 'x' && G.cat)) return false; return Array.isArray(ax.range) && ax.autorange !== true ? ax.range[0] === 0 : ax.rangemode === 'nonnegative' || ax.rangemode === 'tozero'; };
+    G.data.forEach(tr => { if (tr.type !== 'scatter' || !String(tr.mode || 'markers').includes('markers') || !Array.isArray(tr.x) || tr.x.length > 2000) return; const yk = tr.yaxis || 'y'; const near = (a, k) => { const v = axNums(a || []); const m = Math.max(...axValues(G, k).map(Math.abs), 0); return v.some(q => q >= 0 && q <= m * 0.05); }; if ((at0('x') && near(tr.x, 'x')) || (at0(yk) && near(tr.y, yk))) tr.cliponaxis = false; });
+}
+function legNow(t) { return t.graph.legendXY && t.graph.legend !== 'none' ? 'moved' : t.graph.legend; }
+function legOpts(t) { return (legNow(t) === 'moved' ? [['moved', 'Moved by hand']] : []).concat(LEG_POS); }
+function sideRoom(E, G, side) { // px taken by the outermost Y axis on one side: ticks, numbers and title
+    const L = G.layout; let best = null, pos = 0; AX_KEYS.filter(k => k !== 'x').forEach(k => { const ax = L[axName(k)]; if (!ax || (ax.side || 'left') !== side) return; const p = ax.anchor === 'free' ? ax.position : side === 'left' ? ((L.xaxis.domain || [0])[0]) : ((L.xaxis.domain || [0, 1])[1]); if (best == null || (side === 'left' ? p < pos : p > pos)) { best = k; pos = p; } });
+    if (best == null) return 0; const ax = L[axName(best)]; const fs = (ax.tickfont && ax.tickfont.size) || +E.graph.fontSize || 14; const title = ax.title && ax.title.text ? (ax.title.font && ax.title.font.size) || fs + 2 : 0;
+    const R = rangeOf(G, best); let w; if (Array.isArray(ax.ticktext) && ax.tickmode === 'array') w = Math.max(0, ...ax.ticktext.map(s => textW(s, fs, E.graph.font, E.graph.boldAxes))); else { const m = Math.max(Math.abs(R.lo), Math.abs(R.hi)), sp = R.hi - R.lo; const dec = R.log ? 0 : Math.max(0, -Math.floor(Math.log10(sp / 5) + 0.15)); w = textW(R.log ? '10000' : (R.lo < 0 ? '−' : '') + '8'.repeat(m >= 1e4 ? 5 : String(Math.floor(m)).length) + (dec ? '.' + '8'.repeat(Math.min(6, dec)) : ''), fs, E.graph.font, E.graph.boldAxes); }
+    return 8 + w + (title ? 12 + title * 1.3 : 0) + 8;
+}
+function legendSide(E, G) { // a legend to the left of the Y axis, or to the right of a second Y axis
+    const g = E.graph, L = G.layout, leg = L.legend; if (!L.showlegend || g.legendXY || !leg || (g.legend !== 'left' && g.legend !== 'right')) return; const room = sideRoom(E, G, g.legend); G.legSide = true; const fs = leg.font.size, names = G.data.filter(q => q.showlegend !== false && q.name); const nc = Math.min(G.legCols || 1, names.length || 1); const wide = Math.max(20, ...names.map(q => textW(q.name, fs, g.font))), ttl = leg.title && leg.title.text ? textW(leg.title.text, fs, g.font) + 8 : 0; const legW = nc > 1 ? nc * (wide + 46) + ttl : Math.max(wide + 46, ttl);
+    const S = bigPlotSize(E); const px = { w: Math.max(60, S.w - legW - room - (g.legend === 'left' ? Math.max(14, sideRoom(E, G, 'right')) : sideRoom(E, G, 'left'))) };
+    if (g.legend === 'left') Object.assign(leg, { x: -room / px.w, xanchor: 'right', y: 1, yanchor: 'top' }); else Object.assign(leg, { x: room ? 1 + room / px.w : 1.02, xanchor: 'left', y: 1, yanchor: 'top' });
+}
+/* log scale: one axis, or all Y axes at once */
+function logAllowed(t, k) { if (isBig(t)) return false; if (k === 'x') return t.type === 'xy' && !xyIsCat(t) && !['xybar', 'xystack'].includes(t.graph.type) || t.graph.type === 'ecdf'; return t.graph.type !== 'ecdf'; }
+function setLog(t, k, on) { const g = t.graph; on = !!on; if (k === 'x') { g.xLog = on; return; } if (k === 'y' || k === 'all') g.yLog = on; const n = nAxes(t); for (let j = 2; j <= n; j++) if (k === 'all' || k === 'y' + j) { g.yAxes = g.yAxes || {}; g.yAxes[j] = Object.assign({}, g.yAxes[j], { log: on }); } if (k !== 'x') t.annot.bracketY = {}; }
+function syncLog(t) { // the switch for all Y axes: on, off, or mixed
+    const n = multiYOn(t) ? nAxes(t) : 1; const on = [!!t.graph.yLog]; for (let j = 2; j <= n; j++) on.push(!!((t.graph.yAxes || {})[j] || {}).log); const all = on.every(Boolean), any = on.some(Boolean);
+    document.querySelectorAll('[data-g="yLog"]').forEach(el => { el.checked = all; el.indeterminate = any && !all; const s = el.closest('label').querySelector('.all-y'); if (s) s.textContent = n > 1 ? ' (all Y axes)' : ''; });
+}
+/* settings that the chosen graph does not use are not shown */
+const UNUSED = { palette: ['volcano', 'ma', 'phist', 'gvolcano', 'gma'], pointSize: ['phist', 'gheat', 'grouped', 'contstack'], pointShape: ['phist', 'gheat', 'grouped', 'contstack', 'km', 'kmfrac', 'kmdeath'], xMin: ['xybar', 'xystack'], xMax: ['xybar', 'xystack'], yLog: ['ecdf'], err: ['box', 'violin', 'beforeafter', 'gbox'], center: ['box', 'violin', 'beforeafter', 'gbox'], barWidth: ['grouped', 'beforeafter', 'gdots', 'ginter'], fillAlpha: ['dots', 'beforeafter', 'gdots', 'ginter'], points: ['beforeafter', 'ginter'], yMin: ['gheat'], yMax: ['gheat'] };
+function hideUnused(t) { const type = t.type === 'contingency' && t.graph.type === 'stacked' ? 'contstack' : t.graph.type; Object.keys(UNUSED).forEach(k => document.querySelectorAll(`#tab-graph [data-g="${k}"]`).forEach(el => { const f = el.type === 'checkbox' ? el.closest('label') : el.closest('.field'); if (f) f.classList.toggle('na35', UNUSED[k].includes(type)); })); }
+
+/* ---------- PowerPoint: cutting lines and areas to the plot, exact dashes ---------- */
+function clipArea(P, R) { // Sutherland–Hodgman
+    let A = P; [[0, R[0], 1], [0, R[2], -1], [1, R[1], 1], [1, R[3], -1]].forEach(([c, v, s]) => { const out = []; A.forEach((p, i) => { const q = A[(i + 1) % A.length]; const a = (p[c] - v) * s >= 0, b = (q[c] - v) * s >= 0; const at = () => { const u = (v - p[c]) / (q[c] - p[c]); return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }; if (a) out.push(p); if (a !== b) out.push(at()); }); A = out; }); return A;
+}
+function clipLine(P, R) { // -> the pieces of a line inside a rectangle
+    const out = []; let cur = null; for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1], d = [b[0] - a[0], b[1] - a[1]]; let u0 = 0, u1 = 1, ok = true; [[-d[0], a[0] - R[0]], [d[0], R[2] - a[0]], [-d[1], a[1] - R[1]], [d[1], R[3] - a[1]]].forEach(([p, q]) => { if (!ok) return; if (Math.abs(p) < 1e-12) { if (q < 0) ok = false; return; } const r = q / p; if (p < 0) { if (r > u1) ok = false; else u0 = Math.max(u0, r); } else if (r < u0) ok = false; else u1 = Math.min(u1, r); });
+        if (!ok) { cur = null; continue; } const s = [a[0] + d[0] * u0, a[1] + d[1] * u0], e = [a[0] + d[0] * u1, a[1] + d[1] * u1]; if (!cur || u0 > 0) { cur = [s]; out.push(cur); } cur.push(e); if (u1 < 1) cur = null; } return out.filter(q => q.length > 1);
+}
+function pptxExact(xml) { // what the library cannot write: dash lengths, square corners, the height of sub- and superscripts
+    xml = xml.replace(/<p:(sp|cxnSp)>[\s\S]*?<\/p:\1>/g, sp => { const m = /name="dash:([\d-]+)"/.exec(sp); if (!m) return sp; const d = m[1].split('-').map(Number); let ds = ''; for (let i = 0; i + 1 < d.length; i += 2) ds += `<a:ds d="${d[i] * 1000}" sp="${d[i + 1] * 1000}"/>`; return sp.replace(m[0], 'name="Line"').replace(/<a:prstDash val="[^"]*"\s*\/>/, `<a:custDash>${ds}</a:custDash>`); });
+    return xml.replace(/<a:ln\b[^>]*>(?:(?!<\/a:ln>)[\s\S])*<\/a:ln>/g, ln => /<a:(miter|round|bevel|noFill)/.test(ln) ? ln : ln.replace(/(<a:prstDash [^>]*\/>|<\/a:custDash>)/, '$1<a:miter lim="800000"/>')).replace(/baseline="-40000"/g, 'baseline="-21000"').replace(/baseline="30000"/g, 'baseline="42000"');
+}
+async function savePptx(pptx, name) {
+    let blob = await pptx.write({ outputType: 'blob' }); try { if (window.JSZip) { const z = await window.JSZip.loadAsync(blob); for (const f of Object.keys(z.files).filter(q => /^ppt\/slides\/slide\d+\.xml$/.test(q))) z.file(f, pptxExact(await z.file(f).async('string'))); blob = await z.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }); } } catch (e) { console.warn('PowerPoint: standard dashes are used', e); }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return blob;
+}
+
+/* ---------- a dragged legend stays where it was dropped, also when the plot then gets wider ---------- */
+let legDrop = null;
+const legRect = () => { const el = $('plot'), q = el && el.querySelector('g.legend'); if (!q) return null; const a = q.getBoundingClientRect(), b = el.getBoundingClientRect(); return { l: a.left - b.left, t: a.top - b.top }; };
+document.addEventListener('mouseup', () => { if (!state.editLabels) return; const q = legRect(); legDrop = q ? Object.assign(q, { go: 0 }) : null; }, true);
+function keepLegDrop(t, el) {
+    const D = legDrop; if (!D || !D.go || !t.graph.legendXY || printOf(t)) return; const q = legRect(), S = (el._fullLayout || {})._size; if (!q || !S || !(S.w > 0) || !(S.h > 0)) return; const dx = q.l - D.l, dy = q.t - D.t; if (Math.hypot(dx, dy) < 1.5) { D.go = 0; return; }
+    D.go--; const z = t.graph.legendXY; t.graph.legendXY = Object.assign({}, z, { x: Math.max(-2, Math.min(3, z.x - dx / S.w)), y: Math.max(-2, Math.min(3, z.y + dy / S.h)) }); setTimeout(() => { if (active() === t) renderGraph(t, state.result); }, 0);
 }
 </script>
 </body>
