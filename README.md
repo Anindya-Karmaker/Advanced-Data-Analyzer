@@ -45,6 +45,10 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 
 ### What's new in v3.5
 
+- **Commas in numbers**: `1,234` is read as 1.234 (decimal comma). A note appears when the meaning is not clear, and a setting switches to thousands separators.
+- **Left-out cells are named**: entries such as `15.5 mg` or `<LOD` are listed in the results and under the graph.
+- **Exact Spearman P values** for up to 10 pairs.
+- **Curve fits that mean nothing are called ambiguous**, with the parameters named. A new XY table uses a straight line until the data determine a dose–response curve.
 - **Connected points and the fitted curve** can be shown at the same time.
 - **Axes meet at zero**: graphs that start at zero have 0,0 exactly in the corner where the axes meet. A checkbox in the Graph tab, on by default, turns this off.
 - **Legend**: left, right, top, bottom or inside, in the Graph tab and in the legend editor. Choosing a place also works after the legend was edited or moved by hand, and a moved legend stays where you drop it.
@@ -156,12 +160,67 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 - Export graphs as PNG/JPEG (up to 4×) or SVG, copy graphs to the clipboard, export results and data as CSV, copy results straight into Excel or Word.
 - Projects with many tables are auto-saved in the browser and can be saved/opened as a single `.json` file.
 
-### Verified statistics
-Every test was checked against SciPy and statsmodels on reference data sets (t tests, Mann–Whitney, Wilcoxon, ANOVA, Welch's ANOVA, Brown–Forsythe, Bartlett, Tukey, Dunnett, Kruskal–Wallis, Friedman, repeated-measures and two-way ANOVA, correlation, regression, 4-parameter logistic fit, chi-square, Fisher's exact test, log-rank and Gehan–Breslow–Wilcoxon).
+## ✅ Compared with SciPy and statsmodels
+
+The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels 0.15.0, NumPy): **85 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
+
+| Test | Data set | Values | ADA | SciPy / statsmodels |
+|---|---|---|---|---|
+| Unpaired t test | PlantGrowth, ctrl vs trt2 | t, P | 2.134, 0.046851 | 2.134, 0.046851 |
+| Welch's t test | ToothGrowth, OJ vs VC | t, df, P | 1.9153, 55.309, 0.060635 | 1.9153, 55.309, 0.060635 |
+| Paired t test | sleep | t, P, 95% CI from, to | 4.0621, 0.0028329, 0.70011, 2.4599 | 4.0621, 0.0028329, 0.70011, 2.4599 |
+| Mann–Whitney (exact) | PlantGrowth, ctrl vs trt2 | P | 0.063013 | 0.063013 |
+| One-way ANOVA | PlantGrowth | F, P | 4.8461, 0.01591 | 4.8461, 0.01591 |
+| Tukey | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.39087, 0.198, 0.012006 | 0.39087, 0.198, 0.012006 |
+| Kruskal–Wallis | PlantGrowth | H, P | 7.9882, 0.018424 | 7.9882, 0.018424 |
+| Repeated-measures ANOVA | Orange | F, P | 85.86, <0.0001 | 85.86, <0.0001 |
+| Two-way ANOVA | mtcars, cyl × am (unbalanced) | F row, P row, F column, P column, F interaction, P interaction | 22.321, <0.0001, 3.2484, 0.083101, 1.3832, 0.26861 | 22.321, <0.0001, 3.2484, 0.083101, 1.3832, 0.26861 |
+| Pearson correlation | mtcars, wt vs mpg | r, P, 95% CI from, to | -0.86766, <0.0001, -0.93383, -0.74409 | -0.86766, <0.0001, -0.93383, -0.74409 |
+| Linear regression | mtcars, mpg on wt | slope, intercept, R², P | -5.3445, 37.285, 0.75283, <0.0001 | -5.3445, 37.285, 0.75283, <0.0001 |
+| 4-parameter dose–response | ryegrass | EC50, SE EC50, Hill slope (size) | 3.058, 0.18583, 2.9822 | 3.058, 0.18583, 2.9822 |
+| Fisher's exact test | mtcars, am × vs | P | 0.4727 | 0.4727 |
+| Log-rank | leukemia | χ², P | 3.3964, 0.065339 | 3.3964, 0.065339 |
+
+<details>
+<summary><b>Show the other tests</b></summary>
+
+| Test | Data set | Values | ADA | SciPy / statsmodels |
+|---|---|---|---|---|
+| Mann–Whitney (ties) | ToothGrowth, OJ vs VC | P | 0.064491 | 0.064491 |
+| Wilcoxon signed-rank (exact) | PlantGrowth, trt2 − ctrl by row | P | 0.13086 | 0.13086 |
+| Shapiro–Wilk | ToothGrowth, VC | W, P | 0.96567, 0.42845 | 0.96567, 0.42845 |
+| D'Agostino–Pearson | mtcars, mpg | K², P | 2.7141, 0.25741 | 2.7141, 0.25741 |
+| Welch's ANOVA | PlantGrowth | F, P | 5.181, 0.017393 | 5.181, 0.017393 |
+| Brown–Forsythe | PlantGrowth | F, P | 1.1192, 0.34123 | 1.1192, 0.34123 |
+| Bartlett | PlantGrowth | χ², P | 2.8786, 0.2371 | 2.8786, 0.2371 |
+| Dunnett | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2 | 0.32269, 0.15348 | 0.32273, 0.15346 |
+| Holm–Šídák | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.19439, 0.16768, 0.013318 | 0.19439, 0.16768, 0.013318 |
+| Bonferroni | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.58316, 0.26305, 0.013378 | 0.58316, 0.26305, 0.013378 |
+| Friedman | Orange | Q, P | 29.914, <0.0001 | 29.914, <0.0001 |
+| Two-way ANOVA | warpbreaks (balanced) | F row, P row, F column, P column, F interaction, P interaction | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 |
+| Spearman correlation | mtcars, wt vs mpg (n = 32) | r, P | -0.88642, <0.0001 | -0.88642, <0.0001 |
+| Spearman correlation (exact) | sleep, group 1 vs 2 (n = 10) | r | 0.78182 | 0.78182 |
+| Spearman correlation (exact) | sleep, group 1 vs 2 (n = 10) | P | 0.010531 | 0.010531 |
+| Michaelis–Menten fit | Puromycin, treated | Vmax, Km, SE Vmax, SE Km | 212.68, 0.064121, 6.9472, 0.0082809 | 212.68, 0.064121, 6.9472, 0.0082809 |
+| Chi-square | HairEyeColor | χ², P | 138.29, <0.0001 | 138.29, <0.0001 |
+| Gehan–Breslow–Wilcoxon | leukemia | χ², P | 2.7233, 0.098893 | 2.7233, 0.098893 |
+| Kaplan–Meier median | leukemia | maintained, nonmaintained | 31, 23 | 31, 23 |
+
+</details>
+
+**Good to know**
+- P values below 0.0001 are shown as "<0.0001", as in the program. For extremely small P values (below about 10⁻¹²) the two can differ in the last digits, or ADA can reach 0.
+- Dunnett P values differ by up to 0.00004, because SciPy estimates them by random sampling.
+- Spearman P values are exact for up to 10 pairs (checked against all 3,628,800 permutations). For more pairs ADA uses the t approximation, the default in SciPy. With few pairs that approximation is too small, so SciPy's default differs there: for n = 6 and r = 0.943 it gives 0.0048, the exact value is 0.0167.
+- Two-way ANOVA uses Type III sums of squares, also when groups have different sizes.
 
 ## ⚙️ How to Use
 
 No installation needed.
+
+> **⚠️ Commas in numbers:** a single comma is read as a **decimal comma**, as is common in much of Europe. `12,5` means 12.5, and `1,234` means **1.234**, not 1234. If your commas separate thousands, choose **Thousands separator** under **📁 Data → Commas in numbers**, or remove them before the analysis. Numbers with only one possible meaning (`1,234,567`, `1,234.5`, `1.234,5`) are always read that way, and a note appears in the results when the meaning is not clear.
+>
+> **Cells that are not numbers**, such as `15.5 mg` or `<LOD`, are red in the table and left out. The results list them.
 
 1. Open the **live tool** (link above), or download `index.html` and `logo.png` and open `index.html` in Chrome, Edge, Firefox or Safari.
 2. New here? Click **🎓 Tour** for a 1-minute guided walkthrough.
