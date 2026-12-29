@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.5
+# Advanced Data Analyzer (ADA) v3.6
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -9,7 +9,7 @@
 > **🔒 Privacy at a glance**
 > - **Your data never leaves your computer.** Everything you enter, import or open is processed only in your browser. Nothing is uploaded, sold or shared.
 > - **Internet connection:** needed when the page opens (to download the program libraries) and the first time in a session you import an Excel file or read a table from a picture. After that, calculations work offline.
-> - **Cookies:** one optional visitor counter, used **only to count new and returning visitors**. It loads only after you accept the privacy notice, can be switched off at any time, and is never loaded when your browser sends a Global Privacy Control signal. Details: [Privacy](#-privacy).
+> - **Visitor counter:** one, optional, without cookies, used **only to count new and returning visitors**. It loads only after you accept the privacy notice, can be switched off at any time, and is never loaded when your browser sends a Global Privacy Control signal. Details: [Privacy](#-privacy).
 > - **Commercial use** needs written permission from the developer, Anindya Karmaker ([anindyakarmaker1996@gmail.com](mailto:anindyakarmaker1996@gmail.com)).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25439543.svg)](https://doi.org/10.5281/zenodo.25439543)
@@ -38,10 +38,31 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 | ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits |
 | ![Drawing tools](screenshots/24-drawing-tools.png) **Drawing tools**, a callout, the identity line and a ±10% band | ![Figure in print size](screenshots/25-print-size-figure.png) **Figure in print size**: panels in line, with a drawing on a gel picture |
 | ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings | ![Edit any label](screenshots/27-edit-any-label.png) **✏️ Edit labels**: a callout with its text, font, shape and arrow settings |
-| ![Annotate settings](screenshots/28-annotate-settings.png) **Annotate tab** with the same settings for every label | |
+| ![Annotate settings](screenshots/28-annotate-settings.png) **Annotate tab** with the same settings for every label | ![Example gallery](screenshots/29-example-gallery.png) **🖼 Example gallery** with 24 ready-made graphs |
+| ![Bubble plot](screenshots/30-bubble-plot-kegg.png) **Bubble plot** of KEGG terms: gene ratio, gene count and adjusted P | ![Export dialog](screenshots/31-export-dialog.png) **⬇ Export**: file name, format and dpi in one place |
+| ![Nested table](screenshots/32-nested-table.png) **Nested table** with a nested one-way ANOVA | ![Donut charts](screenshots/33-donut-charts.png) **Donut charts** of a Parts of whole table |
+| ![Horizontal bars](screenshots/34-horizontal-bars.png) **Horizontal bars** with brackets | ![Confidence bands](screenshots/35-confidence-bands.png) **95% confidence bands** on Kaplan–Meier curves |
+| ![Histogram](screenshots/36-histogram.png) **Histogram** with normal curves | ![Breakout pie](screenshots/37-breakout-pies.png) **Breakout pies**: small slices as a pie of their own |
 | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
 
 ## 🚀 Key Features
+
+### What's new in v3.6
+
+- **⬇ Export**: one button above the graph. It asks for the **file name**, the **format** and the **dpi**, and shows the size on paper and in pixels. **TIFF** (RGB, LZW, with dpi) and **EPS** (vector, with real text) are new, besides PNG, JPEG, SVG, PDF and PowerPoint.
+- **🖼 Example gallery**: 24 ready-made graphs with sample data. Pick one and replace the values with your own.
+- **Pie and donut charts**: a new *Parts of whole* table with shares, Wilson 95% confidence intervals and a chi-square goodness-of-fit test (equal shares or your own, e.g. 9:3:3:1). Contingency tables can be drawn as one pie or donut per row. **Breakout pies** open small slices as a pie of their own, up to three in a row, every pie has its own size in percent, and labels can be moved by hand together with their lines.
+- **Lines: width and colour**: outlines, curves, error bars, point outlines, axes and pie lines each have their own width and colour, for the whole graph or for one data set. All of it can also be changed by clicking the graph in *Edit labels* mode, including single pie slices.
+- **Grayscale with white**: the Grayscale colour scheme now includes white, with black outlines and dashed lines for white series. Set *Fill opacity* to 1 for solid black and white bars.
+- **Pattern fills**: stripes, crosshatch, horizontal and vertical lines, grid and dots for bars, stacked bars, histograms, box plots, areas, pies and donuts. Spacing, line width and colours can be set, and patterns can be mixed with solid fills. They are kept in PNG, SVG, TIFF, EPS and PowerPoint files.
+- **Edit labels reaches everything on the graph**: titles above pies, the text inside donuts, each pie label, the colour bar, the key for bubble sizes, group names above a heat map, names on a volcano plot, cut-off lines, curves and axis lines can be clicked and changed.
+- **Bubble plots**: a new *Bubble* table with size and colour as extra variables, made for KEGG and GO enrichment. Tables from clusterProfiler are recognised on import, and ratios such as `12/150` are read as numbers. The same table draws **horizontal bars coloured by P value** for enrichment scores.
+- **Horizontal graphs**: bars, stacked bars, dots, box and violin plots can run from left to right, with brackets, value labels and reference lines.
+- **95% confidence bands** for straight lines and fitted curves (also 95% prediction bands), and for **Kaplan–Meier curves** (log–log Greenwood), which are also listed in the results.
+- **Histograms**: bin width and start, number, percent, fraction or density, cumulative, bars or lines, a normal curve, and a frequency table in the results.
+- **Nested tables**: animals, dishes or experiments with repeated measurements each. Nested t test and nested one-way ANOVA with post tests (mixed model when the numbers are unequal), drawn as a SuperPlot.
+
+**Fixed in v3.6:** Fisher's exact test on very large counts and a logarithmic axis with an extreme value froze the page. The visitor counter was often missing because its service failed; another service is used now. The top point and error-bar cap of the tallest stacked bar were cut off.
 
 ### What's new in v3.5
 
@@ -126,7 +147,7 @@ A complete rebuild around data tables, with live graphs, a much larger statistic
 - **Easy deleting**: hover a group header and click the red **×**, or use the group list in the Data tab (rename, move ↑ ↓, delete 🗑). Click or drag row numbers to select whole rows, then click **Delete selected rows**. Every delete shows an **Undo** button.
 - Tooltips (ⓘ) on the main controls explain what to choose, for example SD vs. SEM. Hints in an empty table show what to do next, and the Help window has a *Common questions* section.
 
-### Five kinds of data tables
+### Kinds of data tables
 | Table | Layout | Analyses |
 |---|---|---|
 | **Column** | One column per group | Unpaired / Welch / paired t test, Mann–Whitney, Wilcoxon, one-way ANOVA, Welch's ANOVA, repeated-measures ANOVA, Kruskal–Wallis, Friedman, descriptive statistics, normality tests, one-sample tests, Grubbs' outliers, correlation matrix |
@@ -134,6 +155,10 @@ A complete rebuild around data tables, with live graphs, a much larger statistic
 | **Grouped** | Rows × data sets with replicates | Two-way ANOVA (Type III SS, unequal n), simple-effect and main-effect multiple comparisons, multiple t tests with Holm–Šídák or FDR |
 | **Contingency** | Groups × outcomes (counts) | Chi-square (± Yates), Fisher's exact test, relative risk, odds ratio |
 | **Survival** | Time + event (1) / censored (0) | Kaplan–Meier curves, median survival, log-rank (Mantel–Cox), Gehan–Breslow–Wilcoxon, hazard ratio |
+| **Nested** | Groups with sub-columns (animals, dishes) and repeated measurements in the rows | Nested t test, nested one-way ANOVA with post tests, variance between and within subgroups |
+| **Parts of whole** | Names with one or more value columns | Share of the total with 95% CI, chi-square goodness of fit |
+| **Bubble** | Names with columns for position, size and colour | Summary and correlations of the columns |
+| **Volcano** | Names with fold change and P value | List of the rows that pass the cut-offs |
 
 ### Multiple comparisons
 Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, Holm–Šídák, Bonferroni, Fisher's LSD, Games–Howell (after Welch's ANOVA) and Dunn's test (after Kruskal–Wallis / Friedman). Results show the mean difference, 95% CI, adjusted P value and asterisk summary.
@@ -142,7 +167,9 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 - Column: bar + points, scatter dot plot, bar ± error, box & whiskers (Tukey or min–max), violin, mean ± error, before–after.
 - XY: XY graph (mean ± error or every replicate, connected lines, fitted curve), bar chart, stacked bars, area chart, step line; log axes; text X values become a bar chart automatically.
 - Grouped: grouped bars, grouped dots, grouped boxes, stacked bars, interaction plot.
-- Contingency: grouped or stacked bars (counts or percent). Survival: percent/fraction survival or percent death with censor ticks.
+- Column tables also as histograms and cumulative distributions. Most bar, dot, box and violin graphs can be horizontal.
+- Nested: SuperPlot or subgroups side by side. Parts of whole: pie, donut. Bubble: bubble plot, bars coloured by a value.
+- Contingency: grouped or stacked bars (counts or percent), pie or donut charts. Survival: percent/fraction survival or percent death with censor ticks.
 - Error bars: SD, SEM, 95% CI, range or IQR; mean or median.
 - **Significance brackets** are drawn automatically from the multiple comparisons (asterisks, P values or both), stack without overlapping and can be hidden one by one. Add custom brackets and text labels.
 - **Edit labels** mode: click any title, label or legend entry to open the label editor (sub-/superscripts, stacked scripts, symbols, size, colour), click a data set or axis to restyle it, and drag labels, bracket text or the legend.
@@ -157,12 +184,12 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 
 ### Results & export
 - Full results view with plain-language verdicts and warnings (e.g. failed normality, unequal variances, small expected counts).
-- Export graphs as PNG/JPEG (up to 4×) or SVG, copy graphs to the clipboard, export results and data as CSV, copy results straight into Excel or Word.
+- Export graphs as PNG, TIFF or JPEG with the dpi of your choice, as SVG, EPS or PDF, or as PowerPoint with editable shapes, copy graphs to the clipboard, export results and data as CSV, copy results straight into Excel or Word.
 - Projects with many tables are auto-saved in the browser and can be saved/opened as a single `.json` file.
 
 ## ✅ Compared with SciPy and statsmodels
 
-The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels 0.15.0, NumPy): **85 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
+The same data were analyzed in ADA v3.6 and in Python (SciPy 1.18.1, statsmodels 0.15.0, NumPy): **85 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
 
 | Test | Data set | Values | ADA | SciPy / statsmodels |
 |---|---|---|---|---|
@@ -236,7 +263,7 @@ Press **?** in the app for keyboard shortcuts, common questions and the methods 
 
 - **Your data never leaves your computer.** Everything you enter, import or open (tables, files, pictures, results) is processed only in your browser and is never uploaded or shared.
 - **Internet connection:** needed when the page opens, to download the program libraries (Plotly, jStat and PapaParse from cdnjs.cloudflare.com, or cdn.jsdelivr.net as a backup), and the first time in a session you import an Excel file (SheetJS) or read a table from a picture (text recognition, about 10 MB, from cdn.jsdelivr.net). After that, calculations keep working offline.
-- **Cookies:** a third-party visitor counter (Busuanzi) may set a cookie and receives your IP address, browser type and the page address. It is used only to count new and returning visitors. It loads only after you accept the privacy notice, can be turned off at any time under *Privacy & cookies*, and is never loaded when your browser sends a Global Privacy Control or Do Not Track signal.
+- **Cookies:** a third-party visitor counter (Vercount) receives your IP address, browser type, the page address and whether this is your first visit. It is used only to count new and returning visitors and sets no cookie; a note that this browser was counted is kept in local storage. It loads only after you accept the privacy notice, can be turned off at any time under *Privacy & cookies*, and is never loaded when your browser sends a Global Privacy Control or Do Not Track signal.
 - **Local storage:** your work-in-progress and settings are saved in your browser on this device only. Delete them any time under *Privacy & cookies*.
 - We do not sell or share personal information, and we do not use advertising or profiling cookies.
 
@@ -269,14 +296,14 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 Please cite the all-versions DOI together with the version number you used. It always leads to the latest release.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.5) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.6) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.5},
+  version      = {3.6},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25439543},

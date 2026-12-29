@@ -48,7 +48,7 @@ Either a project or figure session saved by the program, or a **spec**: a short 
 
 ```json
 {
-  "ada": 3.5, "type": "xy",
+  "ada": 3.6, "type": "xy",
   "size": { "width": 58, "height": 45, "unit": "mm", "dpi": 600 },
   "font": { "family": "Arial", "size": 7.5, "ticks": 6 },
   "x": { "title": "Tokens", "scale": "log", "ticks": [250, 500, 1000], "labels": ["250", "500", "1k"] },

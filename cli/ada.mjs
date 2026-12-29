@@ -13,7 +13,7 @@ const HELP = `Advanced Data Analyzer, command line
 
   node ada.mjs FILE.json [-o OUT] [options]
 
-FILE.json   a figure spec ("ada": 3.5), or a project or figure session saved by the program
+FILE.json   a figure spec ("ada": 3.6), or a project or figure session saved by the program
 -o OUT      figure.svg, figure.png, figure.jpg or figure.pdf; give -o more than once for several files.
             Without -o the file is only checked.
 
@@ -81,7 +81,7 @@ for (const p of Array.isArray(input.panels) ? input.panels : []) if (p && typeof
 const doc = w.JSON.parse(JSON.stringify(input)); try { const r = w.ADA.load(doc, images); issues.push(...JSON.parse(JSON.stringify(r))); } catch (e) { fail(`“${file}” could not be opened: ${e.message}`); }
 const list = w.ADA.list(); const say = q => `${q.level === 'error' ? 'Problem' : 'Note'}: ${q.path ? q.path + ' ' : ''}${q.message}`; if (!o.json) issues.forEach(q => console.error(say(q))); const results = []; const bad = issues.some(q => q.level === 'error');
 const finish = code => { if (o.json) console.log(JSON.stringify({ version: w.ADA.version, issues, results }, null, 1)); w.close(); process.exit(code); };
-if (!list.length && !w.ADA.hasFigure()) { console.error('Error: this file has no graph that can be drawn. It must be an ADA spec ("ada": 3.5 and "type" or "panels") or a saved project.'); finish(1); }
+if (!list.length && !w.ADA.hasFigure()) { console.error('Error: this file has no graph that can be drawn. It must be an ADA spec ("ada": 3.6 and "type" or "panels") or a saved project.'); finish(1); }
 if (o.strict && issues.length) { console.error(`Stopped: ${issues.length} problem${issues.length > 1 ? 's' : ''} in “${file}” and --strict is on. Nothing was drawn.`); finish(1); }
 const jobs = []; if (o.graph && !list.some(t => t.name === o.graph || t.id === o.graph)) { console.error(`Error: there is no graph called “${o.graph}”. The file has: ${list.map(t => t.name).join(', ')}.`); finish(1); }
 if (o.figure && !w.ADA.hasFigure()) { console.error('Error: this file has no multi-panel figure.'); finish(1); }
