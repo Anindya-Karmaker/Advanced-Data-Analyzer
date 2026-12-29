@@ -45,6 +45,10 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 
 ### What's new in v3.5
 
+- **Commas in numbers**: `1,234` is read as 1.234 (decimal comma). A note appears when the meaning is not clear, and a setting switches to thousands separators.
+- **Left-out cells are named**: entries such as `15.5 mg` or `<LOD` are listed in the results and under the graph.
+- **Exact Spearman P values** for up to 10 pairs.
+- **Curve fits that mean nothing are called ambiguous**, with the parameters named. A new XY table uses a straight line until the data determine a dose–response curve.
 - **Connected points and the fitted curve** can be shown at the same time.
 - **Axes meet at zero**: graphs that start at zero have 0,0 exactly in the corner where the axes meet. A checkbox in the Graph tab, on by default, turns this off.
 - **Legend**: left, right, top, bottom or inside, in the Graph tab and in the legend editor. Choosing a place also works after the legend was edited or moved by hand, and a moved legend stays where you drop it.
@@ -158,7 +162,7 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 
 ## ✅ Compared with SciPy and statsmodels
 
-The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels 0.15.0): **83 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
+The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels 0.15.0, NumPy): **85 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
 
 | Test | Data set | Values | ADA | SciPy / statsmodels |
 |---|---|---|---|---|
@@ -195,6 +199,8 @@ The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels
 | Friedman | Orange | Q, P | 29.914, <0.0001 | 29.914, <0.0001 |
 | Two-way ANOVA | warpbreaks (balanced) | F row, P row, F column, P column, F interaction, P interaction | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 |
 | Spearman correlation | mtcars, wt vs mpg (n = 32) | r, P | -0.88642, <0.0001 | -0.88642, <0.0001 |
+| Spearman correlation (exact) | sleep, group 1 vs 2 (n = 10) | r | 0.78182 | 0.78182 |
+| Spearman correlation (exact) | sleep, group 1 vs 2 (n = 10) | P | 0.010531 | 0.010531 |
 | Michaelis–Menten fit | Puromycin, treated | Vmax, Km, SE Vmax, SE Km | 212.68, 0.064121, 6.9472, 0.0082809 | 212.68, 0.064121, 6.9472, 0.0082809 |
 | Chi-square | HairEyeColor | χ², P | 138.29, <0.0001 | 138.29, <0.0001 |
 | Gehan–Breslow–Wilcoxon | leukemia | χ², P | 2.7233, 0.098893 | 2.7233, 0.098893 |
@@ -205,14 +211,16 @@ The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels
 **Good to know**
 - P values below 0.0001 are shown as "<0.0001", as in the program. For extremely small P values (below about 10⁻¹²) the two can differ in the last digits, or ADA can reach 0.
 - Dunnett P values differ by up to 0.00004, because SciPy estimates them by random sampling.
-- Spearman P values use the t approximation, which is also the default in SciPy. With fewer than about 10 pairs it can be too small (n = 6 with r = 0.943: 0.0048, exact 0.0167), so use an exact permutation test there.
+- Spearman P values are exact for up to 10 pairs (checked against all 3,628,800 permutations). For more pairs ADA uses the t approximation, the default in SciPy. With few pairs that approximation is too small, so SciPy's default differs there: for n = 6 and r = 0.943 it gives 0.0048, the exact value is 0.0167.
 - Two-way ANOVA uses Type III sums of squares, also when groups have different sizes.
 
 ## ⚙️ How to Use
 
 No installation needed.
 
-> **⚠️ Commas in numbers:** a single comma is read as a **decimal comma**, as is common in much of Europe. `12,5` means 12.5, and `1,234` means **1.234**, not 1234. If your data use commas to separate thousands, remove them before the analysis (in Excel or Google Sheets, switch off the thousands separator before you copy or export). Numbers that use both styles, such as `1.234,5`, are not read as numbers and are left out of the analysis; the table marks such data cells in red, so check for red cells first.
+> **⚠️ Commas in numbers:** a single comma is read as a **decimal comma**, as is common in much of Europe. `12,5` means 12.5, and `1,234` means **1.234**, not 1234. If your commas separate thousands, choose **Thousands separator** under **📁 Data → Commas in numbers**, or remove them before the analysis. Numbers with only one possible meaning (`1,234,567`, `1,234.5`, `1.234,5`) are always read that way, and a note appears in the results when the meaning is not clear.
+>
+> **Cells that are not numbers**, such as `15.5 mg` or `<LOD`, are red in the table and left out. The results list them.
 
 1. Open the **live tool** (link above), or download `index.html` and `logo.png` and open `index.html` in Chrome, Edge, Firefox or Safari.
 2. New here? Click **🎓 Tour** for a 1-minute guided walkthrough.
@@ -253,7 +261,6 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
 
 - **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
-- **Version 3.5.0:** [10.5281/zenodo.25735612](https://doi.org/10.5281/zenodo.25735612)
 - **Version 3.4.0:** [10.5281/zenodo.25728582](https://doi.org/10.5281/zenodo.25728582)
 - **Version 3.3.0:** [10.5281/zenodo.25619658](https://doi.org/10.5281/zenodo.25619658)
 - **Version 3.2.0:** [10.5281/zenodo.25577809](https://doi.org/10.5281/zenodo.25577809)

@@ -1299,6 +1299,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <div class="inline-num"><button class="button-ghost" id="repMinus">−</button><input type="text" id="repCount" value="1" inputmode="numeric"><button class="button-ghost" id="repPlus">+</button></div>
                     </div>
                     <div class="field" id="entryField"><label for="entryFmt">Data format <span class="info" data-tip="<b>Replicate values</b>: type every measurement; means and error bars are computed for you. <b>Mean, SD and N</b> or <b>Mean, SEM and N</b>: type summary values you already have (for example from a paper). Bars, error bars, t tests, ANOVA and curve fits are computed exactly from them; tests that need the raw values (normality, rank tests, paired tests) are not available. You can also right-click a data set header.">i</span></label><select id="entryFmt"><option value="raw">Replicate values (type each one)</option><option value="sd">Mean, SD and N</option><option value="sem">Mean, SEM and N</option></select></div>
+                    <div class="field" id="commaField"><label for="commaSel">Commas in numbers <span class="info" data-tip="<b>1,234</b> can mean 1.234 (decimal comma, usual in much of Europe) or 1234 (thousands separator). A single comma is read as a <b>decimal comma</b> unless you choose otherwise here. Numbers with only one possible meaning, such as 1,234,567, 1,234.5 or 1.234,5, are always read correctly. This setting is for the whole project.">i</span></label><select id="commaSel"><option value="">Not chosen (read as decimal comma)</option><option value="decimal">Decimal comma: 1,234 = 1.234</option><option value="thousands">Thousands separator: 1,234 = 1234</option></select><div class="muted" id="commaInfo" style="margin-top:4px"></div></div>
                     <div class="tab-section-label" style="margin-top:10px"><span id="dsListLabel">Data sets</span> <span class="info" data-tip="Rename by typing in the box. Use ↑ ↓ to change the order and 🗑 to delete (Undo brings it back). You can also click × on a column header in the table.">i</span></div>
                     <div id="dsList" class="ds-list"></div>
                     <div class="button-grid-2">
@@ -1913,6 +1914,10 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     </ol>
                     <h3 style="margin-top:12px">New in 3.5</h3>
                     <ul>
+                        <li><b>Commas in numbers</b>: 1,234 is read as 1.234 (decimal comma). A note says so when the meaning is not clear, and <b>📁 Data → Commas in numbers</b> switches to thousands separators.</li>
+                        <li><b>Left-out cells are named</b>: entries such as “15.5 mg” or “&lt;LOD” are listed in the results and under the graph.</li>
+                        <li><b>Spearman P values are exact</b> for up to 10 pairs. Earlier versions used an approximation that was too small for few pairs.</li>
+                        <li><b>Curve fits that mean nothing are called ambiguous</b>, with the parameters named. A new XY table uses a straight line until the data determine a dose–response curve.</li>
                         <li><b>Connected points and the fitted curve</b> can be shown together.</li>
                         <li><b>Axes meet at zero</b>: graphs that start at zero have 0,0 exactly in the corner. Untick <b>Axes meet at zero</b> in <b>📊 Graph</b> for a small gap.</li>
                         <li><b>Legend</b>: left, right, top, bottom or inside, also in its editor (<b>✏️ Edit labels</b>, click the legend). Choosing a place also works after the legend was moved by hand.</li>
@@ -2021,13 +2026,17 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                     <p>ns P ≥ 0.05 · * P &lt; 0.05 · ** P &lt; 0.01 · *** P &lt; 0.001 · **** P &lt; 0.0001. P values are two-tailed; multiple-comparison P values are multiplicity adjusted.</p>
                 </div>
                 <div>
-                    <h3>Methods</h3>
+                    <h3>How your numbers are read</h3>
+                    <p><b>Commas</b>: a single comma is a <b>decimal comma</b>, as is usual in much of Europe: 12,5 = 12.5 and <b>1,234 = 1.234</b>. If your commas separate thousands, choose <b>Thousands separator</b> under <b>📁 Data → Commas in numbers</b>, or remove them first. Numbers with only one possible meaning are always read that way: 1,234,567 · 1,234.5 · 1.234,5. A note appears when the meaning is not clear.</p>
+                    <p><b>Cells that are not numbers</b> (15.5 mg, &lt;LOD, n.d.) are red in the table and left out. The results and the box under the graph say how many and which ones.</p>
+                    <h3 style="margin-top:12px">Methods</h3>
                     <p><b>Descriptive</b>: SD with n − 1; SEM = SD/√n; 95% CI = mean ± t·SEM; quartiles by the (n + 1)p method.</p>
                     <p><b>Normality</b>: Shapiro–Wilk (Royston algorithm, n ≥ 3) and D'Agostino–Pearson omnibus K² (n ≥ 8).</p>
                     <p><b>t tests</b>: unpaired (pooled SD, with an F test for equal variances), Welch's, paired and one-sample. <b>Mann–Whitney</b> and <b>Wilcoxon signed-rank</b>: exact P without ties (n ≤ 50), otherwise a tie-corrected normal approximation.</p>
                     <p><b>One-way ANOVA</b> with Brown–Forsythe and Bartlett tests; Welch's ANOVA; repeated measures with the Greenhouse–Geisser correction; <b>Kruskal–Wallis</b> and <b>Friedman</b> with Dunn's test. Post tests: Tukey (Tukey–Kramer for unequal n), Dunnett (exact multivariate t), Šídák, Holm–Šídák, Bonferroni, uncorrected Fisher's LSD.</p>
                     <p><b>Two-way ANOVA</b>: least-squares fit with Type III sums of squares (valid for unequal n); interaction is tested when every cell has replicates. Post tests can compare data sets within each row, rows within each data set, or both in one family (the correction covers all of them). On XY tables each X value or text label is a category.</p>
-                    <p><b>Curve fitting</b>: least squares by Levenberg–Marquardt; SE from the covariance matrix, 95% CI = value ± t·SE. All replicate values are fitted as individual points.</p>
+                    <p><b>Curve fitting</b>: least squares by Levenberg–Marquardt; SE from the covariance matrix, 95% CI = value ± t·SE. All replicate values are fitted as individual points. A fit is called <b>ambiguous</b>, and its parameters are marked ~, when a 95% CI is far wider than the data support: more than ± 2 times the Y range for plateaus, the X range for LogEC50, or 1.5 to 2 times the value for EC50, Km, Hill slope and rates. An F test compares the curve with a straight line. A new XY table uses the straight line until the data determine a dose–response curve or you choose a model.</p>
+                    <p><b>Correlation</b>: Pearson with a t test; Spearman with an exact P value from all permutations for up to 10 pairs (ties included), and the t approximation for more. Confidence intervals use Fisher's z.</p>
                     <p><b>Summary data</b> (Mean, SD/SEM, N): SD = SEM·√N. Parametric tests, ANOVA, regression and curve fits depend on the data only through the means, SDs and N of each cell, so they are computed exactly from the summaries.</p>
                     <p><b>Contingency</b>: Pearson chi-square (optional Yates correction for 2×2), Fisher's exact test, relative risk (Katz) and odds ratio (Woolf) with 95% CI.</p>
                     <p><b>Survival</b>: Kaplan–Meier with Greenwood SE; log-rank (Mantel–Cox) and Gehan–Breslow–Wilcoxon tests; hazard ratio by the log-rank method.</p>
@@ -2749,7 +2758,19 @@ const Stats = (function () {
         const xs = [], ys = []; for (let i = 0; i < Math.min(X.length, Y.length); i++) if (isNum(X[i]) && isNum(Y[i])) { xs.push(X[i]); ys.push(Y[i]); }
         const n = xs.length; if (n < 3) return null;
         const r = pearson(rankWithTies(xs).ranks, rankWithTies(ys).ranks); if (!r) return null;
-        return { r: r.r, n, p: r.p, ciLo: r.ciLo, ciHi: r.ciHi };
+        // the t approximation gives P values that are too small with few pairs, so up to 10 pairs the P value is exact
+        const exact = n <= 10; return { r: r.r, n, p: exact ? spearmanExactP(rankWithTies(xs).ranks, rankWithTies(ys).ranks) : r.p, exact, ciLo: r.ciLo, ciHi: r.ciHi };
+    }
+    const spCache = new Map();
+    function spearmanExactP(rx, ry) { // two-sided permutation P value over all n! pairings, ties included. The sums of rank products are counted per set of used Y ranks, not per permutation
+        const n = rx.length; const a = rx.map(v => Math.round(2 * v)), b = ry.map(v => Math.round(2 * v)); const obs = sum(a.map((v, i) => v * b[i])); const mid = sum(a) * sum(b) / n;
+        const A = a.slice().sort((p, q) => p - q), B = b.slice().sort((p, q) => p - q); const key = A.join() + '|' + B.join(); let dist = spCache.get(key);
+        if (!dist) {
+            const top = sum(A.map((v, i) => v * B[i])); const f = new Array(1 << n).fill(null); f[0] = new Float64Array(top + 1); f[0][0] = 1;
+            for (let m = 0; m < (1 << n) - 1; m++) { const src = f[m]; let k = 0; for (let q = m; q; q &= q - 1) k++; for (let j = 0; j < n; j++) { if (m & (1 << j)) continue; const to = m | (1 << j), d = A[k] * B[j]; const dst = f[to] || (f[to] = new Float64Array(top + 1)); for (let v = top - d; v >= 0; v--) if (src[v]) dst[v + d] += src[v]; } f[m] = null; }
+            dist = f[(1 << n) - 1]; if (spCache.size > 200) spCache.clear(); spCache.set(key, dist);
+        }
+        let hit = 0, all = 0; const lim = Math.abs(obs - mid) - 1e-9; dist.forEach((c, v) => { if (!c) return; all += c; if (Math.abs(v - mid) >= lim) hit += c; }); return Math.min(1, hit / all);
     }
     function linreg(X, Y, conf = 0.95) {
         const xs = [], ys = []; for (let i = 0; i < Math.min(X.length, Y.length); i++) if (isNum(X[i]) && isNum(Y[i])) { xs.push(X[i]); ys.push(Y[i]); }
@@ -2885,12 +2906,23 @@ const Stats = (function () {
         if (inv) freeIdx.forEach((pi, j) => { const v = inv.inv[j][j] * s2; se[pi] = v >= 0 ? Math.sqrt(v) : NaN; if (!(v >= 0) || !isFinite(v)) ambiguous = true; });
         const my = mean(ys); const sst = sum(ys.map(v => sq(v - my)));
         const params = model.params.map((name, i) => ({ name, value: p[i], se: se[i], lo: p[i] - tc * se[i], hi: p[i] + tc * se[i], fixed: i in fixed }));
+        /* A fit can converge and still say nothing about its parameters. A parameter is "vague" when its 95% CI is far wider than the data can support:
+           plateaus and other Y values: ± more than 2 × the Y range, or more than 3 × the Y range away from the data; log X values: ± more than the X range, or outside the data by more than half of it;
+           concentrations and rates: ± more than 1.5 to 2 × the value itself. */
+        const vague = []; if (!model.linear && !/^(linear|logarithmic|power|expgrowth)/.test(modelKey)) { const lo = Math.min(...ys), hi = Math.max(...ys), ry = hi - lo, x0 = Math.min(...xs), x1 = Math.max(...xs), rx = x1 - x0;
+            params.forEach(q => { if (q.fixed) return; const h = tc * q.se, v = q.value; let bad = !isFinite(h);
+                if (/^(Bottom|Top|Plateau|Y0|Amplitude|Vmax|Bmax)$/.test(q.name)) bad = bad || h > 2 * ry || v < lo - 3 * ry || v > hi + 3 * ry;
+                else if (/^(LogEC50|LogIC50|V50|Mean)$/.test(q.name)) bad = bad || h > rx || v < x0 - rx / 2 || v > x1 + rx / 2;
+                else if (/^(EC50|Km|Kd|SD|Slope)$/.test(q.name)) bad = bad || h > 1.5 * Math.abs(v);
+                else bad = bad || h > 2 * Math.abs(v); // HillSlope, S, K
+                q.vague = bad; if (bad) vague.push(q.name); }); if (vague.length) ambiguous = true; }
+        let line = null; if (vague.length || (!model.linear && !/^linear/.test(modelKey) && nf > 2)) { const L = linreg(xs, ys); if (!L.error) { const F = nf > 2 && df > 0 ? ((L.sse - best.ss) / (nf - 2)) / (best.ss / df) : NaN; const pl = L.sse <= 1e-12 * sst || L.sse <= best.ss ? 1 : isFinite(F) ? pF(F, nf - 2, df) : best.ss > 0 ? NaN : 0; line = { p: pl, asGood: pl > 0.05, r2: L.r2 }; } }
         const derived = model.derived ? model.derived(p).map(([name, value, src]) => { const pr = params[src]; let lo = NaN, hi = NaN;
             if (name === 'EC50' || name === 'IC50') { lo = Math.pow(10, pr.lo); hi = Math.pow(10, pr.hi); }
             else if (name === 'Half-life' || name === 'Doubling time') { lo = Math.LN2 / pr.hi; hi = Math.LN2 / pr.lo; if (lo > hi || lo < 0) [lo, hi] = [NaN, NaN]; }
             else if (name === 'Tau') { lo = 1 / pr.hi; hi = 1 / pr.lo; if (lo > hi || lo < 0) [lo, hi] = [NaN, NaN]; }
-            return { name, value, lo, hi }; }) : [];
-        return { model: modelKey, label: model.label, eq: model.eq, params, derived, p, n, df, ss: best.ss, syx: Math.sqrt(s2), r2: sst > 0 ? 1 - best.ss / sst : NaN, converged: best.converged, ambiguous, f: x => model.f(x, p), xs, ys };
+            return { name, value, lo, hi, vague: !!pr.vague }; }) : [];
+        return { model: modelKey, label: model.label, eq: model.eq, params, derived, p, n, df, ss: best.ss, syx: Math.sqrt(s2), r2: sst > 0 ? 1 - best.ss / sst : NaN, converged: best.converged, ambiguous, vague, line, f: x => model.f(x, p), xs, ys };
     }
 
     /* ---------- area under curve ---------- */
@@ -3126,12 +3158,20 @@ function setRaw(t, r, col, v) {
     while (t.cells.length <= r) t.cells.push([]);
     const row = t.cells[r]; const j = col.ds * t.nrep + col.rep; while (row.length <= j) row.push(''); row[j] = v;
 }
+const commaMode = () => (state.project && state.project.comma) || ''; // '' = not chosen (decimal), 'decimal' or 'thousands'
 function parseNum(s) {
     if (s == null) return null; if (typeof s === 'number') return isFinite(s) ? s : NaN;
     s = String(s).trim(); if (s === '') return null;
     s = s.replace(/[\u2212\u2013]/g, '-').replace(/\s+/g, '');
-    if (/^[-+]?\d+,\d+$/.test(s)) s = s.replace(',', '.');            // decimal comma
-    else if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, ''); // thousands separators
+    /* COMMAS IN NUMBERS. "1,234" can mean 1.234 (decimal comma, usual in much of Europe) or 1234 (thousands separator).
+       A single comma is read as a DECIMAL comma unless the project says "thousands" (Data tab, Commas in numbers).
+       Forms with only one possible meaning are always read that way: 1,234,567 and 1,234.5 (thousands comma), 1.234,5 and 1.234.567 (thousands point). */
+    if (s.includes(',')) {
+        if (/^[-+]?\d{1,3}(,\d{3}){2,}$|^[-+]?\d{1,3}(,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, '');
+        else if (/^[-+]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+        else if (commaMode() === 'thousands') { if (/^[-+]?[1-9]\d{0,2},\d{3}$/.test(s)) s = s.replace(',', ''); }
+        else if (/^[-+]?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+    } else if (/^[-+]?\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replace(/\./g, '');
     if (/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?%?$/i.test(s)) { const v = parseFloat(s); return isFinite(v) ? v : NaN; }
     return NaN;
 }
@@ -3367,6 +3407,7 @@ function loadProject(p, quiet) {
     if (state.editing) cancelEdit(); const before = quiet || !state.project.tables.length ? null : JSON.stringify(state.project);
     if (p.tables.length && !tables.length) throw new Error('none of its tables could be read. It may come from a newer version.');
     state.project = { version: APP_VERSION, tables, activeId: tables.some(t => t.id === p.activeId) ? p.activeId : (tables[0] && tables[0].id) };
+    if (p.comma === 'decimal' || p.comma === 'thousands') state.project.comma = p.comma;
     { const F = cleanFigure(p.figure); if (F) state.project.figure = F; }
     state.undo = {}; state.redo = {}; state.sel = { r: 0, c: 0, r2: 0, c2: 0 };
     renderAll(); scheduleSave();
@@ -3899,6 +3940,7 @@ const RUNNERS = {
         R.blocks.push({ table: { head: [''].concat(names), rows: names.map((n, i) => [n].concat(M[i].map(c => c ? F(c.r) : '—'))) } });
         R.blocks.push({ h: 'P value (two-tailed)' });
         R.blocks.push({ table: { head: [''].concat(names), rows: names.map((n, i) => [n].concat(M[i].map((c, j) => i === j ? '' : c ? FP(c.p) : '—'))) } });
+        if (o.method === 'spearman') R.blocks.push({ note: 'P values are exact (all permutations) for up to 10 pairs, and use the t approximation for more.', info: true });
         if (k === 2 && M[0][1]) R.summary = { p: M[0][1].p, text: `r = ${F(M[0][1].r)}` };
     },
 
@@ -3914,7 +3956,7 @@ const RUNNERS = {
             const r = Stats.tUnpaired(A, B, o.method === 'welch'); if (r.error) { R.blocks.push({ note: r.error }); return; } p = r.p;
             R.blocks.push({ verdict: { p, text: p < 0.05 ? `The means differ significantly (${pText(p)})` : `No significant difference between the means (${pText(p)})` } });
             lines = [['P value', FP(p)], ['P value summary', Stats.sigStars(p)], ['Significantly different (P < 0.05)?', yesNo(p)], ['One- or two-tailed P value?', 'Two-tailed'], ['t, df', `t = ${F(r.t)}, df = ${F(r.df)}`],
-                ['Mean of ' + na, F(r.m1)], ['Mean of ' + nb, F(r.m2)], ['Difference between means (' + nb + ' − ' + na + ') ± SEM', `${F(r.diff)} ± ${F(r.se)}`], ['95% confidence interval', ciTxt(r.ciLo, r.ciHi)], ['R squared (eta squared)', F(r.r2)], ['Effect size (Cohen\'s d)', F(r.d, 3)]];
+                [`Values used (n): ${na}, ${nb}`, `${r.n1}, ${r.n2}`], ['Mean of ' + na, F(r.m1)], ['Mean of ' + nb, F(r.m2)], ['Difference between means (' + nb + ' − ' + na + ') ± SEM', `${F(r.diff)} ± ${F(r.se)}`], ['95% confidence interval', ciTxt(r.ciLo, r.ciHi)], ['R squared (eta squared)', F(r.r2)], ['Effect size (Cohen\'s d)', F(r.d, 3)]];
             if (o.method === 'unpaired') lines.push(['F test to compare variances: F, DFn, DFd', `${F(r.F)}, ${r.sd1 >= r.sd2 ? r.n1 - 1 : r.n2 - 1}, ${r.sd1 >= r.sd2 ? r.n2 - 1 : r.n1 - 1}`], ['F test P value', FP(r.pF)], ['Variances significantly different?', yesNo(r.pF)]);
             R.blocks.push({ table: { head: null, rows: lines } });
             if (o.method === 'unpaired' && r.pF < 0.05) R.blocks.push({ note: 'The variances differ significantly (F test). Consider Welch\'s t test, which does not assume equal variances.' });
@@ -4012,14 +4054,14 @@ const RUNNERS = {
 
     /* ----- XY ----- */
     'xy.fit': (t, R) => {
-        const o = aOpts(t, 'fit', { model: 'agonist4', fixed: {} }); const M = Stats.MODELS[o.model] || Stats.MODELS.agonist4; if (!Stats.MODELS[o.model]) o.model = 'agonist4';
-        R.title = 'Nonlinear regression'; R.sub = `${M.label}: ${M.eq}`;
+        const o = aOpts(t, 'fit', { model: 'agonist4', fixed: {} }); autoFitModel(t, o); const M = Stats.MODELS[o.model] || Stats.MODELS.agonist4; if (!Stats.MODELS[o.model]) o.model = 'agonist4';
+        R.title = 'Nonlinear regression'; if (o._auto) R.title += ' (model chosen automatically)'; R.sub = `${M.label}: ${M.eq}`;
         const fixed = {}; Object.keys(o.fixed || {}).forEach(k => { const v = parseNum(o.fixed[k]); if (Stats.isNum(v) && +k < M.params.length) fixed[+k] = v; });
         const fits = t.datasets.map((d, ds) => { const P = xyPoints(t, ds); return P.xs.length ? Stats.nlfit(o.model, P.xs, P.ys, { fixed }) : { error: 'No data' }; });
         const names = t.datasets.map((d, i) => dsName(t, i)); const head = [''].concat(names);
         const rows = [[{ b: 'Best-fit values' }, ...names.map(() => '')]];
-        M.params.forEach((pn, i) => rows.push([pn, ...fits.map(f => f.error ? '—' : (f.params[i].fixed ? `= ${F(f.params[i].value)} (fixed)` : F(f.params[i].value)))]));
-        const dnames = fits.find(f => !f.error && f.derived.length); if (dnames) dnames.derived.forEach((d, i) => rows.push([d.name, ...fits.map(f => f.error ? '—' : F(f.derived[i].value))]));
+        M.params.forEach((pn, i) => rows.push([pn, ...fits.map(f => f.error ? '—' : (f.params[i].fixed ? `= ${F(f.params[i].value)} (fixed)` : (f.params[i].vague ? '~ ' : '') + F(f.params[i].value)))]));
+        const dnames = fits.find(f => !f.error && f.derived.length); if (dnames) dnames.derived.forEach((d, i) => rows.push([d.name, ...fits.map(f => f.error ? '—' : (f.derived[i].vague ? '~ ' : '') + F(f.derived[i].value))]));
         rows.push([{ b: 'Std. Error' }, ...names.map(() => '')]);
         M.params.forEach((pn, i) => { if (!(i in fixed)) rows.push([pn, ...fits.map(f => f.error ? '—' : F(f.params[i].se))]); });
         rows.push([{ b: '95% CI (profile-free, asymptotic)' }, ...names.map(() => '')]);
@@ -4027,14 +4069,17 @@ const RUNNERS = {
         if (dnames) dnames.derived.forEach((d, i) => rows.push([d.name, ...fits.map(f => f.error ? '—' : ciTxt(f.derived[i].lo, f.derived[i].hi))]));
         rows.push([{ b: 'Goodness of fit' }, ...names.map(() => '')]);
         rows.push(['Degrees of freedom', ...fits.map(f => f.error ? '—' : f.df)], ['R squared', ...fits.map(f => f.error ? '—' : F(f.r2))], ['Sum of squares', ...fits.map(f => f.error ? '—' : F(f.ss))], ['Sy.x', ...fits.map(f => f.error ? '—' : F(f.syx))], ['Number of points analyzed', ...fits.map(f => f.error ? '—' : f.n)]);
-        rows.push(['Status', ...fits.map(f => f.error ? f.error : (f.ambiguous ? 'Ambiguous (parameters not well determined)' : f.converged ? 'Converged' : 'Did not fully converge'))]);
+        rows.push(['Status', ...fits.map(f => f.error ? f.error : (f.ambiguous ? '⚠️ Ambiguous: ' + (f.vague.length ? f.vague.join(', ') + ' not determined' : 'parameters not determined') : f.converged ? 'Converged' : 'Did not fully converge'))]);
         R.blocks.push({ table: { head, rows, html: true } });
-        if (fits.some(f => !f.error && f.ambiguous)) R.blocks.push({ note: 'Some parameters are not well determined by the data (e.g. a plateau is not defined). Consider fixing a parameter or collecting data over a wider X range.' });
+        fits.forEach((f, ds) => { if (f.error) return; const nm = names.length > 1 ? names[ds] + ': ' : '';
+            if (f.ambiguous) R.blocks.splice(R.blocks.length - 1, 0, { note: `${nm}Do not report the parameters marked ~. The curve was calculated, but the data do not determine ${f.vague.length ? f.vague.join(', ') : 'its parameters'}: the 95% confidence interval is far wider than the data. A high R² does not change that. Collect data over a wider X range, fix a parameter (for example Bottom = 0), or choose a simpler model.` });
+            if (f.line && f.line.asGood) R.blocks.push({ note: `${nm}A straight line describes these points about as well as this curve${f.line.p < 1 ? ` (F test, ${pText(f.line.p)})` : ''}, so the data do not support the more complex model.`, info: !f.ambiguous }); });
+        if (o._auto && o.model === 'linear') R.blocks.push({ note: 'The straight line was chosen automatically, because these data do not determine a dose–response curve. You can choose any model in the Analyze tab.', info: true });
         if (/agonist|inhibitor/.test(o.model)) { const xs = xyPoints(t, 0).xs; const pos = xs.filter(v => v > 0); if (xs.length > 2 && Math.min(...xs) >= 0 && pos.length && Math.max(...xs) / Math.min(...pos) >= 1000) R.blocks.push({ note: 'This model expects X as log(concentration). Your X values look like concentrations – use Transform → X = log10(X) or the “X is concentration” model.' }); }
         fits.forEach((f, ds) => { if (!f.error) R.fits.push({ ds, f: f.f, xmin: Math.min(...f.xs), xmax: Math.max(...f.xs), p: f.p, r2: f.r2 }); });
         R.fitErrors = fits.map((f, ds) => f.error && f.error !== 'No data' ? { ds, error: f.error } : null).filter(Boolean);
         const ok = fits.filter(f => !f.error);
-        R.summary = { p: null, text: ok.length ? ok.map((f, i) => `${names[fits.indexOf(f)]}: R² = ${F(f.r2, 3)}${f.derived[0] ? `, ${f.derived[0].name} = ${F(f.derived[0].value, 3)}` : ''}`).join(' · ') : 'No fit' };
+        R.summary = { p: null, text: ok.length ? ok.map((f, i) => `${names[fits.indexOf(f)]}: R² = ${F(f.r2, 3)}${f.ambiguous ? ', parameters not determined' : f.derived[0] ? `, ${f.derived[0].name} = ${F(f.derived[0].value, 3)}` : ''}`).join(' · ') : 'No fit' };
     },
     'xy.linreg': (t, R) => {
         const names = t.datasets.map((d, i) => dsName(t, i)); const res = t.datasets.map((d, ds) => { const P = xyPoints(t, ds); return Stats.linreg(P.xs, P.ys); });
@@ -4051,7 +4096,7 @@ const RUNNERS = {
         const res = t.datasets.map((d, ds) => { const P = xyPoints(t, ds); return o.method === 'spearman' ? Stats.spearman(P.xs, P.ys) : Stats.pearson(P.xs, P.ys); });
         R.title = (o.method === 'spearman' ? 'Spearman' : 'Pearson') + ' correlation (X vs. Y)';
         R.blocks.push({ table: { head: [''].concat(names), rows: [[o.method === 'spearman' ? 'Spearman r' : 'Pearson r', ...res.map(r => r ? F(r.r) : '—')], ['95% confidence interval', ...res.map(r => r ? ciTxt(r.ciLo, r.ciHi) : '—')], ['R squared', ...res.map(r => r ? F(r.r * r.r) : '—')],
-            ['P value (two-tailed)', ...res.map(r => r ? FP(r.p) : '—')], ['P value summary', ...res.map(r => r ? Stats.sigStars(r.p) : '—')], ['Significant (α = 0.05)?', ...res.map(r => r ? yesNo(r.p) : '—')], ['Number of XY pairs', ...res.map(r => r ? r.n : '—')]] } });
+            ['P value (two-tailed)', ...res.map(r => r ? FP(r.p) : '—')], ...(o.method === 'spearman' ? [['Exact or approximate P value?', ...res.map(r => r ? (r.exact ? 'Exact (all permutations)' : 'Approximate (t distribution)') : '—')]] : []), ['P value summary', ...res.map(r => r ? Stats.sigStars(r.p) : '—')], ['Significant (α = 0.05)?', ...res.map(r => r ? yesNo(r.p) : '—')], ['Number of XY pairs', ...res.map(r => r ? r.n : '—')]] } });
         const ok = res.find(r => r); if (ok) R.summary = { p: ok.p, text: `r = ${F(ok.r, 3)}` };
     },
     'xy.auc': (t, R) => {
@@ -4702,7 +4747,7 @@ function renderGraph(t, R) {
     try { G = graphFigure(t, R); }
     catch (err) { console.error(err); plotMsg('Could not draw the graph: ' + err.message); return; }
     const ann = G.layout.annotations; state.lastPlot = { annIndex: ann.map(annInfo), annPos: ann.map(a => ({ x: a.x, y: a.y, xs: a._bx ? a._bx.xs : 0, ys: a._bx ? a._bx.ys : 0 })), inv: Object.assign({}, G.inv, G.catInv ? { x: G.catInv } : {}), fwd: Object.assign({}, G.fwd), cat: G.cat || null, dsMap: G.E && G.E._dsMap, shapeInfo: G.shapeInfo || [], traceRef: G.traceRef || [], keyInfo: G.keyInfo || [] };
-    ann.forEach(cleanAnn); showNotes(G.warn);
+    ann.forEach(cleanAnn); showNotes(G.warn.concat(dataNotes(t).map(q => q.note)));
     const SZ = graphSize(t); const wrap = $('chartWrap'); wrap.classList.toggle('fixed-size', !!(SZ.W || SZ.H)); el.style.width = SZ.W ? SZ.W + 'px' : ''; el.style.height = SZ.H ? SZ.H + 'px' : '';
     wrap.classList.toggle('print-size', !!printOf(t)); if (SZ.W || SZ.H) { G.layout.autosize = false; G.layout.width = SZ.W || el.clientWidth || 700; G.layout.height = SZ.H || el.clientHeight || 500; }
     const config = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toggleSpikelines', 'hoverCompareCartesian', 'hoverClosestCartesian', 'toImage'], modeBarButtonsToAdd: [{ name: 'Download PNG (3×)', icon: Plotly.Icons.camera, click: () => { const b = document.getElementById('quickPngBtn'); if (b) b.click(); } }, { name: 'Download SVG (vector)', icon: { width: 1000, height: 1000, path: 'M450 80h100v460l150-150 70 70-270 270-270-270 70-70 150 150zM150 840h700v100H150z' }, click: () => { const b = document.getElementById('quickSvgBtn'); if (b) b.click(); } }],
@@ -4766,8 +4811,8 @@ function refreshOutputs() {
     const t = active(); if (!t) { state.result = null; return; }
     longGuard(t);
     const before = t.analysis.kind; state.result = runAnalysis(t);
-    if (t.analysis.kind !== before || $('analysisSel').value !== t.analysis.kind) { $('analysisSel').value = t.analysis.kind; renderAnalysisOpts(t); }
-    renderResults(t, state.result);
+    if (t.analysis.kind !== before || $('analysisSel').value !== t.analysis.kind || (t.type === 'xy' && t.analysis.kind === 'fit' && !$('analysisOpts').contains(document.activeElement) && (q => q && q.value !== (t.analysis.opts.fit || {}).model)($('analysisOpts').querySelector('[data-opt="model"]')))) { $('analysisSel').value = t.analysis.kind; renderAnalysisOpts(t); }
+    syncComma(t); renderResults(t, state.result);
     if (state.view !== 'data' && state.view !== 'results') renderGraph(t, state.result);
     renderAnalysisSummary(t, state.result); renderCmpList(t, state.result); renderStatus(t, state.result);
     try { renderFitValues(t, state.result); } catch (e) { console.warn(e); }
@@ -4915,7 +4960,7 @@ function renderAnalysisOpts(t) {
     host.querySelectorAll('[data-opt]').forEach(el => el.addEventListener('change', () => {
         const o = t.analysis.opts[kind] = t.analysis.opts[kind] || {}; let v = el.type === 'checkbox' ? el.checked : el.value;
         if (['a', 'b', 'control'].includes(el.dataset.opt)) v = +v; if (el.dataset.opt === 'alpha') v = +v; if (el.dataset.opt === 'welch') v = v === 'true';
-        const oldModel = o.model; o[el.dataset.opt] = v; t.analysis.auto = false; if (el.dataset.opt === 'model') { o.fixed = carryFixed(oldModel, v, o.fixed); o._np = Stats.MODELS[v].params.length; }
+        const oldModel = o.model; o[el.dataset.opt] = v; t.analysis.auto = false; if (el.dataset.opt === 'model') { delete o._auto; o.fixed = carryFixed(oldModel, v, o.fixed); o._np = Stats.MODELS[v].params.length; }
         t.annot.hidden = {}; t.annot.bracketY = {}; t.annot.textOverride = {};
         scheduleSave(); if (['test', 'posthoc', 'model', 'compare'].includes(el.dataset.opt)) renderAnalysisOpts(t); if (el.dataset.opt === 'model') syncPanels(); refreshOutputs();
     }));
@@ -5148,6 +5193,7 @@ function init() {
     bind('sampleBtn', 'click', () => { const t = active(); if (!t) { const n = newTable('column'); sampleData(n); addTable(n); dataChanged(true); toast('Created a Column table with sample data. Use ➕ New data table for other table types.', 'success', 3600); return; } confirmBox('Replace all values in this table with sample data?', 'Load sample', () => { pushUndo(t); sampleData(t); t.annot = defaultAnnot(); dataChanged(true); renderPanels(); }, 'Load sample data'); });
     bind('tableName', 'change', () => { const t = active(); if (!t) return; t.name = $('tableName').value.trim() || t.name; renderSheets(); renderTableCard(); refreshOutputs(); scheduleSave(); });
     const setRep = k => { const t = active(); if (!t) return; k = Math.max(1, Math.min(50, k | 0)); if (k === t.nrep) { $('repCount').value = k; return; } if (k < t.nrep) { let lose = false; t.cells.forEach(row => t.datasets.forEach((d, ds) => { for (let rep = k; rep < t.nrep; rep++) if ((row[ds * t.nrep + rep] ?? '') !== '') lose = true; })); if (lose) toast('Values in removed replicate columns were discarded (Undo restores them).', 'warn'); } pushUndo(t); const was = t.nrep; setNrep(t, k); $('repCount').value = k; autoErrForReps(t, was); dataChanged(true); };
+    bind('commaSel', 'change', () => { if ($('commaSel').value) state.project.comma = $('commaSel').value; else delete state.project.comma; scheduleSave(); renderAll(); refreshOutputs(); toast($('commaSel').value === 'thousands' ? 'Commas are read as thousands separators: 1,234 = 1234.' : 'A single comma is read as a decimal comma: 1,234 = 1.234.', '', 3600); });
     bind('entryFmt', 'change', () => changeEntryFormat($('entryFmt').value)); window.setReplicates = setRep;
     bind('repMinus', 'click', () => setRep((active() || {}).nrep - 1)); bind('repPlus', 'click', () => setRep((active() || {}).nrep + 1)); bind('repCount', 'change', () => setRep(parseInt($('repCount').value, 10) || 1));
     bind('addDsBtn', 'click', () => { const t = active(); if (!t) return; pushUndo(t); addDataset(t); dataChanged(true); });
@@ -6468,7 +6514,8 @@ function remapAnalysis(an, keep, back) { // ds indices in the options: original 
     if (o.anova1 && o.anova1.control != null) o.anova1.control = f(+o.anova1.control);
     return A;
 }
-function runAnalysis(t) {
+function runAnalysis(t) { const R = runAnalysisAll(t); return R && !R.off ? addDataNotes(t, R) : R; }
+function runAnalysisAll(t) {
     const E = effTable(t, true); if (E === t) return runAnalysisCore(t);
     const R = runAnalysisCore(E);
     if (E.analysis !== t.analysis) { const back = remapAnalysis(JSON.parse(JSON.stringify(E.analysis)), E._dsMap, true); t.analysis.kind = back.kind; t.analysis.opts = Object.assign(t.analysis.opts || {}, back.opts); }
@@ -7998,7 +8045,7 @@ function resizePlot() { // after the space for the graph has changed
 function placeSurface() { const h = $('drawHost'), el = $('plot'); if (!h || !el) return; const z = zoomOf(el); h.style.left = el.offsetLeft + 'px'; h.style.top = el.offsetTop + 'px'; h.style.width = el.offsetWidth * z + 'px'; h.style.height = el.offsetHeight * z + 'px'; if (state.editLabels) surface33(); if (plotSurface) { plotSurface.tool = UI33.tool || (state.editLabels ? 'edit' : null); plotSurface.sel = UI33.sel; plotSurface.paint(); } leAfterDraw(); }
 
 /* ---------- messages about settings that could not be used ---------- */
-function showNotes(list) { const el = $('plotNotes'); if (!el) return; const L = (state.fileIssues || []).map(q => `${q.path ? q.path + ': ' : ''}${q.message}`).concat(list || []); state.notes = L; el.style.display = L.length ? '' : 'none'; const was = el.querySelector('details'); const open = was && was.open; el.innerHTML = L.length ? `<details ${open ? 'open' : ''}><summary>⚠ ${L.length} ${L.length === 1 ? 'setting needs' : 'settings need'} attention</summary><ul>${L.slice(0, 40).map(s => `<li>${esc(s)}</li>`).join('')}</ul>${(state.fileIssues || []).length ? '<button type="button" class="button-ghost btn-sm" id="notesClear">Hide the messages about the file</button>' : ''}</details>` : ''; const c = $('notesClear'); if (c) c.onclick = () => { state.fileIssues = null; showNotes(list); }; }
+function showNotes(list) { const el = $('plotNotes'); if (!el) return; const L = (state.fileIssues || []).map(q => `${q.path ? q.path + ': ' : ''}${q.message}`).concat(list || []); state.notes = L; el.style.display = L.length ? '' : 'none'; const was = el.querySelector('details'); const open = was && was.open; el.innerHTML = L.length ? `<details ${open ? 'open' : ''}><summary>⚠ ${L.length} ${L.length === 1 ? 'thing needs' : 'things need'} attention</summary><ul>${L.slice(0, 40).map(s => `<li>${esc(s)}</li>`).join('')}</ul>${(state.fileIssues || []).length ? '<button type="button" class="button-ghost btn-sm" id="notesClear">Hide the messages about the file</button>' : ''}</details>` : ''; const c = $('notesClear'); if (c) c.onclick = () => { state.fileIssues = null; showNotes(list); }; }
 function init33() {
     if (init33._d) return; init33._d = true; const side = document; ['input', 'change'].forEach(ev => side.addEventListener(ev, on33)); side.addEventListener('click', click33); side.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.b33) { UI33.open[d.dataset.b33] = d.open; const h = d.closest('.h33'); if (h) h._html = null; } }, true);
     bind('axMore33', 'click', () => { closeModal('axisModal'); switchTab('graph'); UI33.open.ax = true; renderBoxes33(true); const b = $('ax33'); b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); window.addEventListener('resize', () => setTimeout(() => { const t = active(); if (t && printOf(t) && $('plot').data) fitPrint(t); placeSurface(); }, 200)); initMarks();
@@ -8175,10 +8222,10 @@ window.ADA = {
     list: () => state.project.tables.map(t => ({ id: t.id, name: t.name, type: t.type })), hasFigure: () => { const F = state.project.figure; return !!(F && Array.isArray(F.slots) && F.slots.some((s, i) => figFilled(figState(), i))); },
     async svg(o = {}) { // o: {what: 'figure' | table name or id, width, height, unit, dpi, pt, tickPt}
         const u = UNIT_PX[o.unit || 'mm']; const notes = [];
-        if (o.what === 'figure') { const F = figState(); if (o.width || o.height) { if (F.unit !== 'mm') figSetUnit(F, 'mm'); if (o.width) F.W = o.width * u / PX_MM; if (o.height) F.H = o.height * u / PX_MM; } if (o.pt) F.pt = o.pt; if (o.tickPt) F.tickPt = o.tickPt; const P = await figBuild(F); P.forEach(p => { if (p.err) notes.push(`Panel ${p.i + 1}: ${p.err}`); if (p.fig) p.fig.G.warn.forEach(w => notes.push(`Panel ${p.i + 1}${p.t.name === `Panel ${p.i + 1}` ? '' : ', ' + p.t.name}: ${w}`)); }); const D = figDims(F); return { svg: await figSvgText(F), w: D.W, h: D.H, dpi: o.dpi || (D.mm ? D.dpi : 300), notes }; }
+        if (o.what === 'figure') { const F = figState(); if (o.width || o.height) { if (F.unit !== 'mm') figSetUnit(F, 'mm'); if (o.width) F.W = o.width * u / PX_MM; if (o.height) F.H = o.height * u / PX_MM; } if (o.pt) F.pt = o.pt; if (o.tickPt) F.tickPt = o.tickPt; const P = await figBuild(F); P.forEach(p => { if (p.err) notes.push(`Panel ${p.i + 1}: ${p.err}`); if (p.fig) p.fig.G.warn.concat(dataNotes(p.t).map(q => q.note)).forEach(w => notes.push(`Panel ${p.i + 1}${p.t.name === `Panel ${p.i + 1}` ? '' : ', ' + p.t.name}: ${w}`)); }); const D = figDims(F); return { svg: await figSvgText(F), w: D.W, h: D.H, dpi: o.dpi || (D.mm ? D.dpi : 300), notes }; }
         const t = o.what ? state.project.tables.find(q => q.id === o.what || q.name === o.what) : active(); if (!t) throw new Error(`there is no graph called “${o.what || ''}”`); state.project.activeId = t.id;
         if (o.width || o.height || o.pt || o.tickPt) { if (!printOf(t)) { const S = graphSize(t); togglePrint(t, true); if (!o.width && S.W) { t.graph.print.w = S.W / PX_MM; t.graph.print.unit = 'mm'; } if (!o.height && S.H) t.graph.print.h = S.H / PX_MM; } const p = t.graph.print; const cur = UNIT_PX[p.unit] || PX_MM; if (o.width) p.w = o.width * u / cur; if (o.height) p.h = o.height * u / cur; if (o.pt) p.pt = o.pt; if (o.tickPt) p.tickPt = o.tickPt; }
-        const S = graphSize(t); const w = S.W || 700, h = S.H || 500; const fig = figOfTable(t, w, h); notes.push(...fig.G.warn); await settleFig(fig, w, h); let svg = await svgUrlText(await richToImage({ data: fig.data, layout: fig.layout }, { format: 'svg', width: w, height: h })); const P = printOf(t); svg = mmSvg(svg, w, h); return { svg, w, h, dpi: o.dpi || (P ? P.dpi : 300), notes };
+        const S = graphSize(t); const w = S.W || 700, h = S.H || 500; const fig = figOfTable(t, w, h); notes.push(...fig.G.warn, ...dataNotes(t).map(q => q.note)); await settleFig(fig, w, h); let svg = await svgUrlText(await richToImage({ data: fig.data, layout: fig.layout }, { format: 'svg', width: w, height: h })); const P = printOf(t); svg = mmSvg(svg, w, h); return { svg, w, h, dpi: o.dpi || (P ? P.dpi : 300), notes };
     }
 };
 function figOfTable(t, w, h) { let G; bigSize = { w, h }; try { G = graphFigure(t, runAnalysis(t)); } finally { bigSize = null; } G.layout.annotations.forEach(cleanAnn); delete G.layout.width; delete G.layout.height; G.layout.dragmode = false; return { data: G.data, layout: G.layout, G }; }
@@ -8430,6 +8477,40 @@ document.addEventListener('mouseup', () => { if (!state.editLabels) return; cons
 function keepLegDrop(t, el) {
     const D = legDrop; if (!D || !D.go || !t.graph.legendXY || printOf(t)) return; const q = legRect(), S = (el._fullLayout || {})._size; if (!q || !S || !(S.w > 0) || !(S.h > 0)) return; const dx = q.l - D.l, dy = q.t - D.t; if (Math.hypot(dx, dy) < 1.5) { D.go = 0; return; }
     D.go--; const z = t.graph.legendXY; t.graph.legendXY = Object.assign({}, z, { x: Math.max(-2, Math.min(3, z.x - dx / S.w)), y: Math.max(-2, Math.min(3, z.y + dy / S.h)) }); setTimeout(() => { if (active() === t) renderGraph(t, state.result); }, 0);
+}
+
+/* ---------- what was left out of the analysis, and how commas were read: said in the results, under the graph and by the command line tool ---------- */
+const AMBIG = /^[-+]?[1-9]\d{0,2},\d{3}$/, THOU = /^[-+]?\d{1,3}(,\d{3}){2,}$|^[-+]?\d{1,3}(,\d{3})+\.\d+$/, DECC = /^[-+]?(0|\d{4,}),\d+$|^[-+]?\d+,(\d{1,2}|\d{4,})$|^[-+]?\d{1,3}(\.\d{3})+,\d+$/;
+function dataAudit(t) {
+    const A = { bad: [], nBad: 0, amb: 0, ex: '', thou: '', dec: '', xText: [], nx: 0, noX: 0 }; if (!t) return A; t = t._src || t; const n = nRows(t), cols = gcols(t), rh = t.rowHide || {}; const xCat = xyIsCat(t); const fx = tableHasFx(t) ? fxCtx(t) : null;
+    const seen = s => { if (!s.includes(',')) return; s = s.replace(/\s+/g, ''); if (AMBIG.test(s)) { A.amb++; A.ex = A.ex || s; } else if (THOU.test(s)) A.thou = A.thou || s; else if (DECC.test(s)) A.dec = A.dec || s; };
+    cols.forEach((c, ci) => { if (c.k === 'rt' || (c.k === 'd' && (t.datasets[c.ds] || {}).hidden)) return; const bad = []; let good = 0;
+        for (let r = 0; r < n; r++) { if (rh[r]) continue; const raw = String(getRaw(t, r, c) ?? '').trim(); if (raw === '') continue;
+            if (isFx(raw)) { if (fxResult(t, r, ci, fx).err) bad.push([raw, r]); continue; } const v = parseNum(raw); if (Stats.isNum(v)) seen(raw);
+            if (Stats.isNum(v) && !(t.type === 'survival' && c.k === 'd' && v !== 0 && v !== 1)) { good++; continue; } if (isGapCell(raw) && (t.type === 'xy' || t.type === 'volcano')) continue; bad.push([raw, r]); }
+        if (c.k === 'x' && xCat) { if (good > bad.length) { A.xText = bad.slice(0, 5); A.nx = bad.length; } return; }
+        if (t.type === 'volcano' && good <= bad.length) return; // a column of names
+        const nm = c.k === 'x' ? (plainText(t.xTitle || '') || (t.type === 'survival' ? 'Time' : 'X')) : plainText(dsName(t, c.ds)); A.nBad += bad.length; bad.slice(0, 5).forEach(([raw, r]) => { if (A.bad.length < 5) A.bad.push(`“${raw.length > 24 ? raw.slice(0, 23) + '…' : raw}” (${nm}, row ${r + 1})`); }); });
+    if (t.type === 'xy' && !xCat) for (let r = 0; r < n; r++) if (!rh[r] && String(t.x[r] ?? '').trim() === '' && t.datasets.some((d, ds) => !d.hidden && cellVals(t, r, ds).length)) A.noX++;
+    return A;
+}
+function dataNotes(t) {
+    const A = dataAudit(t), out = [], ev = t && t.type === 'survival';
+    if (A.nBad) out.push({ note: `${A.nBad} ${A.nBad === 1 ? 'cell was' : 'cells were'} left out of the analysis and the graph, because ${A.nBad === 1 ? 'it is' : 'they are'} not ${A.nBad === 1 ? 'a number' : 'numbers'}${ev ? ', or not 0 or 1 in an event column' : ''}: ${A.bad.join(', ')}${A.nBad > A.bad.length ? ` and ${A.nBad - A.bad.length} more` : ''}. Type only the number, without units or signs such as <. Values below a detection limit need a decision from you: leaving them out can bias the result.` });
+    if (A.nx) out.push({ note: `The X column has text in ${A.nx} ${A.nx === 1 ? 'cell' : 'cells'} (${A.xText.map(([s, r]) => `“${s}”, row ${r + 1}`).join('; ')}), so all X values are treated as categories. Correct or clear ${A.nx === 1 ? 'it' : 'them'} to use X as numbers.` });
+    if (A.noX) out.push({ note: `${A.noX} ${A.noX === 1 ? 'row has' : 'rows have'} a Y value but no X value and ${A.noX === 1 ? 'was' : 'were'} left out.` });
+    const m = commaMode(), v = s => parseNum(s); if (A.amb && ((!m && (A.thou || !A.dec)) || (m === 'decimal' && A.thou) || (m === 'thousands' && A.dec))) out.push({ note: `${A.amb} ${A.amb === 1 ? 'number' : 'numbers'} such as “${A.ex}” ${A.amb === 1 ? 'was' : 'were'} read as ${v(A.ex)}${m === 'thousands' ? ' (thousands separator)' : ' (decimal comma)'}${m === 'thousands' ? `, but “${A.dec}” in the same table has a decimal comma` : A.thou ? `, but “${A.thou}” in the same table has thousands separators` : ''}. If that is wrong, change “Commas in numbers” in the Data tab${!m && !A.thou ? '; choosing a setting there also removes this note' : ''}.` });
+    return out;
+}
+function addDataNotes(t, R) { const L = dataNotes(t); if (!L.length || !Array.isArray(R.blocks)) return R; const i = R.blocks.findIndex(b => b.verdict); R.blocks.splice(i + 1, 0, ...L); return R; }
+function syncComma(t) {
+    const el = $('commaSel'); if (!el) return; el.value = commaMode(); const A = dataAudit(t); $('commaInfo').textContent = A.amb ? `${A.amb} ${A.amb === 1 ? 'number' : 'numbers'} like ${A.ex} in this table: read as ${parseNum(A.ex)}.` : '';
+}
+/* the first model of a new XY table is a dose–response curve. While nobody has chosen a model, a straight line is used when the data cannot determine that curve */
+function autoFitModel(t, o) {
+    if (t.analysis.auto === false || Object.keys(o.fixed || {}).length || !(o.model === 'agonist4' || (o._auto && o.model === 'linear'))) { if (o._auto && o.model !== 'linear') delete o._auto; return; }
+    const P = t.datasets.map((d, ds) => xyPoints(t, ds)).filter(q => q.xs.length >= 3); if (!P.length) { o.model = 'agonist4'; delete o._auto; return; }
+    const good = P.some(q => { const f = Stats.nlfit('agonist4', q.xs, q.ys, {}); return !f.error && !f.ambiguous && !(f.line && f.line.asGood); }); if (good) { o.model = 'agonist4'; delete o._auto; } else { o.model = 'linear'; o._auto = true; }
 }
 </script>
 </body>
