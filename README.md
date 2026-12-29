@@ -24,26 +24,37 @@ The interface follows the [Advanced Chromatogram Analyzer](https://anindya-karma
 
 ## 📸 Screenshots
 
+All pictures show version 3.6. The data are made up.
+
+### New in v3.6
+
 | | |
 |---|---|
-| ![Full results](screenshots/02-results.png) **Full results** with ANOVA table, multiple comparisons, CIs and plain-language warnings | ![Scatter dot plot](screenshots/03-scatter-dots-brackets.png) **Scatter dot plot** with asterisks and exact P values |
+| ![Example gallery](screenshots/29-example-gallery.png) **🖼 Example gallery** with 24 ready-made graphs | ![Export dialog](screenshots/31-export-dialog.png) **⬇ Export**: file name, format and dpi in one place |
+| ![Breakout pie](screenshots/37-breakout-pies.png) **Breakout pies**: small slices as a pie of their own | ![Donut charts](screenshots/33-donut-charts.png) **Donut charts** of a Parts of whole table |
+| ![Edit a slice](screenshots/40-edit-a-slice.png) **✏️ Edit labels on a donut**: click a slice to change its colour, pattern, outline and labels | ![Pattern fills](screenshots/38-pattern-fills.png) **Pattern fills**: stripes, crosshatch, lines, grid or dots for each group |
+| ![Grayscale with white](screenshots/39-grayscale-with-white.png) **Grayscale with white**: solid black and white bars for print | ![Bubble plot](screenshots/30-bubble-plot-kegg.png) **Bubble plot** of KEGG terms: gene ratio, gene count and adjusted P |
+| ![Nested table](screenshots/32-nested-table.png) **Nested table** with a nested one-way ANOVA | ![Horizontal bars](screenshots/34-horizontal-bars.png) **Horizontal bars** with brackets |
+| ![Histogram](screenshots/36-histogram.png) **Histogram** with normal curves | ![Confidence bands](screenshots/35-confidence-bands.png) **95% confidence bands** on Kaplan–Meier curves |
+
+### Tables, graphs and tools
+
+| | |
+|---|---|
+| ![Full results](screenshots/02-results.png) **Full results** with ANOVA table, multiple comparisons, CIs and plain-language warnings | ![Scatter dot plot](screenshots/03-scatter-dots-brackets.png) **Scatter dot plot** with exact P values on the brackets |
 | ![Dose-response](screenshots/04-xy-dose-response-fit.png) **XY table**: 4-parameter dose-response fit with EC50 | ![Grouped](screenshots/05-grouped-two-way-anova.png) **Grouped table**: two-way ANOVA |
 | ![Survival](screenshots/06-survival-kaplan-meier.png) **Survival**: Kaplan–Meier curves and log-rank test | ![Contingency, dark mode](screenshots/09-dark-mode-contingency.png) **Contingency** table (Fisher's exact test), dark mode |
-| ![Which test should I use](screenshots/07-which-test-wizard.png) **🧭 Which test should I use?** | ![Guided tour](screenshots/08-guided-tour.png) **🎓 Guided tour** |
-| ![Data from image](screenshots/10-data-from-image.png) **📷 Data from image**: a chromatogram traced from a figure | ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |
-| ![XY bar chart](screenshots/12-xy-text-labels-bar-chart.png) **XY bar chart**: text X values (cell lines) switch to bars with replicate points and SD | ![Mean SD N entry](screenshots/13-mean-sd-n-entry.png) **Mean, SD and N entry** and the data set right-click menu |
-| ![Label editor](screenshots/14-label-editor.png) **Label editor**: sub- and superscripts (also stacked), symbols, size and colour | ![Click to style](screenshots/15-click-to-style.png) **Click a data set** on the graph to change its colour, shape and size |
-| ![Formulas](screenshots/18-formulas-calculate.png) **ƒx Formulas** in the table and the Calculate dialog | ![Multiple Y axes](screenshots/19-multiple-y-axes.png) **Y1 and Y2 axes** with the Y axes settings |
-| ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** now includes the graph | ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped |
-| ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits |
-| ![Drawing tools](screenshots/24-drawing-tools.png) **Drawing tools**, a callout, the identity line and a ±10% band | ![Figure in print size](screenshots/25-print-size-figure.png) **Figure in print size**: panels in line, with a drawing on a gel picture |
-| ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings | ![Edit any label](screenshots/27-edit-any-label.png) **✏️ Edit labels**: a callout with its text, font, shape and arrow settings |
-| ![Annotate settings](screenshots/28-annotate-settings.png) **Annotate tab** with the same settings for every label | ![Example gallery](screenshots/29-example-gallery.png) **🖼 Example gallery** with 24 ready-made graphs |
-| ![Bubble plot](screenshots/30-bubble-plot-kegg.png) **Bubble plot** of KEGG terms: gene ratio, gene count and adjusted P | ![Export dialog](screenshots/31-export-dialog.png) **⬇ Export**: file name, format and dpi in one place |
-| ![Nested table](screenshots/32-nested-table.png) **Nested table** with a nested one-way ANOVA | ![Donut charts](screenshots/33-donut-charts.png) **Donut charts** of a Parts of whole table |
-| ![Horizontal bars](screenshots/34-horizontal-bars.png) **Horizontal bars** with brackets | ![Confidence bands](screenshots/35-confidence-bands.png) **95% confidence bands** on Kaplan–Meier curves |
-| ![Histogram](screenshots/36-histogram.png) **Histogram** with normal curves | ![Breakout pie](screenshots/37-breakout-pies.png) **Breakout pies**: small slices as a pie of their own |
-| ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
+| ![Volcano plot](screenshots/23-volcano-plot.png) **Volcano plot** with adjustable cut-offs and named hits | ![Multi-panel figure](screenshots/16-multi-panel-figure.png) **🧩 Multi-panel figure** with panels labelled A, B, C |
+| ![Figure in print size](screenshots/25-print-size-figure.png) **Figure in print size**: panels in line, with a drawing on a gel picture | ![Stacked bars](screenshots/17-stacked-bars-error-points.png) **Stacked bars** with error bars and individual values per segment |
+| ![XY bar chart](screenshots/12-xy-text-labels-bar-chart.png) **XY bar chart**: text X values (cell lines) switch to bars with replicate points and SD | ![Multiple Y axes](screenshots/19-multiple-y-axes.png) **Y1 and Y2 axes** with the Y axes settings |
+| ![Movable titles](screenshots/22-movable-titles-four-axes.png) **Four Y axes**, and a title being dragged with its alignment guide | ![Ticks and breaks](screenshots/26-ticks-and-breaks.png) **Broken axis** and the tick settings |
+| ![Drawing tools](screenshots/24-drawing-tools.png) **Drawing tools**, a callout, the identity line and a ±10% band | ![Edit any label](screenshots/27-edit-any-label.png) **✏️ Edit labels**: a callout with its text, font, shape and arrow settings |
+| ![Annotate settings](screenshots/28-annotate-settings.png) **Annotate tab** with the same settings for every label | ![Label editor](screenshots/14-label-editor.png) **Label editor**: sub- and superscripts (also stacked), symbols, size, colour and position |
+| ![Click to style](screenshots/15-click-to-style.png) **Click a data set** on the graph to change its colour, shape and size | ![Formulas](screenshots/18-formulas-calculate.png) **ƒx Formulas** in the table and the Calculate dialog |
+| ![Mean SD N entry](screenshots/13-mean-sd-n-entry.png) **Mean, SD and N entry** and the data set right-click menu | ![Data from image](screenshots/10-data-from-image.png) **📷 Data from image**: a chromatogram traced from a figure |
+| ![Import skip rows](screenshots/21-import-skip-rows.png) **Import** with description rows skipped | ![Dark graph](screenshots/20-dark-mode-graph.png) **Dark mode** includes the graph (here a violin plot) |
+| ![Which test should I use](screenshots/07-which-test-wizard.png) **🧭 Which test should I use?** | ![Guided tour](screenshots/08-guided-tour.png) **🎓 Guided tour** in 22 short steps |
+| ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |  |
 
 ## 🚀 Key Features
 
@@ -288,6 +299,8 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
 
 - **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
+- **Version 3.6.0:** [10.5281/zenodo.25767630](https://doi.org/10.5281/zenodo.25767630)
+- **Version 3.5.0:** [10.5281/zenodo.25736619](https://doi.org/10.5281/zenodo.25736619)
 - **Version 3.4.0:** [10.5281/zenodo.25728582](https://doi.org/10.5281/zenodo.25728582)
 - **Version 3.3.0:** [10.5281/zenodo.25619658](https://doi.org/10.5281/zenodo.25619658)
 - **Version 3.2.0:** [10.5281/zenodo.25577809](https://doi.org/10.5281/zenodo.25577809)
