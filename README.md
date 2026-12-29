@@ -156,12 +156,63 @@ Tukey (Tukey–Kramer), Dunnett (exact multivariate-t, vs. control), Šídák, H
 - Export graphs as PNG/JPEG (up to 4×) or SVG, copy graphs to the clipboard, export results and data as CSV, copy results straight into Excel or Word.
 - Projects with many tables are auto-saved in the browser and can be saved/opened as a single `.json` file.
 
-### Verified statistics
-Every test was checked against SciPy and statsmodels on reference data sets (t tests, Mann–Whitney, Wilcoxon, ANOVA, Welch's ANOVA, Brown–Forsythe, Bartlett, Tukey, Dunnett, Kruskal–Wallis, Friedman, repeated-measures and two-way ANOVA, correlation, regression, 4-parameter logistic fit, chi-square, Fisher's exact test, log-rank and Gehan–Breslow–Wilcoxon).
+## ✅ Compared with SciPy and statsmodels
+
+The same data were analyzed in ADA v3.5 and in Python (SciPy 1.18.1, statsmodels 0.15.0): **83 values from 29 tests and fits** on public data sets that anyone can download from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/). Test statistics, estimates and confidence limits agree to 5 or more significant digits.
+
+| Test | Data set | Values | ADA | SciPy / statsmodels |
+|---|---|---|---|---|
+| Unpaired t test | PlantGrowth, ctrl vs trt2 | t, P | 2.134, 0.046851 | 2.134, 0.046851 |
+| Welch's t test | ToothGrowth, OJ vs VC | t, df, P | 1.9153, 55.309, 0.060635 | 1.9153, 55.309, 0.060635 |
+| Paired t test | sleep | t, P, 95% CI from, to | 4.0621, 0.0028329, 0.70011, 2.4599 | 4.0621, 0.0028329, 0.70011, 2.4599 |
+| Mann–Whitney (exact) | PlantGrowth, ctrl vs trt2 | P | 0.063013 | 0.063013 |
+| One-way ANOVA | PlantGrowth | F, P | 4.8461, 0.01591 | 4.8461, 0.01591 |
+| Tukey | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.39087, 0.198, 0.012006 | 0.39087, 0.198, 0.012006 |
+| Kruskal–Wallis | PlantGrowth | H, P | 7.9882, 0.018424 | 7.9882, 0.018424 |
+| Repeated-measures ANOVA | Orange | F, P | 85.86, <0.0001 | 85.86, <0.0001 |
+| Two-way ANOVA | mtcars, cyl × am (unbalanced) | F row, P row, F column, P column, F interaction, P interaction | 22.321, <0.0001, 3.2484, 0.083101, 1.3832, 0.26861 | 22.321, <0.0001, 3.2484, 0.083101, 1.3832, 0.26861 |
+| Pearson correlation | mtcars, wt vs mpg | r, P, 95% CI from, to | -0.86766, <0.0001, -0.93383, -0.74409 | -0.86766, <0.0001, -0.93383, -0.74409 |
+| Linear regression | mtcars, mpg on wt | slope, intercept, R², P | -5.3445, 37.285, 0.75283, <0.0001 | -5.3445, 37.285, 0.75283, <0.0001 |
+| 4-parameter dose–response | ryegrass | EC50, SE EC50, Hill slope (size) | 3.058, 0.18583, 2.9822 | 3.058, 0.18583, 2.9822 |
+| Fisher's exact test | mtcars, am × vs | P | 0.4727 | 0.4727 |
+| Log-rank | leukemia | χ², P | 3.3964, 0.065339 | 3.3964, 0.065339 |
+
+<details>
+<summary><b>Show the other tests</b></summary>
+
+| Test | Data set | Values | ADA | SciPy / statsmodels |
+|---|---|---|---|---|
+| Mann–Whitney (ties) | ToothGrowth, OJ vs VC | P | 0.064491 | 0.064491 |
+| Wilcoxon signed-rank (exact) | PlantGrowth, trt2 − ctrl by row | P | 0.13086 | 0.13086 |
+| Shapiro–Wilk | ToothGrowth, VC | W, P | 0.96567, 0.42845 | 0.96567, 0.42845 |
+| D'Agostino–Pearson | mtcars, mpg | K², P | 2.7141, 0.25741 | 2.7141, 0.25741 |
+| Welch's ANOVA | PlantGrowth | F, P | 5.181, 0.017393 | 5.181, 0.017393 |
+| Brown–Forsythe | PlantGrowth | F, P | 1.1192, 0.34123 | 1.1192, 0.34123 |
+| Bartlett | PlantGrowth | χ², P | 2.8786, 0.2371 | 2.8786, 0.2371 |
+| Dunnett | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2 | 0.32269, 0.15348 | 0.32273, 0.15346 |
+| Holm–Šídák | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.19439, 0.16768, 0.013318 | 0.19439, 0.16768, 0.013318 |
+| Bonferroni | PlantGrowth | P ctrl vs trt1, P ctrl vs trt2, P trt1 vs trt2 | 0.58316, 0.26305, 0.013378 | 0.58316, 0.26305, 0.013378 |
+| Friedman | Orange | Q, P | 29.914, <0.0001 | 29.914, <0.0001 |
+| Two-way ANOVA | warpbreaks (balanced) | F row, P row, F column, P column, F interaction, P interaction | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 | 8.498, 0.00069262, 3.7653, 0.058213, 4.1891, 0.021044 |
+| Spearman correlation | mtcars, wt vs mpg (n = 32) | r, P | -0.88642, <0.0001 | -0.88642, <0.0001 |
+| Michaelis–Menten fit | Puromycin, treated | Vmax, Km, SE Vmax, SE Km | 212.68, 0.064121, 6.9472, 0.0082809 | 212.68, 0.064121, 6.9472, 0.0082809 |
+| Chi-square | HairEyeColor | χ², P | 138.29, <0.0001 | 138.29, <0.0001 |
+| Gehan–Breslow–Wilcoxon | leukemia | χ², P | 2.7233, 0.098893 | 2.7233, 0.098893 |
+| Kaplan–Meier median | leukemia | maintained, nonmaintained | 31, 23 | 31, 23 |
+
+</details>
+
+**Good to know**
+- P values below 0.0001 are shown as "<0.0001", as in the program. For extremely small P values (below about 10⁻¹²) the two can differ in the last digits, or ADA can reach 0.
+- Dunnett P values differ by up to 0.00004, because SciPy estimates them by random sampling.
+- Spearman P values use the t approximation, which is also the default in SciPy. With fewer than about 10 pairs it can be too small (n = 6 with r = 0.943: 0.0048, exact 0.0167), so use an exact permutation test there.
+- Two-way ANOVA uses Type III sums of squares, also when groups have different sizes.
 
 ## ⚙️ How to Use
 
 No installation needed.
+
+> **⚠️ Commas in numbers:** a single comma is read as a **decimal comma**, as is common in much of Europe. `12,5` means 12.5, and `1,234` means **1.234**, not 1234. If your data use commas to separate thousands, remove them before the analysis (in Excel or Google Sheets, switch off the thousands separator before you copy or export). Numbers that use both styles, such as `1.234,5`, are not read as numbers and are left out of the analysis; the table marks such data cells in red, so check for red cells first.
 
 1. Open the **live tool** (link above), or download `index.html` and `logo.png` and open `index.html` in Chrome, Edge, Firefox or Safari.
 2. New here? Click **🎓 Tour** for a 1-minute guided walkthrough.
@@ -202,6 +253,7 @@ For inquiries or feedback, please contact the [McDonald-Nandi Lab](https://mcdon
 If you use **Advanced Data Analyzer** in your research, presentations or publications, please cite it. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX. Every release is archived on Zenodo:
 
 - **All versions (always resolves to the latest):** [10.5281/zenodo.25439543](https://doi.org/10.5281/zenodo.25439543)
+- **Version 3.5.0:** [10.5281/zenodo.25735612](https://doi.org/10.5281/zenodo.25735612)
 - **Version 3.4.0:** [10.5281/zenodo.25728582](https://doi.org/10.5281/zenodo.25728582)
 - **Version 3.3.0:** [10.5281/zenodo.25619658](https://doi.org/10.5281/zenodo.25619658)
 - **Version 3.2.0:** [10.5281/zenodo.25577809](https://doi.org/10.5281/zenodo.25577809)
