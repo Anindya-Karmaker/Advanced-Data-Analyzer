@@ -35,7 +35,7 @@
       "url": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/",
       "image": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
       "screenshot": "https://anindya-karmaker.github.io/Advanced-Data-Analyzer/screenshots/01-main-column-anova.png",
-      "softwareVersion": "3.6",
+      "softwareVersion": "3.6.1",
       "identifier": "https://doi.org/10.5281/zenodo.25439543",
       "codeRepository": "https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer",
       "sameAs": ["https://github.com/Anindya-Karmaker/Advanced-Data-Analyzer", "https://doi.org/10.5281/zenodo.25439543"],
@@ -1202,7 +1202,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
     <div class="container">
         <div class="app-header">
             <div class="header">
-                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.6</span></h1>
+                <h1 class="app-title">Advanced Data Analyzer <span class="ver">v3.6.1</span></h1>
                 <h2 style="display:none;">Free scientific graphing and statistics in the browser: data tables, t tests, ANOVA, nonlinear regression, survival curves and publication-quality graphs.</h2>
                 <p class="app-subtitle">Free data tables, statistics and publication-ready graphs – right in your browser.</p>
             </div>
@@ -1953,6 +1953,11 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
                         <li>Style the graph in <b>📊 Graph</b>; brackets with asterisks are added from the multiple comparisons (<b>✳️ Annotate</b>).</li>
                         <li><b>⬇ Export</b> above the graph: choose the file name, the format (PNG, TIFF, JPEG, SVG, EPS, PDF or PowerPoint) and the dpi. Results (CSV) and the whole project are in the <b>💾 Export</b> tab.</li>
                     </ol>
+                    <h3 style="margin-top:12px">Fixed in 3.6.1</h3>
+                    <ul>
+                        <li><b>📂 Open project</b> and the file button of <b>📥 Import file</b> did nothing while no table was open. They work again.</li>
+                        <li><b>Sessions saved by version 2</b> (<code>analysis_session_….json</code>) can be opened with <b>📂 Open project</b>. The files of the session become data tables, with their colours, axis titles and labels.</li>
+                    </ul>
                     <h3 style="margin-top:12px">New in 3.6</h3>
                     <ul>
                         <li><b>⬇ Export</b>: one button above the graph for all formats. Choose the file name, the format and the dpi. <b>TIFF</b> and <b>EPS</b> are new, for journals.</li>
@@ -2127,7 +2132,7 @@ html[data-theme="dark"] .fig-stage { background: #22303a; border-color: #37474f;
         <p><strong>License:</strong> Free for academic and non-profit use. <strong>Commercial usage needs written permission from the developer: Anindya Karmaker</strong> (<a href="mailto:anindyakarmaker1996@gmail.com">anindyakarmaker1996@gmail.com</a>). See the LICENSE file in the repository.</p>
         <p><strong>Citation:</strong> If you use Advanced Data Analyzer in your research, presentations, or publications, please cite it.
             DOI: <a href="https://doi.org/10.5281/zenodo.25439543" target="_blank" rel="noopener">10.5281/zenodo.25439543</a> (all versions).<br>
-            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.6 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
+            Karmaker, A., Nandi, S., &amp; McDonald, K. (2026). <i>Advanced Data Analyzer</i> v3.6.1 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25439543</p>
         <p><strong>Disclaimer:</strong> This tool is for research purposes only. The user is solely responsible for verifying all calculations and results before use.
             Claude Code (Anthropic) with Claude Opus 5.5 was used to rebuild and improve the underlying code of v3.x.</p>
 
@@ -3116,9 +3121,9 @@ if (typeof module !== 'undefined') module.exports = Stats;
 
 'use strict';
 /* =====================================================================
-   Advanced Data Analyzer v3.6 — app core: model, project, data grid
+   Advanced Data Analyzer v3.6.1 — app core: model, project, data grid
    ===================================================================== */
-const APP_VERSION = '3.6';
+const APP_VERSION = '3.6.1';
 const STORE_KEY = 'ada-project-v5';
 const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const $ = id => document.getElementById(id);
@@ -8342,13 +8347,60 @@ function cleanFigure(F) { // a figure read from a file: every part has the right
     if (!isObj(F)) return null; const o = Object.assign({}, F); ['slots', 'extra', 'images', 'plbl', 'pfont'].forEach(k => { if (o[k] != null && !Array.isArray(o[k])) delete o[k]; }); if (o.images) o.images = o.images.filter(m => isObj(m) && typeof m.src === 'string' && /^data:image\//i.test(m.src)).map(m => { const q = Object.assign({}, m); q.id = String(q.id || uid()); if (q.marks != null) q.marks = Array.isArray(q.marks) ? q.marks.filter(isObj) : []; if (q.edges != null && !isObj(q.edges)) delete q.edges; return q; }); return o;
 }
 
+/* ---------- sessions of version 2 (2.0 to 2.3, April 2026 and earlier) ----------
+   They hold the imported files with one set of plot settings each ({files, plotConfig, …}) instead of tables.
+   Each plotted file becomes a data set. Files drawn as lines or points share one XY table, as they shared one graph. */
+const isV2 = p => isObj(p) && !Array.isArray(p.tables) && Array.isArray(p.files) && isObj(p.plotConfig);
+function v2Num(v) { // the number rules of version 2: a comma separates thousands, and $ and % are ignored
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null; const s = String(v ?? '').trim().replace(/[$€£¥₹,\s]/g, '').replace(/%$/, ''); return s !== '' && Number.isFinite(+s) ? +s : null;
+}
+function v2ToProject(p) { // -> {project, issues}
+    const issues = [], specs = [], note = (f, m) => issues.push({ level: 'note', path: String(f.name || 'File'), message: m }); const pa = isObj(p.plotAppearance) ? p.plotAppearance : {}; const drag = isObj(p.dragAxisSettings) ? p.dragAxisSettings : {}; const pal = PALETTES.okabe.c;
+    const files = p.files.filter(f => isObj(f) && Array.isArray(f.data)).map((f, i) => { const rows = f.data.filter(isObj); const cols = Array.isArray(f.columns) && f.columns.length ? f.columns.map(String) : Object.keys(rows[0] || {}); const c = Object.assign({ xCol: cols[0], yCol: cols[1] || cols[0] }, isObj(p.plotConfig[f.id]) ? p.plotConfig[f.id] : {}); return { id: f.id, name: String(f.name || `File ${i + 1}`), rows, cols, c, used: new Set([c.xCol, c.yCol]) }; });
+    const lab = f => isObj(f.c.axisLabels) ? f.c.axisLabels : {}; const txt = (k, d) => isObj(drag[k]) && drag[k].text ? String(drag[k].text) : d; const act = files.find(f => f.id === p.activeFileId) || files[0];
+    const col = (f, k) => f.rows.map(r => v2Num(r[k])); const cell = (r, k) => String(r[k] ?? '').trim(); const color = (v, i) => v && isColor(v) ? v : pal[i % pal.length]; const nm = f => String(f.c.traceName || f.name);
+    const lim = (lo, hi) => { const o = {}; if (v2Num(lo) != null) o.min = v2Num(lo); if (v2Num(hi) != null) o.max = v2Num(hi); return o; }; const xr = isObj(p.xaxisRange) ? p.xaxisRange : {}; const yLim = lim(pa.yAxisMin, pa.yAxisMax), xLim = lim(pa.xAxisMin ?? xr.start, pa.xAxisMax ?? xr.end);
+    const title = isObj(p.titleSettings) && p.titleSettings.visible !== false && p.titleSettings.text ? String(p.titleSettings.text) : ''; const base = (type, graph, name) => ({ type, graph, name, title }); const yT = f => txt('yAxis', lab(f).y || f.c.yLabel || f.c.yCol || ''), xT = f => txt('xAxis', lab(f).x || f.c.xLabel || f.c.xCol || '');
+    const legend = isObj(p.legendSettings) && p.legendSettings.show === false || pa.showLegend === false ? 'none' : 'auto'; const opac = v => v2Num(v) != null && +v > 0 && +v < 1 ? { opacity: +v } : {};
+    const line = [], cols1 = { box: [], violin: [], histogram: [] }, bars = [];
+    files.forEach((f, fi) => { const c = f.c; if (!f.rows.length) { note(f, 'has no rows.'); return; } const ct = c.chartType || 'scatter_line'; const mode = c.dataMode || 'single'; const reps = mode === 'meansd' && Array.isArray(c.replicateCols) && c.replicateCols.length ? c.replicateCols : c.groupedBarMeanSD && ct === 'bar' ? (c.multiYCols && c.multiYCols.length ? c.multiYCols : [c.yCol]) : null; const err = { sd: 'sd', sem: 'sem', ci: 'ci' }[c.replicateError] || 'sd';
+        const extra = [[c.smoothing > 0, 'smoothing'], [isObj(c.bgCorrection) && c.bgCorrection.method && c.bgCorrection.method !== 'none', 'background correction'], [isObj(c.peakConfig) && c.peakConfig.show, 'peak marks']].filter(q => q[0]).map(q => q[1]); if (extra.length) note(f, `the values are shown as measured, without the ${extra.join(' and ')} of version 2.`); if (c.visible === false) note(f, 'was hidden in the old session. Its data are in a table of their own.');
+        const hidden = c.visible === false; const S = (s, i = fi) => Object.assign({ name: nm(f), color: color(i === fi ? c.color : null, i) }, s);
+        if (cols1[ct]) { const s = S({ values: col(f, c.yCol).filter(v => v != null) }); f.used.delete(c.xCol); if (hidden) specs.push({ s: Object.assign(base('column', { box: 'box', violin: 'violin', histogram: 'hist' }[ct], nm(f)), { series: [s], y: { title: yT(f) } }) }); else cols1[ct].push([f, s]); return; }
+        if (mode === 'meansd_long' && c.repLongGroupCol && c.repLongValueCol) { const G = new Map(); f.rows.forEach(r => { const g = cell(r, c.repLongGroupCol), v = v2Num(r[c.repLongValueCol]); if (!g || v == null) return; if (!G.has(g)) G.set(g, []); G.get(g).push(v); }); const ord = [...new Set([...(Array.isArray(c.repLongOrder) ? c.repLongOrder.map(String) : []).filter(g => G.has(g)), ...G.keys()])]; f.used = new Set([c.repLongGroupCol, c.repLongValueCol]); specs.push({ s: Object.assign(base('column', ct === 'bar' ? 'bar' : 'dots', nm(f)), { series: ord.map(g => ({ name: g, values: G.get(g), color: color(c.color, fi) })), errorBars: { sd: 'sd', sem: 'sem', ci: 'ci' }[c.repLongErrorType] || 'sd', points: !!c.repLongShowPts, x: { title: xT(f) }, y: Object.assign({ title: yT(f) }, yLim) }) }); return; }
+        if (mode === 'grouped' && c.groupCol && c.categoryCol && c.valueCol) { const uniq = k => [...new Set(f.rows.map(r => cell(r, k)))].filter(Boolean); const gs = uniq(c.groupCol), cs = uniq(c.categoryCol); f.used = new Set([c.groupCol, c.categoryCol, c.valueCol]); const vals = new Map(); f.rows.forEach(r => { const k = JSON.stringify([cell(r, c.groupCol), cell(r, c.categoryCol)]), v = v2Num(r[c.valueCol]); if (v == null) return; if (!vals.has(k)) vals.set(k, []); vals.get(k).push(v); }); if ([...vals.values()].some(v => v.length > 1)) note(f, 'has several rows for the same bar. Version 2 drew only the first one. The bars now show the mean and every value is kept as a replicate.');
+            specs.push({ s: Object.assign(base('grouped', c.groupedStacked ? 'stacked' : 'bars', nm(f)), { categories: cs, series: gs.map((g, i) => ({ name: g, y: cs.map(k => vals.get(JSON.stringify([g, k])) || null), color: color(isObj(c.groupStyles) && c.groupStyles[g] && c.groupStyles[g].color, i) })), x: { title: xT(f) }, y: Object.assign({ title: yT(f) }, yLim) }) }); return; }
+        const sh = isObj(c.axisShift) ? c.axisShift : {}; const n0 = (v, d) => v2Num(v) ?? d; const xo = n0(sh.xOffset, 0), xs = n0(sh.xScale, 1), yo = n0(sh.yOffset, 0), ys = n0(sh.yScale, 1); if (xo || xs !== 1 || yo || ys !== 1) { note(f, `the shift and scale of the old session are included in the values: X = (x + ${xo}) × ${xs}, Y = (y + ${yo}) × ${ys}. The original values are in a table of their own.`); f.keep = true; }
+        const Y = k => col(f, k).map(v => v == null ? null : (v + yo) * ys); const axis = c.yaxisSide === 'right2' ? 3 : c.yaxisSide === 'right' ? 2 : 1; const xn = f.rows.map(r => typeof r[c.xCol] === 'number' ? r[c.xCol] : v2Num(r[c.xCol])); const num = xn.every((v, i) => v != null || cell(f.rows[i], c.xCol) === ''); const X = num ? xn.map(v => v == null ? null : (v + xo) * xs) : f.rows.map(r => cell(r, c.xCol));
+        const look = { draw: ct === 'step' ? 'step' : ['lines', 'markers', 'lines+markers'].includes(c.mode) && ct !== 'area' ? { lines: 'line', markers: 'points', 'lines+markers': 'both' }[c.mode] : { scatter_point: 'points', markers: 'points', scatter_both: 'both', 'lines+markers': 'both' }[ct] || 'line', width: +c.lineWidth > 0 ? +c.lineWidth : 2, dash: DASHES.some(d => d[0] === c.lineDash) ? c.lineDash : 'solid', size: +c.markerSize > 0 ? +c.markerSize : 7, axis }; if (c.markerSymbol && c.markerSymbol !== 'circle') look.symbol = String(c.markerSymbol); Object.assign(look, opac(c.opacity));
+        const out = []; if (reps) { reps.forEach(k => f.used.add(k)); f.used.delete(c.yCol); if (reps.includes(c.yCol)) f.used.add(c.yCol); const R = reps.map(k => Y(k)); out.push(S({ x: X, y: f.rows.map((r, i) => R.map(q => q[i])) })); }
+        else { const e = isObj(c.errorConfig) && c.errorConfig.show ? c.errorConfig : null; const s = S({ x: X, y: Y(c.yCol) }); if (e) { let q = null; if (e.type === 'symmetric' && e.col) { q = col(f, e.col); f.used.add(e.col); } else if (e.type === 'constant') q = s.y.map(() => v2Num(e.constant)); else if (e.type === 'percent') q = s.y.map(v => v == null ? null : Math.abs(v) * (v2Num(e.percent) ?? 5) / 100); else if (e.type === 'sqrt') q = s.y.map(v => v == null ? null : Math.sqrt(Math.abs(v))); else note(f, 'the unequal error bars (plus and minus) are not drawn. Their columns are in a table of their own.'); if (q) { s.sd = q; s.n = s.y.map(() => 1); } } out.push(s); (Array.isArray(c.multiYCols) ? c.multiYCols : []).filter(k => k !== c.yCol && f.cols.includes(k)).forEach((k, i) => { f.used.add(k); out.push(S({ name: k, x: X, y: Y(k) }, fi + 1 + i)); }); }
+        const T = isObj(p.trendlines) ? p.trendlines[f.id] : null; const item = { f, S: out.map(s => Object.assign(s, look)), num, reps, err, pts: !!c.replicateShowPts, area: ct === 'area', trend: T && T !== 'none' ? T : null }; if (hidden) item.alone = true; (ct === 'bar' ? bars : line).push(item);
+    });
+    const xy = (L, graph) => { // one table from files that were drawn together
+        const f = L.find(q => q.f === act) || L[0]; const F = f.f; const all = L.flatMap(q => q.S); const sd = all.some(s => s.sd); if (sd && L.some(q => q.reps)) L.filter(q => q.reps).forEach(q => q.S.forEach(s => { const D = s.y.map(v => Stats.describe(v.filter(z => z != null))); s.y = D.map(d => d.n ? d.mean : null); s.sd = D.map(d => d.n > 1 ? d.sd : null); s.n = D.map(d => d.n || null); note(q.f, 'the replicates are entered as mean, SD and N, because another file on the graph has typed error bars.'); f.keep = q.f.keep = true; }));
+        if (sd) all.forEach(s => { if (!s.sd) { s.sd = s.y.map(() => null); s.n = s.y.map(() => 1); } }); const cat = L.some(q => !q.num) || graph === 'xybar'; const o = Object.assign(base('xy', graph, L.length === 1 ? nm(F) : 'Session graph'), { series: all.map(s => Object.assign({}, s)), legend, x: Object.assign({ title: xT(F) }, cat ? {} : xLim), points: L.some(q => q.pts) }); if (cat) o.series.forEach(s => { s.x = s.x.map(v => v == null ? '' : String(v)); });
+        const ax = [...new Set(all.map(s => s.axis || 1))].sort(), axOf = a => ax.indexOf(a || 1) + 1; o.series.forEach(s => { s.axis = axOf(s.axis); }); const aT = { 1: yT(F), 2: txt('y2Axis', lab(F).y2 || 'Y2'), 3: txt('y3Axis', lab(F).y3 || 'Y3') }; ax.forEach((a, i) => { o[i ? 'y' + (i + 1) : 'y'] = Object.assign({ title: aT[a] }, a === 1 ? yLim : {}); }); // an axis that no data set used is left out if (!sd) { const r = L.find(q => q.reps); o.errorBars = r ? r.err : 'none'; }
+        const ids = new Set(L.map(q => q.f.id)); if (p.showLabels !== false && Array.isArray(p.annotations)) o.callouts = p.annotations.filter(a => isObj(a) && a.text != null && (ids.has(a.fileId) || (!a.fileId && L === line1))).map(a => { const q = L.find(z => z.f.id === a.fileId); const ft = isObj(a.font) ? a.font : {}; const b = { text: String(a.text).replace(/\n/g, '<br>'), x: a.x, y: a.y, axis: q ? axOf(q.S[0].axis) : 1, ax: v2Num(a.ax) ?? 0, ay: v2Num(a.ay) ?? -40, head: a.showarrow === false ? 'none' : 'arrow' }; if (ft.color && isColor(ft.color)) b.color = b.line = ft.color; if (+ft.size > 0) b.size = +ft.size; return b; });
+        const tr = L.every(q => q.trend && q.trend === L[0].trend) ? L[0] : null; specs.push({ s: o, fit: tr && !cat ? { linear: 'linear', polynomial: 'poly2', power: 'power', logarithmic: 'logarithmic', exponential: 'expgrowth' }[tr.trend] : null });
+        if (!tr && L.length > 1) L.filter(q => q.trend).forEach(q => { note(q.f, 'the trend line of this file is in a table of its own, because a fit applies to every data set of a table.'); xy([q], graph); });
+    };
+    const line1 = line.filter(q => !q.alone && !q.area), area = line.filter(q => !q.alone && q.area); if (line1.length && area.length) { note(area[0].f, 'was a filled area. It is drawn as a line, because it shares its graph with other lines.'); line1.push(...area.splice(0)); } if (line1.length) { const n = line1.filter(q => q.num), t = line1.filter(q => !q.num); if (n.length) xy(n, 'xy'); if (t.length) xy(t, 'xy'); } if (area.length) xy(area, 'xyarea'); const b1 = bars.filter(q => !q.alone); if (b1.length) xy(b1, 'xybar'); line.concat(bars).filter(q => q.alone).forEach(q => xy([q], bars.includes(q) ? 'xybar' : q.area ? 'xyarea' : 'xy'));
+    Object.keys(cols1).forEach(k => { const L = cols1[k]; if (L.length) specs.push({ s: Object.assign(base('column', k === 'histogram' ? 'hist' : k, L.length === 1 ? nm(L[0][0]) : 'Session graph'), { series: L.map(q => q[1]), y: k === 'histogram' ? {} : Object.assign({ title: yT(L[0][0]) }, yLim), x: k === 'histogram' ? { title: xT(L[0][0]) } : {} }) }); });
+    const project = { version: APP_VERSION, tables: [], activeId: null }; const names = new Set(); const add = t => { let n = t.name, k = 2; while (names.has(n)) n = `${t.name} (${k++})`; t.name = n; names.add(n); project.tables.push(t); };
+    specs.forEach(q => { const t = specTable(q.s, '', []); t.graph.boldAxes = false; if (pa.fontFamily) t.graph.font = String(pa.fontFamily).split(',')[0].replace(/["']/g, ''); if (+pa.fontSize > 0) t.graph.fontSize = +pa.fontSize; t.graph.grid = pa.showGridY !== false; if (q.fit) { t.analysis = { kind: 'fit', opts: { fit: { model: q.fit, fixed: {} } }, auto: false }; t.graph.showFit = true; } else if (t.type === 'xy') { t.graph.showFit = false; t.analysis.off = true; } add(t); });
+    files.forEach(f => { const rest = f.cols.filter(k => !f.used.has(k) && f.rows.some(r => cell(r, k) !== '')); if (!f.rows.length || (!rest.length && !f.keep)) return; const xk = f.c.xCol; const ks = f.cols.filter(k => k !== xk); if (!ks.length) return; const t = newTable('xy'); const w = v => { if (typeof v === 'number') return cell33(v); const n = v2Num(v); return n == null || /[%$€£¥₹]/.test(v) ? String(v ?? '') : String(n); }; t.name = `${f.name} – all columns`; t.xTitle = xk; t.nrep = 1; t.datasets = ks.map(k => ({ name: k })); t.x = f.rows.map(r => w(r[xk])); t.cells = f.rows.map(r => ks.map(k => w(r[k]))); t.graph.showFit = false; t.graph.connect = true; t.graph.xTitle = xk; t.analysis = defaultAnalysis('xy', ks.length); t.analysis.off = true; add(t); });
+    if (Array.isArray(p.sigBrackets) && p.sigBrackets.length) issues.push({ level: 'note', path: 'Brackets', message: `${p.sigBrackets.length} hand-made significance bracket${p.sigBrackets.length === 1 ? ' was' : 's were'} not carried over. Add ${p.sigBrackets.length === 1 ? 'it' : 'them'} again in the Annotate tab.` });
+    if (!project.tables.length) throw new Error('this session of version 2 holds no data.'); project.activeId = project.tables[0].id; return { project, issues };
+}
+
 /* ---------- opening files: projects, sessions and figure specifications, with messages about anything that cannot be used ---------- */
 function readFile33(p, images) { // -> {project, issues}
-    if (isSpec(p)) return specToProject(p, images); return { project: p, issues: validateProject(p) };
+    if (isSpec(p)) return specToProject(p, images); if (isV2(p)) return v2ToProject(p); return { project: p, issues: validateProject(p) };
 }
 /* what a script needs to draw a file without the buttons (used by the command line tool) */
 window.ADA = {
-    version: APP_VERSION, validate: p => isSpec(p) ? specToProject(p, null).issues.filter(q => !/was not found/.test(q.message)) : validateProject(p),
+    version: APP_VERSION, validate: p => isSpec(p) ? specToProject(p, null).issues.filter(q => !/was not found/.test(q.message)) : isV2(p) ? v2ToProject(p).issues : validateProject(p),
     load(p, images) { const r = readFile33(p, images); if (Array.isArray(r.project && r.project.tables)) loadProject(r.project, true); return r.issues; },
     list: () => state.project.tables.map(t => ({ id: t.id, name: t.name, type: t.type })), hasFigure: () => { const F = state.project.figure; return !!(F && Array.isArray(F.slots) && F.slots.some((s, i) => figFilled(figState(), i))); },
     async svg(o = {}) { // o: {what: 'figure' | table name or id, width, height, unit, dpi, pt, tickPt}

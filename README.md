@@ -1,4 +1,4 @@
-# Advanced Data Analyzer (ADA) v3.6
+# Advanced Data Analyzer (ADA) v3.6.1
 
 <p align="center"><img src="logo.png" alt="Advanced Data Analyzer logo" width="110"></p>
 
@@ -57,6 +57,11 @@ All pictures show version 3.6. The data are made up.
 | ![Privacy notice](screenshots/11-privacy-notice.png) **🔒 Privacy notice** shown before first use |  |
 
 ## 🚀 Key Features
+
+### Fixed in v3.6.1
+
+- **📂 Open project** and the file button of **📥 Import file** did nothing while no table was open, because the hidden file input was switched off. They work again.
+- **Sessions saved by version 2** (`analysis_session_….json`) open with *Open project*. Files drawn on one graph become one XY table, with their colours, line styles, axes, titles, labels, error bars and trend lines. Columns that were not plotted are kept in a table of their own. Smoothing, background correction, peak marks and hand-made brackets are not carried over; a note under the graph says so.
 
 ### What's new in v3.6
 
@@ -309,14 +314,14 @@ If you use **Advanced Data Analyzer** in your research, presentations or publica
 Please cite the all-versions DOI together with the version number you used. It always leads to the latest release.
 
 **APA:**
-> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.6) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
+> Karmaker, A., Nandi, S., & McDonald, K. (2026). *Advanced Data Analyzer* (Version 3.6.1) [Computer software]. McDonald-Nandi Lab, University of California, Davis. Zenodo. https://doi.org/10.5281/zenodo.25439543
 
 **BibTeX:**
 ```bibtex
 @software{AdvancedDataAnalyzer2026,
   author       = {Karmaker, Anindya and Nandi, Somen and McDonald, Karen},
   title        = {Advanced Data Analyzer},
-  version      = {3.6},
+  version      = {3.6.1},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25439543},
